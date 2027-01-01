@@ -5,21 +5,25 @@ tags: [smoke]
 ---
 - runFlow: subflows/launch.yaml
 - tapOn: Bills
-- extendedWaitUntil:
-    visible:
+# The first row is below the front page (a quiet week has none), the counts and the filters.
+- scrollUntilVisible:
+    element:
       id: bill-row
+    direction: DOWN
     timeout: 60000
+    centerElement: true
 - tapOn:
     id: bill-row
     index: 0
-# The sponsor is in the bill's header, near the top once it loads.
-- extendedWaitUntil:
-    visible:
+# The sponsor is in "At a glance", under the story.
+- scrollUntilVisible:
+    element:
       id: sponsor-link
+    direction: DOWN
     timeout: 60000
 - tapOn:
     id: sponsor-link
-# The member page: its Sponsored tab, below the profile and fingerprint.
+# The member page: its Sponsored tab, below the title band.
 - runFlow: subflows/at-detail.yaml
 - scrollUntilVisible:
     element:

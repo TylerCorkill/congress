@@ -1,7 +1,7 @@
 import { describe, expect, jest, test } from '@jest/globals';
 import { renderHook } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
-import { TrackProvider, useTrack, type Track } from './analytics';
+import { TrackProvider, useTrack, useTrackText, type Track } from './analytics';
 import { COLLECTIONS } from './browse/collections';
 import { COLLECTION_KEYS } from './browse/keys';
 
@@ -22,6 +22,21 @@ describe('useTrack', () => {
   });
 });
 
+describe('useTrackText', () => {
+  test('once a list: not for an empty box, nor for more typing; again for another list', () => {
+    const track = jest.fn<Track>();
+    const wrapper = ({ children }: { children?: ReactNode }) => createElement(TrackProvider, { track }, children);
+    const { result, rerender } = renderHook(({ list }: { list: 'hearings' | 'prints' }) => useTrackText(list), { wrapper, initialProps: { list: 'hearings' } });
+    result.current('');
+    expect(track).not.toHaveBeenCalled();
+    result.current('secret');
+    result.current('secrets');
+    rerender({ list: 'prints' });
+    result.current('secret');
+    expect(track.mock.calls).toEqual([['filter', { list: 'hearings', name: 'text' }], ['filter', { list: 'prints', name: 'text' }]]);
+  });
+});
+
 // Never called: `tsc --noEmit` checks it (every @ts-expect-error must be an error).
 export function typeChecks(track: Track, text: string) {
   for (const kind of ['bill', 'amendment', 'nomination', 'treaty', 'vote', 'link', 'external', 'state', 'member', 'unknown'] as const) track('search', { kind, result: 'opened' });
@@ -38,7 +53,7 @@ export function typeChecks(track: Track, text: string) {
   for (const tab of ['sponsored', 'cosponsored'] as const) track('tab', { page: 'member', tab });
   for (const tab of ['bills', 'reports', 'nominations', 'communications'] as const) track('tab', { page: 'committee', tab });
   for (const chart of [
-    'bill-progress', 'bill-support', 'bill-votes', 'party-map', 'vote-margins', 'nomination-stages', 'nomination-votes', 'meeting-calendar',
+    'bill-progress', 'bill-support', 'bill-votes', 'vote-seats', 'party-map', 'vote-margins', 'nomination-stages', 'nomination-votes', 'meeting-calendar',
     'record-pages', 'policy-areas', 'bills-by-month', 'bills-by-congress',
   ] as const) {
     track('chart', { chart, action: 'open' });
@@ -47,7 +62,7 @@ export function typeChecks(track: Track, text: string) {
   track('copy-link');
   track('outbound', { host: text });
   track('rate-limit');
-  for (const endpoint of ['getBill', 'getSenateVote', 'getSenateVoteList', 'fingerprint'] as const) track('load-error', { endpoint, status: 500 });
+  for (const endpoint of ['getBill', 'getSenateVote', 'getSenateVoteList', 'fingerprint', 'bill-titles'] as const) track('load-error', { endpoint, status: 500 });
   track('load-error', { endpoint: 'getBill', status: 'network' });
 
   // @ts-expect-error unknown event

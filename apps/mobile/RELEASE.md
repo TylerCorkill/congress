@@ -103,15 +103,23 @@ If a run hangs before the first step (Maestro starting its driver on a slow emul
 stop it and run again with `--no-reinstall-driver`.
 
 - `bills.yaml`: Bills list → first bill → Back.
+- `bill-member.yaml`: Bills list → a bill → its sponsor → Back.
+- `main-path.yaml`: `congress://bill/119/hr/11270` → "See how each member voted" → a member →
+  Back to the vote.
+- `votes-list.yaml`: Votes → a vote → Back.
+- `votes.yaml`: the House votes → a roll call → one of its members → Back.
+- `search.yaml`: Search "HR 1" → the 119th Congress's bill → Back.
+- `browse.yaml`: Browse → Nominations → a record → Back.
+- `committee.yaml`: Browse → Committees → a committee → one of its records → Back twice.
+- `record.yaml`: Browse → Daily Record → the newest issue → Back.
 - `deep-link.yaml`: `congress://member/...` from another tab opens in Members over the list;
   Back returns to the list. A legacy `congress:///#/bill/118/s/5` opens the bill in Bills.
-- `bill-member.yaml` (pending #29): bill row → bill → sponsor → member.
-- `browse.yaml` (pending #30): Browse → Nominations → a record → Back.
 
 The flows rely on these testIDs: list rows `bill-row`, `member-row`, `vote-row`,
 `collection-row`; Browse hub tiles `collection-<key>` (`packages/core/src/browse/keys.ts`);
-the bill page's sponsor link `sponsor-link`; detail tabs `tab-<name>`; the share button
-`share-button`. On iOS the custom-scheme prompt ("Open in Congress?") is accepted by the
+the search box's button `search-go` and its rows `search-row`; the bill page's `sponsor-link`
+and `vote-link`; the screens `house-vote-screen`, `senate-vote-screen` and `member-screen`; detail tabs `tab-<name>`;
+the share button `share-button`. On iOS the custom-scheme prompt ("Open in Congress?") is accepted by the
 `open-link` subflow.
 
 ## Store listing
@@ -149,9 +157,11 @@ stores: `https://www.congress.report/privacy`.
 **Screenshots:** from the iOS Simulator (6.9" iPhone, 13" iPad) and an Android emulator:
 Bills list, a bill (progress and actions), a roll call, a member, the Browse hub; light
 mode, plus one dark. `xcrun simctl io <device> screenshot file.png`;
-`adb exec-out screencap -p > file.png`. Icon and splash: `assets/` (placeholders drawn by
-`scripts/placeholder-assets.swift` from the design tokens; replace with final art at the
-same sizes: 1024×1024 icon without transparency for iOS).
+`adb exec-out screencap -p > file.png`. Icon: `assets/icon.png` (1024×1024, no
+transparency, as iOS wants) and `assets/adaptive-icon.png` (Android's foreground), drawn by
+`scripts/app-assets.swift` from the design tokens, which also draws the splash,
+`assets/splash-icon.png`. A new icon or splash needs a new build: an over-the-air update
+can't change them.
 
 ## Privacy
 

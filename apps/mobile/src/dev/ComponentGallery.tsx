@@ -2,52 +2,57 @@ import { createContext, isValidElement, use, useState, type ComponentType, type 
 import { ScrollView, View } from 'react-native';
 import {
   Avatar,
-  Badge,
   Button,
-  Card,
   Checkbox,
   ComboBox,
   DivergingBars,
   Empty,
   ErrorBox,
-  Fact,
-  Facts,
   LinkButton,
   Loading,
   Notice,
-  Party,
-  Pill,
+  PartyVoteTable,
   ProgressBar,
+  RadioGroup,
+  RecordRow,
   SearchField,
-  Section,
-  SegmentedControl,
   Select,
   ShareBars,
-  Spinner,
-  Stack,
   Switch,
   Tab,
   TabList,
   TabPanel,
   Tabs,
   TextField,
-  ToggleButton,
   Tooltip,
-  VoteTag,
+  VoteList,
   type Option,
 } from '@congress/ui';
 import { Screen, Text, useTheme } from '@congress/ui/native';
+import * as CountListStories from '@congress/ui/stories/CountList';
+import * as ActionListStories from '@congress/ui/stories/ActionList';
+import * as ProgressStepsStories from '@congress/ui/stories/ProgressSteps';
+import * as BarListStories from '@congress/ui/stories/BarList';
+import * as RecordHeroStories from '@congress/ui/stories/RecordHero';
 import * as AvatarStories from '@congress/ui/stories/Avatar';
 import * as ButtonStories from '@congress/ui/stories/Button';
-import * as CardStories from '@congress/ui/stories/Card';
+import * as NoticeStories from '@congress/ui/stories/Notice';
 import * as CheckboxStories from '@congress/ui/stories/Checkbox';
 import * as DivergingBarsStories from '@congress/ui/stories/DivergingBars';
-import * as PaginationStories from '@congress/ui/stories/Pagination';
-import * as PillStories from '@congress/ui/stories/Pill';
+import * as LoadingRowsStories from '@congress/ui/stories/LoadingRows';
+import * as MeetingCalendarStories from '@congress/ui/stories/MeetingCalendar';
+import * as PagerStories from '@congress/ui/stories/Pager';
+import * as PartySplitStories from '@congress/ui/stories/PartySplit';
+import * as PartyVoteTableStories from '@congress/ui/stories/PartyVoteTable';
+import * as RecordListStories from '@congress/ui/stories/RecordList';
 import * as ShareBarsStories from '@congress/ui/stories/ShareBars';
 import * as StateTileMapStories from '@congress/ui/stories/StateTileMap';
+import * as StatTilesStories from '@congress/ui/stories/StatTiles';
+import * as PageTitleStories from '@congress/ui/stories/PageTitle';
 import * as TextFieldStories from '@congress/ui/stories/TextField';
 import * as TooltipStories from '@congress/ui/stories/Tooltip';
+import * as VoteTotalsStories from '@congress/ui/stories/VoteTotals';
+import * as VoteListStories from '@congress/ui/stories/VoteList';
 
 // The component gallery (development builds only: /dev/components, e.g.
 // `xcrun simctl openurl booted congress://dev/components`): every @congress/ui component's
@@ -89,7 +94,7 @@ function Stories({ mod, fill }: { mod: StoryModule; fill?: boolean }) {
     <View style={{ gap: 12 }}>
       {stories.map(([name, args]) => (
         <View key={name} style={{ gap: 6 }}>
-          <Text token="caption" tone="muted">
+          <Text token="chart" tone="muted">
             {name}
           </Text>
           <View style={{ alignItems: fill ? 'stretch' : 'flex-start', borderLeftWidth: 2, borderLeftColor: t.colors.border, paddingLeft: 10 }}>
@@ -110,12 +115,12 @@ function Group({ title, stories, fill, children }: { title: string; stories?: St
   if (only && !only.some((o) => title.toLowerCase().startsWith(o.toLowerCase()))) return null;
   return (
     <View style={{ gap: 12, paddingVertical: 16, borderTopWidth: 1, borderTopColor: t.colors.border }}>
-      <Text token="title" family="serif" accessibilityRole="header">
+      <Text token="panel" family="serif" accessibilityRole="header">
         {title}
       </Text>
       {stories && (
         <>
-          <Text token="label" tone="muted" caps>
+          <Text token="small" tone="muted">
             Stories
           </Text>
           <Stories mod={stories} fill={fill} />
@@ -123,7 +128,7 @@ function Group({ title, stories, fill, children }: { title: string; stories?: St
       )}
       {children && (
         <>
-          <Text token="label" tone="muted" caps>
+          <Text token="small" tone="muted">
             Native
           </Text>
           {children}
@@ -151,9 +156,8 @@ const STATES: Option<string>[] = [
 
 function Interactive() {
   const t = useTheme();
-  const [toggle, setToggle] = useState(false);
-  const [star, setStar] = useState(true);
   const [seg, setSeg] = useState<'all' | 'yes' | 'no'>('all');
+  const [party, setParty] = useState<'' | 'D'>('');
   const [tab, setTab] = useState<string | number>('actions');
   const [congress, setCongress] = useState<string | null>('119');
   const [state, setState] = useState<string | null>('');
@@ -179,30 +183,30 @@ function Interactive() {
             {'congress.gov ↗\uFE0E'}
           </LinkButton>
         </Row>
-        <Row>
-          <ToggleButton isSelected={toggle} onChange={setToggle}>
-            Crossed party
-          </ToggleButton>
-          <ToggleButton variant="icon" aria-label="Track this bill" isSelected={star} onChange={setStar}>
-            ★
-          </ToggleButton>
-          <ToggleButton isDisabled>Disabled</ToggleButton>
-        </Row>
       </Group>
-      <Group title="SegmentedControl">
-        <SegmentedControl
-          aria-label="Votes"
+      <Group title="RadioGroup">
+        <RadioGroup
+          label="Show votes"
           options={[
-            ['all', 'All'],
-            ['yes', 'Yes'],
-            ['no', 'No'],
+            ['all', 'All 431'],
+            ['yes', 'Yes 376'],
+            ['no', 'No 43'],
           ]}
           value={seg}
           onChange={setSeg}
         />
+        <RadioGroup
+          label="Party"
+          options={[
+            ['', 'Any party'],
+            ['D', 'Democratic members only, with a label that wraps'],
+          ]}
+          value={party}
+          onChange={setParty}
+        />
       </Group>
       <Group title="Tabs">
-        <Card>
+        <View style={{ borderWidth: 1, borderColor: t.colors.border }}>
           <Tabs selectedKey={tab} onSelectionChange={setTab} disabledKeys={['text']}>
             <TabList aria-label="Bill">
               <Tab id="actions" count={82}>
@@ -224,7 +228,7 @@ function Interactive() {
               </TabPanel>
             ))}
           </Tabs>
-        </Card>
+        </View>
       </Group>
       <Group title="Select / ComboBox">
         <Select label="Congress" options={CONGRESSES} value={congress} onChange={setCongress} />
@@ -232,16 +236,10 @@ function Interactive() {
         <ComboBox label="State" options={STATES} value={state} onChange={setState} placeholder="Filter states" />
         {/* v8 ignore next -- a disabled Select never calls onChange; the handler is required by the props */}
         <Select label="Disabled" options={CONGRESSES} value="119" onChange={() => {}} isDisabled />
-        <View style={{ backgroundColor: t.colors.navy, padding: 12, borderRadius: 6 }}>
-          <Select tone="navy" label="Congress" options={CONGRESSES} value={congress} onChange={setCongress} />
-        </View>
       </Group>
       <Group fill title="TextField / SearchField" stories={TextFieldStories as StoryModule}>
         <TextField label="Go to bill" placeholder="e.g. HR 1, S. 5" description="A bill number in any form." />
         <SearchField label="Search" placeholder="Bills, members, votes" value={q} onChange={setQ} />
-        <View style={{ backgroundColor: t.colors.navy, padding: 12, borderRadius: 6 }}>
-          <SearchField tone="navy" aria-label="Search" placeholder="Search congress.gov" />
-        </View>
       </Group>
       <Group title="Checkbox / Switch" stories={CheckboxStories as StoryModule}>
         <Checkbox isSelected={checked} onChange={setChecked}>
@@ -267,12 +265,8 @@ function Interactive() {
           </Tooltip>
         </Row>
       </Group>
-      <Group fill title="Pagination" stories={PaginationStories as StoryModule} />
-      <Group title="Loading / Spinner / ProgressBar">
-        <Row>
-          <Spinner />
-          <Spinner label="Loading votes" />
-        </Row>
+      <Group fill title="Pager" stories={PagerStories as StoryModule} />
+      <Group title="Loading / ProgressBar">
         <Loading msg="Loading bills…" />
         <ProgressBar label="Counting supporters…" value={12} max={50} valueLabel="12 of 50" />
         <ProgressBar label="Done" value={100} />
@@ -291,54 +285,12 @@ const DIVERGING = [
 function Presentational() {
   return (
     <>
-      <Group fill title="Card / Section / Facts / Notice / ErrorBox" stories={CardStories as StoryModule}>
-        <Section title="Sponsor" aside={<Button variant="quiet">Hide</Button>}>
-          <Text>Rep. DeFazio, Peter A. [D-OR-4]</Text>
-          <Facts>
-            <Fact name="Introduced">Jan 3, 2025</Fact>
-            <Fact name="Cosponsors">0</Fact>
-            <Fact name="Committees">2</Fact>
-            <Fact name="Hidden" />
-          </Facts>
-        </Section>
+      <Group fill title="Notice / ErrorBox / Empty" stories={NoticeStories as StoryModule}>
         <Notice>Tip: tap a bar to see its numbers.</Notice>
-        <Notice tone="warning">The server is on the shared DEMO_KEY: supporter counts are skipped.</Notice>
+        <Notice title="Limited data">The server is on the shared DEMO_KEY: supporter counts are skipped.</Notice>
         <Notice tone="danger">Couldn’t load cosponsors (429).</Notice>
-        <Notice tone="success">Saved.</Notice>
-        <Card>
-          <ErrorBox>Couldn’t load the bill.</ErrorBox>
-        </Card>
-        <Card>
-          <Empty>No bills match.</Empty>
-        </Card>
-        <Stack>
-          <Card padded>
-            <Text>Stack item 1</Text>
-          </Card>
-          <Card padded>
-            <Text>Stack item 2</Text>
-          </Card>
-        </Stack>
-      </Group>
-      <Group title="Pill / Party / VoteTag / Badge" stories={PillStories as StoryModule}>
-        <Row>
-          <Pill>Introduced</Pill>
-          <Pill tone="passed">Passed House</Pill>
-          <Pill tone="president">To President</Pill>
-          <Pill tone="law">Became law</Pill>
-          <Pill tone="bad">Vetoed</Pill>
-        </Row>
-        <Row>
-          <Party party="D">D-OR</Party>
-          <Party party="Republican">R-TX</Party>
-          <Party party="I" />
-          <VoteTag vote="Yes" />
-          <VoteTag vote="No" />
-          <VoteTag vote="Present" />
-          <VoteTag vote="Not Voting" />
-          <Badge>3</Badge>
-          <Badge>12</Badge>
-        </Row>
+        <ErrorBox>Couldn’t load the bill.</ErrorBox>
+        <Empty>No bills match.</Empty>
       </Group>
       <Group title="Avatar" stories={AvatarStories as StoryModule}>
         <Row>
@@ -347,20 +299,53 @@ function Presentational() {
           <Avatar url="https://unitedstates.github.io/images/congress/225x275/M001176.jpg" size="lg" />
         </Row>
       </Group>
+      <Group fill title="CountList" stories={CountListStories as StoryModule} />
+      <Group fill title="LoadingRows" stories={LoadingRowsStories as StoryModule} />
+      <Group fill title="RecordList / RecordRow" stories={RecordListStories as StoryModule}>
+        <Text token="small" tone="muted">
+          RecordRow on its own:
+        </Text>
+        <View role="list">
+          <RecordRow number="H.R. 11270" title="Farm, Food, and National Security Act of 2026" href="/bill/119/hr/11270" meta="Glenn Thompson (R-PA)" status="Passed House" date="Dec 11" />
+        </View>
+      </Group>
       <Group fill title="DivergingBars" stories={DivergingBarsStories as StoryModule}>
-        <DivergingBars rows={DIVERGING} leftLabel="Democrats" rightLabel="Republicans" middleLabel="Area" leftColor="var(--c-D)" rightColor="var(--c-R)" caption="Bills by party" />
+        <DivergingBars rows={DIVERGING} leftLabel="Democrats" rightLabel="Republicans" middleLabel="Area" leftColor="var(--dem)" rightColor="var(--rep)" caption="Bills by party" />
       </Group>
       <Group fill title="ShareBars" stories={ShareBarsStories as StoryModule}>
         <ShareBars
-          color="var(--c-R)"
+          color="var(--mark)"
+          barLabel="Oregon"
+          lineNote="The line marks the share for the whole Congress."
           scale={0.2}
           rows={[
-            { key: 'h', label: 'Health', value: 0.12, mark: 0.09, text: <Text token="control" tone="muted" num>12% vs 9%</Text> },
+            { key: 'h', label: 'Health', value: 0.12, mark: 0.09, text: <Text token="small" tone="muted" num>12% vs 9%</Text> },
             { key: 'a', label: 'Armed Forces and National Security', value: 0.08, mark: 0.1 },
           ]}
         />
       </Group>
+      <Group fill title="PartySplit" stories={PartySplitStories as StoryModule} />
       <Group fill title="StateTileMap" stories={StateTileMapStories as StoryModule} />
+      <Group fill title="StatTiles" stories={StatTilesStories as StoryModule} />
+      <Group fill title="PageTitle" stories={PageTitleStories as StoryModule} />
+      <Group fill title="MeetingCalendar" stories={MeetingCalendarStories as StoryModule} />
+      <Group fill title="ActionList" stories={ActionListStories as StoryModule} />
+      <Group fill title="ProgressSteps" stories={ProgressStepsStories as StoryModule} />
+      <Group fill title="RecordHero" stories={RecordHeroStories as StoryModule} />
+      <Group fill title="BarList" stories={BarListStories as StoryModule} />
+      <Group fill title="VoteTotals" stories={VoteTotalsStories as StoryModule} />
+      <Group fill title="VoteList" stories={VoteListStories as StoryModule}>
+        <Text token="small" tone="muted">
+          Beside a filter column (stacked):
+        </Text>
+        <VoteList stacked votes={VoteListStories.default.args.votes.slice(0, 2)} />
+      </Group>
+      <Group fill title="PartyVoteTable" stories={PartyVoteTableStories as StoryModule}>
+        <Text token="small" tone="muted">
+          With large system text:
+        </Text>
+        <PartyVoteTable stacked parties={PartyVoteTableStories.default.args.parties} />
+      </Group>
     </>
   );
 }
@@ -371,7 +356,7 @@ export function ComponentGallery({ only }: { only?: string[] }) {
     <OnlyContext value={only?.length ? only : null}>
     <Screen>
       <ScrollView contentContainerStyle={{ padding: t.spacing.card, paddingBottom: 48, maxWidth: 960, width: '100%', alignSelf: 'center' }}>
-        <Text token="display" family="serif" accessibilityRole="header">
+        <Text token="displaySm" family="serif" accessibilityRole="header">
           Components
         </Text>
         <Text tone="muted" style={{ marginBottom: 12 }}>

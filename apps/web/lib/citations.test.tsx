@@ -7,7 +7,7 @@ describe('linkCitations', () => {
     const { container } = render(<p>{linkCitations('Passed H.R. 1 and then went on.', 119)}</p>);
     const link = screen.getByRole('link', { name: /H\.R\. 1/ });
     expect(link).toHaveAttribute('href', '/bill/119/hr/1');
-    expect(link).toHaveClass('font-medium');
+    expect(link).toHaveClass('font-normal');
     expect(container).toHaveTextContent('Passed H.R. 1 and then went on.');
   });
 

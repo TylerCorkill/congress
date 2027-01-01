@@ -9,7 +9,7 @@ export function stubCharts(actual: Record<string, unknown>, args: Record<string,
   /* eslint-disable @typescript-eslint/no-require-imports, @typescript-eslint/no-explicit-any */
   const React = require('react');
   const { Pressable } = require('react-native');
-  const charts = ['ProgressChart', 'SupportChart', 'VoteChart', 'PartyBars', 'BarRows', 'CalendarHeatmap', 'CongressBars', 'MarginBars', 'MarginsChart', 'MonthBars', 'PartyMap', 'RecordChart', 'Treemap'];
+  const charts = ['ProgressChart', 'SupportChart', 'VoteChart', 'PartyBars', 'BarRows', 'CongressBars', 'MarginBars', 'MarginsChart', 'MonthBars', 'PartyMap', 'RecordChart'];
   const out: Record<string, unknown> = { ...actual };
   for (const name of charts) {
     out[name] = (props: Record<string, any>) =>
@@ -17,7 +17,7 @@ export function stubCharts(actual: Record<string, unknown>, args: Record<string,
         testID: `chart:${name}`,
         accessibilityLabel: `chart ${name}`,
         onPress: () => {
-          const arg = name in args ? args[name] : name === 'Treemap' ? 'Taxation' : name === 'CalendarHeatmap' ? { t: Date.now(), list: [], strip: 'House' } : name.includes('Congress') ? 119 : 0;
+          const arg = name in args ? args[name] : name.includes('Congress') ? 119 : 0;
           for (const key of Object.keys(props)) {
             if (typeof props[key] !== 'function') continue;
             try {

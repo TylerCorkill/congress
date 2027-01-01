@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Loading, ProgressBar, Spinner } from './ProgressBar';
+import { Loading, ProgressBar } from './ProgressBar';
 
 const meta = {
   title: 'Interactive/ProgressBar',
@@ -8,7 +8,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: 'React Aria `ProgressBar` (`role="progressbar"`). `Loading` and `Spinner` are indeterminate; `Loading` replaces the old `.spinner`, its message names it.',
+        component: 'React Aria `ProgressBar` (`role="progressbar"`). `Loading` is indeterminate and still: its words in `muted` text (nothing spins), and its message names it.',
       },
     },
   },
@@ -17,5 +17,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Determinate: Story = { render: (args) => <ProgressBar {...args} className="max-w-sm" /> };
+export const Empty: Story = { args: { value: 0, valueLabel: '0 of 50' }, render: Determinate.render };
+export const Complete: Story = { args: { value: 50, valueLabel: '50 of 50' }, render: Determinate.render };
 export const LoadingMessage: Story = { render: () => <Loading msg="Loading bills…" /> };
-export const SpinnerOnly: Story = { render: () => <Spinner label="Loading members" /> };

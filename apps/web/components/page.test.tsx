@@ -1,86 +1,50 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { act, render, renderWithStore, screen, within } from '@congress/test-utils/render';
+import { Select } from '@congress/ui';
+import { act, render, renderWithStore, screen, waitFor } from '@congress/test-utils/render';
+import { usePathname, useSearchParams, type ReadonlyURLSearchParams } from 'next/navigation';
+import { currentCongress } from '@congress/core/format';
 import {
-  AsideCard,
-  Breadcrumbs,
-  CapsHead,
-  ChartCard,
+  ChartFigure,
+  CongressPicker,
   CopyLink,
-  DetailHeader,
-  DetailLayout,
-  Eyebrow,
-  FactList,
   FilterChips,
-  FilterGroup,
-  FilterPanel,
+  MoreFilters,
   KeyRequired,
   LegendItems,
-  LinkedRecords,
-  LoadingRow,
   NeedsKey,
-  OpenOn,
-  PageHeader,
-  Panel,
-  PanelHead,
-  ProgressStrip,
+  ListHeader,
+  ListPage,
   RefreshButton,
-  ResultRow,
-  ResultsTable,
-  RowNum,
   SourceCard,
-  StatTiles,
 } from './page';
 import { TrackProvider, type Track } from '@congress/core/analytics';
 import { fetchedAt } from '@congress/core/store/configSlice';
 
 describe('headers', () => {
-  test('Eyebrow and PageHeader render the optional parts only when given', () => {
-    const { rerender } = render(<PageHeader title="Bills" />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Bills' })).toBeInTheDocument();
-    rerender(<PageHeader eyebrow="119th Congress" title="Bills" blurb="All the bills" actions={<button>Act</button>} />);
-    expect(screen.getByText('119th Congress')).toBeInTheDocument();
-    expect(screen.getByText('All the bills')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Act' })).toBeInTheDocument();
-    rerender(<Eyebrow className="extra">x</Eyebrow>);
-    expect(screen.getByText('x')).toHaveClass('extra');
+  test("ListHeader's title is balanced over its lines and breaks a word too long for one", () => {
+    render(<ListHeader title="What this Congress works on" />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveClass('text-balance', 'wrap-break-word');
   });
 
-  test('Breadcrumbs link everything but the last item', () => {
-    render(<Breadcrumbs items={[['Bills', '/'], ['117th', null], ['H.R. 1', '/bill/117/hr/1']]} />);
-    expect(screen.getByRole('link', { name: 'Bills' })).toHaveAttribute('href', '/');
-    expect(screen.queryByRole('link', { name: '117th' })).toBeNull();
-    expect(screen.queryByRole('link', { name: 'H.R. 1' })).toBeNull();
-    expect(screen.getByText('H.R. 1')).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByText('117th')).not.toHaveAttribute('aria-current');
-  });
-
-  test('DetailHeader with everything, and with nothing optional', () => {
-    const { rerender, container } = render(
-      <DetailHeader eyebrow="E" status={<b>S</b>} title="T" sub="sub line" actions={<i>act</i>} lead={<u>lead</u>} size="md" />,
+  test('ListPage holds a list page, and ListHeader its title in the display size', () => {
+    const { rerender } = render(<ListHeader title="Votes" />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Votes' })).toHaveClass('text-display');
+    expect(document.querySelector('p')).toBeNull();
+    rerender(
+      <ListPage>
+        <ListHeader title="Members" blurb="Everyone">
+          <button>Act</button>
+        </ListHeader>
+      </ListPage>,
     );
-    expect(screen.getByRole('heading', { name: 'T' })).toHaveClass('text-title');
-    for (const t of ['E', 'S', 'sub line', 'act', 'lead']) expect(screen.getByText(t)).toBeInTheDocument();
-    rerender(<DetailHeader title="Plain" />);
-    expect(screen.getByRole('heading', { name: 'Plain' })).not.toHaveClass('text-title');
-    expect(container.querySelector('.text-muted')).toBeNull();
-    rerender(<DetailHeader status={<b>only status</b>} title="x" />);
-    expect(screen.getByText('only status')).toBeInTheDocument();
+    expect(screen.getByText('Everyone')).toHaveClass('font-serif', 'text-lede');
+    expect(screen.getByRole('button', { name: 'Act' })).toBeInTheDocument();
   });
+
 });
 
 describe('header actions', () => {
-  test('OpenOn links safe URLs only', () => {
-    const { rerender, container } = render(<OpenOn url="https://www.congress.gov/x" />);
-    expect(screen.getByRole('link', { name: 'Open on congress.gov' })).toHaveAttribute('href', 'https://www.congress.gov/x');
-    rerender(<OpenOn url="https://x.test" label="Elsewhere" />);
-    expect(screen.getByRole('link', { name: 'Elsewhere' })).toBeInTheDocument();
-    rerender(<OpenOn url="javascript:alert(1)" />);
-    expect(container).toBeEmptyDOMElement();
-    rerender(<OpenOn />);
-    expect(container).toBeEmptyDOMElement();
-  });
-
   describe('CopyLink', () => {
     const renderWithTracker = (ui: React.ReactElement) => {
       const track = jest.fn<Track>();
@@ -103,14 +67,14 @@ describe('header actions', () => {
       const { track } = renderWithTracker(<CopyLink />);
       await user.click(screen.getByRole('button'));
       expect(writeText).toHaveBeenCalledWith(location.href);
-      expect(await screen.findByText('Copied')).toBeInTheDocument();
-      expect(track).toHaveBeenCalledWith('copy-link');
-      expect(track).toHaveBeenCalledTimes(1);
-      // A second copy while it still says "Copied" counts too.
-      await user.click(screen.getByRole('button'));
-      expect(track.mock.calls).toEqual([['copy-link'], ['copy-link']]);
+      expect(track.mock.calls).toEqual([['copy-link']]);
+      // on the button, and in a status line beside it that was there before
+      await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Copied'));
+      expect(screen.getByRole('button')).toHaveTextContent('Copied');
+      expect(screen.getByRole('status')).not.toContainElement(screen.getByRole('button'));
       act(() => void jest.advanceTimersByTime(2000));
-      expect(screen.getByText('Copy link')).toBeInTheDocument();
+      expect(screen.getByRole('button')).toHaveTextContent('Copy link');
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
     });
 
     test('a refused copy leaves the label alone; no clipboard does nothing', async () => {
@@ -131,80 +95,18 @@ describe('header actions', () => {
     });
   });
 
-  test('RefreshButton refreshes, and is disabled while busy', async () => {
+  test('RefreshButton refreshes, ignores presses while busy and keeps the focus', async () => {
     const onRefresh = jest.fn();
     const user = userEvent.setup();
     const { rerender } = render(<RefreshButton onRefresh={onRefresh} />);
     await user.click(screen.getByRole('button', { name: 'Refresh' }));
     expect(onRefresh).toHaveBeenCalledTimes(1);
     rerender(<RefreshButton onRefresh={onRefresh} busy />);
-    expect(screen.getByRole('button', { name: 'Refreshing…' })).toBeDisabled();
-  });
-});
-
-describe('layout', () => {
-  test('DetailLayout renders the rail only with aside', () => {
-    const { rerender } = render(<DetailLayout>main</DetailLayout>);
-    expect(screen.queryByRole('complementary')).toBeNull();
-    rerender(<DetailLayout aside={<p>rail</p>}>main</DetailLayout>);
-    expect(screen.getByRole('complementary')).toHaveTextContent('rail');
-  });
-
-  test('Panel, PanelHead, CapsHead, AsideCard', () => {
-    const { rerender, container } = render(
-      <Panel id="p1" label="L" className="extra" padded={false} as="div">
-        in
-      </Panel>,
-    );
-    expect(container.firstChild).toHaveAttribute('id', 'p1');
-    expect(container.firstChild).toHaveClass('extra');
-    expect(container.firstChild).not.toHaveClass('px-5');
-    rerender(<Panel>padded</Panel>);
-    expect(container.firstChild).toHaveClass('px-5');
-
-    rerender(<PanelHead title="T" />);
-    expect(screen.getByRole('heading', { level: 2, name: 'T' })).toBeInTheDocument();
-    rerender(<PanelHead as="h3" title="T3" blurb="b" aside={<i>a</i>} />);
-    expect(screen.getByRole('heading', { level: 3 })).toBeInTheDocument();
-    expect(screen.getByText('b')).toBeInTheDocument();
-    expect(screen.getByText('a')).toBeInTheDocument();
-
-    rerender(<CapsHead as="div">caps</CapsHead>);
-    expect(screen.getByText('caps').tagName).toBe('DIV');
-    rerender(<CapsHead>h2</CapsHead>);
-    expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
-
-    rerender(<AsideCard title="About">body</AsideCard>);
-    expect(screen.getByText('About')).toBeInTheDocument();
-    expect(screen.getByText('body')).toBeInTheDocument();
-  });
-});
-
-describe('LinkedRecords', () => {
-  test('groups links, external links and plain items; drops empty ones', () => {
-    render(
-      <LinkedRecords
-        groups={[
-          {
-            section: 'Bills',
-            items: [{ label: 'H.R. 1', href: '/bill/119/hr/1' }, { label: 'Ext', href: 'https://x.test', external: true }, { label: 'Plain' }, { label: '' }],
-          },
-          { section: 'Empty', items: [{ label: '' }] },
-        ]}
-        title="Cited"
-      />,
-    );
-    expect(screen.getByText('Cited')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'H.R. 1' })).toHaveAttribute('href', '/bill/119/hr/1');
-    const ext = screen.getByRole('link', { name: 'Ext ↗' });
-    expect(ext).toHaveAttribute('target', '_blank');
-    expect(screen.getByText('Plain')).toBeInTheDocument();
-    expect(screen.queryByText('Empty')).toBeNull();
-  });
-
-  test('renders nothing without items', () => {
-    const { container } = render(<LinkedRecords groups={[{ section: 'x', items: [] }]} />);
-    expect(container).toBeEmptyDOMElement();
+    const busy = screen.getByRole('button', { name: 'Refreshing…' });
+    expect(busy).toHaveAttribute('aria-disabled', 'true');
+    expect(busy).toHaveFocus();
+    await user.click(busy);
+    expect(onRefresh).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -247,88 +149,109 @@ describe('SourceCard', () => {
   });
 });
 
-describe('results', () => {
-  test('ResultsTable heads: the last column is right aligned when there are three or more', () => {
-    const { rerender } = render(
-      <ResultsTable head={['A', 'B', 'C']} cols="grid-cols-3">
-        <ResultRow cols="grid-cols-3">row</ResultRow>
-      </ResultsTable>,
-    );
-    expect(screen.getByText('C')).toHaveClass('text-right');
-    expect(screen.getByText('A')).not.toHaveClass('text-right');
-    rerender(
-      <ResultsTable head={['A', 'B']} cols="grid-cols-2" className="extra">
-        <ResultRow cols="grid-cols-2">row</ResultRow>
-      </ResultsTable>,
-    );
-    expect(screen.getByText('B')).not.toHaveClass('text-right');
-  });
-
-  test('ResultRow is a link with an href and a div without', () => {
-    const { rerender } = render(<ResultRow href="/x" cols="c" className="extra">row</ResultRow>);
-    expect(screen.getByRole('link')).toHaveClass('extra');
-    rerender(<ResultRow cols="c">row</ResultRow>);
-    expect(screen.queryByRole('link')).toBeNull();
-    rerender(<RowNum>12</RowNum>);
-    expect(screen.getByText('12')).toBeInTheDocument();
-  });
-
-  test('LoadingRow is busy, with or without a number', () => {
-    const { container, rerender } = render(<LoadingRow cols="c" num="H.R. 1" />);
-    expect(container.firstChild).toHaveAttribute('aria-busy', 'true');
-    expect(screen.getByText('H.R. 1')).toBeInTheDocument();
-    rerender(<LoadingRow cols="c" />);
-    expect(screen.queryByText('H.R. 1')).toBeNull();
-    expect(screen.getByText(/Loading details/)).toBeInTheDocument();
-  });
-});
-
 describe('filters', () => {
-  test('FilterPanel offers Clear filters only with clearHref', () => {
-    const { rerender } = render(<FilterPanel><FilterGroup legend="Type">x</FilterGroup></FilterPanel>);
-    expect(screen.getByRole('complementary', { name: 'Filters' })).toBeInTheDocument();
-    expect(screen.getByText('Type')).toBeInTheDocument();
-    expect(screen.queryByRole('link')).toBeNull();
-    rerender(<FilterPanel clearHref="/?" label="Bill filters">x</FilterPanel>);
-    expect(screen.getByRole('complementary', { name: 'Bill filters' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Clear filters' })).toHaveAttribute('href', '/?');
+  test("Escape closes MoreFilters and puts focus back on its button; an open list's closes only the list", async () => {
+    const user = userEvent.setup();
+    render(
+      <MoreFilters shown={<input aria-label="Name" />}>
+        <Select label="Kind" options={[{ id: '', label: 'Any' }, { id: 'a', label: 'One' }]} value="" onChange={() => {}} />
+        <input aria-label="From" />
+      </MoreFilters>,
+    );
+    const toggle = screen.getByRole('button', { name: 'More filters' });
+    const expanded = () => toggle.getAttribute('aria-expanded');
+
+    // nothing to close
+    toggle.focus();
+    await user.keyboard('{Escape}');
+    expect(expanded()).toBe('false');
+
+    await user.click(toggle);
+    await user.keyboard('{Escape}');
+    expect(expanded()).toBe('false');
+    expect(toggle).toHaveFocus();
+
+    await user.click(toggle);
+    await user.click(screen.getByRole('textbox', { name: 'From' }));
+    await user.keyboard('a');
+    expect(expanded()).toBe('true');
+    await user.keyboard('{Escape}');
+    expect(expanded()).toBe('false');
+    expect(toggle).toHaveFocus();
+
+    await user.click(toggle);
+    await user.click(screen.getByRole('button', { name: /Kind/ }));
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
+    expect(expanded()).toBe('true');
+    await waitFor(() => expect(screen.getByRole('button', { name: /Kind/ })).toHaveFocus());
+    await user.keyboard('{Escape}');
+    expect(expanded()).toBe('false');
+
+    // a field outside the panel keeps its own Escape
+    await user.click(toggle);
+    await user.click(screen.getByRole('textbox', { name: 'Name' }));
+    await user.keyboard('{Escape}');
+    expect(expanded()).toBe('true');
+  });
+
+  test('MoreFilters keeps the shown controls out and the rest behind its button', async () => {
+    const user = userEvent.setup();
+    render(
+      <MoreFilters shown={<input aria-label="Name" />} summary={<span>chips</span>} count={2}>
+        <input aria-label="Bioguide ID" />
+      </MoreFilters>,
+    );
+    expect(screen.getByRole('textbox', { name: 'Name' })).toBeInTheDocument();
+    expect(screen.getByText('chips')).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: 'Bioguide ID' })).toBeNull();
+    const button = screen.getByRole('button', { name: 'More filters, 2 on' });
+    await user.click(button);
+    await user.type(screen.getByRole('textbox', { name: 'Bioguide ID' }), 'W0');
+    await user.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    // what was typed is kept
+    await user.click(button);
+    expect(screen.getByRole('textbox', { name: 'Bioguide ID' })).toHaveValue('W0');
+  });
+
+  test('FilterChips shows a lone "Clear"', () => {
+    render(<FilterChips chips={[]} clear={<a href="#clear">Clear</a>} />);
+    expect(screen.getByRole('link', { name: 'Clear' })).toBeInTheDocument();
   });
 
   test('FilterChips: links that remove a filter; nothing when empty', () => {
     const { container, rerender } = render(<FilterChips chips={[]} />);
     expect(container).toBeEmptyDOMElement();
-    rerender(<FilterChips chips={[{ label: 'House bills', href: '/?chamber=' }]} aside={<span>aside</span>} className="x" />);
+    rerender(<FilterChips chips={[{ label: 'House bills', href: '/?chamber=' }]} className="x" />);
     expect(screen.getByText('Filtered by')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Remove filter House bills' })).toHaveAttribute('href', '/?chamber=');
-    expect(screen.getByText('aside')).toBeInTheDocument();
-    rerender(<FilterChips chips={[]} aside={<span>just aside</span>} />);
-    expect(screen.queryByText('Filtered by')).toBeNull();
-    expect(screen.getByText('just aside')).toBeInTheDocument();
   });
 });
 
 describe('charts and figures', () => {
-  test('ChartCard hides its content and legend on request', async () => {
+  test('ChartFigure: "Hide chart" takes the legend and the chart, not the sentence', async () => {
     const user = userEvent.setup();
-    render(
-      <ChartCard title="Chart" blurb="b" legend={<span>legend</span>} hideable className="c">
+    const { rerender } = render(
+      <ChartFigure title="A chart" blurb="about" legend={<span>legend</span>}>
         <p>content</p>
-      </ChartCard>,
+      </ChartFigure>,
     );
-    expect(screen.getByText('content')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'A chart' })).toBeInTheDocument();
+    expect(screen.getByText('legend')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Hide chart' }));
     expect(screen.queryByText('content')).toBeNull();
     expect(screen.queryByText('legend')).toBeNull();
+    expect(screen.getByText('about')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Show chart' }));
-    expect(screen.getByText('legend')).toBeInTheDocument();
-  });
-
-  test('ChartCard without legend or hideable has no aside; legend alone has no button', () => {
-    const { rerender } = render(<ChartCard title="Plain">content</ChartCard>);
-    expect(screen.queryByRole('button')).toBeNull();
-    rerender(<ChartCard title="L" legend={<span>leg</span>}>content</ChartCard>);
-    expect(screen.getByText('leg')).toBeInTheDocument();
-    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.getByText('content')).toBeInTheDocument();
+    rerender(
+      <ChartFigure as="h3" title="A chart" blurb="about">
+        <p>content</p>
+      </ChartFigure>,
+    );
+    expect(screen.getByRole('heading', { level: 3, name: 'A chart' })).toBeInTheDocument();
   });
 
   test('LegendItems draw each shape', () => {
@@ -345,7 +268,8 @@ describe('charts and figures', () => {
     );
     const marks = container.querySelectorAll<HTMLElement>('[aria-hidden=true]');
     expect(marks).toHaveLength(5);
-    expect(marks[2]).toHaveClass('rounded-[2px]');
+    expect(marks[2]).not.toHaveClass('rounded-full'); // a square mark is square
+    expect(marks[0]).toHaveClass('rounded-full');
     expect(marks[3]).toHaveClass('rotate-45');
     expect(marks[4]).toHaveStyle({ borderColor: 'gold' });
     expect(marks[0]).toHaveStyle({ background: 'red' });
@@ -372,58 +296,84 @@ describe('charts and figures', () => {
     expect(screen.getByText(/This chart needs/)).toBeInTheDocument();
   });
 
-  test('StatTiles: tones, and links for tiles with an href', () => {
-    render(
-      <StatTiles
-        tiles={[
-          { n: 1, label: 'yes', tone: 'yes' },
-          { n: 2, label: 'no', tone: 'no' },
-          { n: 3, label: 'muted', tone: 'muted' },
-          { n: 4, label: 'ink', tone: 'ink' },
-          { n: 5, label: 'default' },
-          { n: 6, label: 'linked', href: '/x' },
-        ]}
-      />,
-    );
-    expect(screen.getByText('1')).toHaveClass('text-yes');
-    expect(screen.getByText('2')).toHaveClass('text-no');
-    expect(screen.getByText('3')).toHaveClass('text-muted');
-    expect(screen.getByText('4')).toHaveClass('text-ink');
-    expect(screen.getByText('5')).toHaveClass('text-ink');
-    expect(within(screen.getByRole('link')).getByText('6')).toBeInTheDocument();
+});
+
+describe('CongressPicker', () => {
+  const at = (path: string, query = '') => {
+    jest.mocked(usePathname).mockReturnValue(path);
+    jest.mocked(useSearchParams).mockReturnValue(new URLSearchParams(query) as ReadonlyURLSearchParams);
+  };
+  afterEach(() => at('/'));
+  const picker = () => screen.getByRole('button', { name: /Congress$/ });
+  const options = () => screen.getAllByRole('option').map((o) => o.textContent);
+  const option = (c: number) => screen.getByRole('option', { name: new RegExp(`^${c}(st|nd|rd|th) `) });
+
+  test('a change keeps the other filters, drops the paging and keeps the scroll', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    at('/members', `state=OR&party=D&offset=50&page=2&congress=${now}`);
+    const { navigator, track } = renderWithStore(<CongressPicker list="members" congress={now} />);
+    await user.click(picker());
+    await user.click(option(now - 1));
+    // the list and the control, never the Congress picked; before the address changes
+    expect(track.mock.calls).toEqual([['filter', { list: 'members', name: 'congress' }]]);
+    expect(track.mock.invocationCallOrder[0]!).toBeLessThan(navigator.push.mock.invocationCallOrder[0]!);
+    expect(navigator.push).toHaveBeenCalledWith(`/members?state=OR&party=D&congress=${now - 1}`, { scroll: false });
   });
 
-  test('FactList keeps truthy values and zero; renders nothing if none', () => {
-    const { container, rerender } = render(<FactList facts={[{ k: 'A', v: 'x' }, { k: 'B', v: 0 }, { k: 'C', v: '' }, { k: 'D', v: null }]} />);
-    expect(screen.getAllByRole('term').map((t) => t.textContent)).toEqual(['A', 'B']);
-    rerender(<FactList facts={[{ k: 'C', v: '' }]} />);
-    expect(container).toBeEmptyDOMElement();
+  test('choosing the Congress already shown sends nothing', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    const { track } = renderWithStore(<CongressPicker list="votes" congress={now} />);
+    await user.click(picker());
+    await user.click(option(now));
+    expect(track).not.toHaveBeenCalled();
   });
 
-  test('ProgressStrip marks done, final and halted steps', () => {
-    const { container } = render(
-      <ProgressStrip
-        label="Bill progress"
-        steps={[
-          { label: 'Introduced', date: 'Jan 1', done: true },
-          { label: 'Passed', done: true, halted: true },
-          { label: 'Law', done: true, final: true },
-          { label: 'Later', done: false },
-        ]}
-      />,
-    );
-    expect(screen.getByRole('list', { name: 'Bill progress' })).toBeInTheDocument();
-    const dots = container.querySelectorAll('li > span[aria-hidden=true]');
-    expect(dots[0]).toHaveClass('bg-accent');
-    expect(dots[1]).toHaveClass('bg-danger');
-    expect(dots[2]).toHaveClass('bg-success');
-    expect(dots[3]).toHaveClass('bg-surface');
-    expect(screen.getByText('Jan 1')).toBeInTheDocument();
-    expect(screen.getByText('(not yet)')).toBeInTheDocument();
+  test('the current Congress leaves the address', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    at('/votes', `session=2&congress=${now - 1}&offset=25`);
+    const { navigator } = renderWithStore(<CongressPicker list="members" congress={now - 1} />);
+    await user.click(picker());
+    await user.click(option(now));
+    expect(navigator.push).toHaveBeenCalledWith('/votes?session=2', { scroll: false });
   });
 
-  test('ProgressStrip default label', () => {
-    render(<ProgressStrip steps={[{ label: 'x', done: false }]} />);
-    expect(screen.getByRole('list', { name: 'Progress' })).toBeInTheDocument();
+  test('can be chosen with the keyboard, and is at least 48px tall', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    const { navigator } = renderWithStore(<CongressPicker list="members" congress={now} />);
+    await user.tab();
+    expect(picker()).toHaveFocus();
+    await user.keyboard('{Enter}');
+    await user.keyboard('{ArrowDown}{Enter}');
+    expect(navigator.push).toHaveBeenCalledWith(`/?congress=${now - 1}`, { scroll: false });
+    // jsdom lays nothing out: the height is the class on the trigger.
+    expect(picker()).toHaveClass('min-h-12');
+  });
+
+  test('offers the first Congress onwards, newest first, with their years', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    renderWithStore(<CongressPicker list="members" congress={now} first={now - 2} />);
+    await user.click(picker());
+    expect(options()).toHaveLength(3);
+    expect(options()[0]).toMatch(new RegExp(`^${now}\\D+ \\(\\d{4}–\\d{4}\\)`));
+  });
+
+  test('a Congress before the range or after the current one joins the options', async () => {
+    const user = userEvent.setup();
+    const now = currentCongress();
+    const { unmount } = renderWithStore(<CongressPicker list="members" congress={82} />);
+    expect(picker()).toHaveTextContent('82nd (1951–1953)');
+    await user.click(picker());
+    expect(options()).toHaveLength(now - 93 + 2);
+    expect(options().at(-1)).toContain('82nd');
+    await user.keyboard('{Escape}');
+    unmount();
+    renderWithStore(<CongressPicker list="members" congress={now + 1} />);
+    await user.click(picker());
+    expect(options()[0]).toMatch(new RegExp(`^${now + 1}`));
   });
 });

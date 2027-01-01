@@ -2,9 +2,6 @@
 
 import {
   barRows,
-  CALENDAR_SHADES,
-  calendarScene,
-  calendarTable,
   congressBarsScene,
   congressBarsTable,
   MARGINS_LEGEND,
@@ -14,24 +11,16 @@ import {
   marginsTable,
   monthBarsScene,
   monthBarsTable,
-  PARTY_MAP_LEGEND,
   partyMapScene,
   partyMapTable,
   RECORD_LEGEND,
   recordScene,
   recordTable,
-  shareBar,
-  treemapScene,
-  treemapTable,
   type BarRow,
-  type CalendarMeeting,
-  type CalendarProps,
-  type CalendarPick,
   type MarginBar,
   type MarginVote,
   type PartyPoint,
   type RecordIssueBar,
-  type Tile,
 } from '@congress/core/charts/viz';
 import type { LegendItem } from '@congress/core/charts/scene';
 import { ChartFrame, Legend, legendOf } from './core';
@@ -41,11 +30,8 @@ import { SceneSvg } from './draw';
 //   PartyMap:        roll calls by share of each party voting Yea
 //   MarginBars:      roll calls in date order, bar height = Yes minus No
 //   BarRows:         labelled horizontal bars (nomination pipeline, bill stages)
-//   ShareBar:        one 100% bar split by row
 //   MarginsChart:    Senate nomination votes by date and margin
-//   CalendarHeatmap: committee meetings per day, one strip per chamber
 //   RecordChart:     Congressional Record pages per issue, stacked by section
-//   Treemap:         sponsored bills by policy area (optional party strip per tile)
 //   MonthBars:       a small count-per-month bar strip
 //   CongressBars:    the same per Congress
 // They re-render as their data props grow (the charts fill in as details arrive).
@@ -54,14 +40,11 @@ export {
   QUADRANTS,
   RECORD_SECTIONS,
   type BarRow,
-  type CalendarMeeting,
-  type CalendarStrip,
   type MarginBar,
   type MarginVote,
   type PartyPoint,
   type RecordIssueBar,
   type RecordPages,
-  type Tile,
 } from '@congress/core/charts/viz';
 
 // ---------- party-line map ----------
@@ -70,17 +53,16 @@ export function PartyMap({
   points,
   onSelect,
   label,
-  legend = PARTY_MAP_LEGEND,
+  legend,
 }: {
   points: PartyPoint[];
   onSelect: (i: number) => void;
   label?: string;
-  /** Legend items; null hides it (when the card shows its own). */
-  legend?: LegendItem[] | null;
+  legend: LegendItem[];
 }) {
   return (
     <>
-      {legend && <Legend items={legendOf(legend)} />}
+      <Legend items={legendOf(legend)} />
       <ChartFrame name="party-map" draw={(w) => <SceneSvg name="party-map" scene={partyMapScene({ points, label }, w)} onPick={onSelect} />} table={() => partyMapTable({ points })} />
     </>
   );
@@ -109,19 +91,9 @@ export function BarRows({ rows, selected = null, onPick, max }: { rows: BarRow[]
           <span className="bar-track">
             <span className="bar-fill" style={{ width: `${r.fill * 100}%`, background: r.color }} />
           </span>
-          <span className="text-right text-body font-semibold tabular-nums">{r.n.toLocaleString()}</span>
+          <span className="text-right text-body font-bold tabular-nums">{r.n.toLocaleString()}</span>
           <span className="bar-note text-small text-muted">{r.note || ''}</span>
         </div>
-      ))}
-    </div>
-  );
-}
-
-export function ShareBar({ rows }: { rows: BarRow[] }) {
-  return (
-    <div className="breakdown" aria-hidden="true">
-      {shareBar(rows).map((r) => (
-        <span key={r.key} style={{ width: `${r.share * 100}%`, background: r.color }} />
       ))}
     </div>
   );
@@ -138,25 +110,6 @@ export function MarginsChart({ votes, start, end, onSelect }: { votes: MarginVot
   );
 }
 
-// ---------- committee calendar ----------
-
-export function CalendarHeatmap<M extends CalendarMeeting>({ onPick, ...props }: CalendarProps<M> & { onPick: (p: CalendarPick<M>) => void }) {
-  return (
-    <>
-      <div className="legend chart-legend">
-        <span>Fewer</span>
-        {CALENDAR_SHADES.map((s, lv) => (
-          <span key={lv}>
-            <i style={{ background: s.color, ...(s.opacity != null ? { opacity: s.opacity } : {}), borderRadius: 3 }} />
-          </span>
-        ))}
-        <span>More</span>
-      </div>
-      <ChartFrame name="meeting-calendar" draw={(w) => <SceneSvg name="meeting-calendar" scene={calendarScene(props, w)} onPick={onPick} />} table={() => calendarTable(props)} />
-    </>
-  );
-}
-
 // ---------- Congressional Record pages ----------
 
 export function RecordChart({ issues, onSelect }: { issues: RecordIssueBar[]; onSelect: (i: number) => void }) {
@@ -166,24 +119,6 @@ export function RecordChart({ issues, onSelect }: { issues: RecordIssueBar[]; on
       <ChartFrame name="record-pages" draw={(w) => <SceneSvg name="record-pages" scene={recordScene({ issues }, w)} onPick={onSelect} />} table={() => recordTable({ issues })} />
     </>
   );
-}
-
-// ---------- treemap ----------
-
-export function Treemap({
-  tiles,
-  selected,
-  onPick,
-  height,
-  label,
-}: {
-  tiles: Tile[];
-  selected: string | null;
-  onPick: (key: string) => void;
-  height?: number;
-  label?: string;
-}) {
-  return <ChartFrame name="policy-areas" draw={(w) => <SceneSvg name="policy-areas" scene={treemapScene({ tiles, selected, height, label }, w)} onPick={onPick} />} table={() => treemapTable({ tiles })} />;
 }
 
 // ---------- monthly counts ----------

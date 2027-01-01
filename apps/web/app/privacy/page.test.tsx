@@ -6,7 +6,7 @@ describe('PrivacyPage', () => {
   test('is titled Privacy, with its own tab title', () => {
     render(<PrivacyPage />);
     expect(screen.getByRole('heading', { level: 1, name: 'Privacy' })).toBeInTheDocument();
-    expect(metadata.title).toBe('Privacy · Congress');
+    expect(metadata.title).toBe('Privacy | Congress');
   });
 
   test('covers the website and the mobile app separately', () => {

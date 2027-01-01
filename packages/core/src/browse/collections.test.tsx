@@ -103,13 +103,13 @@ describe.each(CASES)('$key', (c) => {
   }
 });
 
-describe('enrich variants', () => {
-  test('amendments with a description or purpose need no detail', () => {
-    const col = COLLECTIONS['amendments']!;
-    expect(col.enrich?.({ congress: C, type: 'SAMDT', number: '1', description: 'd' })).toBeNull();
-    expect(col.enrich?.({ congress: C, type: 'SAMDT', number: '1', purpose: 'p' })).toBeNull();
-  });
+test('one record sent as an object is a list of one, counted as one', async () => {
+  stub = stubFetch({ [url('/crsreport')]: { body: { CRSReports: { id: 'R1' } } } });
+  const r = await COLLECTIONS.crs!.list(makeStore({ config: { demoKey: false } }).dispatch, { congress: 0, sub: '', offset: 0, limit: 50 });
+  expect(r).toEqual({ items: [{ id: 'R1' }], total: 1 });
+});
 
+describe('enrich variants', () => {
   test('treaties with a suffix load the partition', async () => {
     stub = stubFetch({ [url(`/treaty/${C}/5/A`)]: { body: { treaty: [{}] } } });
     const store = makeStore({ config: { demoKey: false } });

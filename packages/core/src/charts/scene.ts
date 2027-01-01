@@ -6,7 +6,7 @@ import { DAY_MS } from '../format';
 // charts/draw.tsx) and the app with react-native-svg (apps/mobile/src/charts/draw.tsx), so
 // both compute the same thing; only the drawing and the pointer handling differ.
 //
-// Colours are CSS custom properties, `var(--c-D)`, `var(--accent)`, `var(--color-blue-300)`:
+// Colours are CSS custom properties, `var(--dem)`, `var(--accent)`:
 // the web uses them as they are, the app resolves them against @congress/ui/tokens for the
 // colour scheme (resolveColor in apps/mobile/src/charts/colors.ts). Mark classes (`grid`,
 // `tick`, `lbl`, `dot`, ...) are the web's `.chart` classes in app/globals.css; the app
@@ -15,10 +15,18 @@ import { DAY_MS } from '../format';
 /** A CSS colour, normally `var(--token)`. */
 export type Color = string;
 
+/** The colour roles the Browse collection charts may draw with: neutrals and the accent. A
+ *  party or vote colour, or an old palette name, is not one (the tests of those charts, here
+ *  and in @congress/ui, fail on it). */
+export const CHART_ROLES: readonly string[] = ['text', 'muted', 'mark', 'border', 'border-strong', 'scale-1', 'scale-2', 'scale-3', 'scale-4', 'scale-5', 'bg', 'surface', 'accent'];
+/** The figures on a scale step (the calendar's counts): text colours only. */
+export const CHART_ON_SCALE_ROLES: readonly string[] = ['on-scale-low', 'on-scale-high'];
+
 export type MarkStyle = {
   fill?: Color;
   fillOpacity?: number;
   stroke?: Color;
+  strokeOpacity?: number;
   strokeWidth?: number;
   opacity?: number;
 };
@@ -96,7 +104,7 @@ export type Scene<P = number> = {
 };
 
 /** A legend entry: swatch colour, text, and its shape (dot by default; ring = an outline). */
-export type LegendItem = { color: Color; text: string; shape?: 'dot' | 'ring'; opacity?: number };
+export type LegendItem = { color: Color; text: string; shape?: 'dot' | 'ring' | 'cross' | 'square'; opacity?: number };
 
 /** A chart's data as a table: the screen-reader / "View as table" fallback. */
 export type DataTable = { caption: string; columns: string[]; rows: (string | number)[][]; numeric?: boolean[] };

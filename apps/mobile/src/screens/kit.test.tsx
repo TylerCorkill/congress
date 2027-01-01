@@ -1,20 +1,15 @@
 import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
-import { Linking, ScrollView, Text as RNText, View } from 'react-native';
-import { createRef } from 'react';
+import { AccessibilityInfo, Dimensions, Linking, Platform, ScrollView, StyleSheet, Text as RNText, TextInput, View } from 'react-native';
+import { createRef, useRef, useState, type ComponentRef } from 'react';
 import { useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { act, fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
 import {
-  AsideCard,
-  Breadcrumbs,
-  CapsHead,
-  ChartCard,
+  ChartFigure,
   CitedText,
   CongressPicker,
   DemoBanner,
-  DetailHeader,
-  DetailLayout,
-  Eyebrow,
+  Failed,
   FilterChips,
   FilterGroup,
   FilterPanel,
@@ -22,29 +17,26 @@ import {
   Footer,
   KeyRequired,
   LegendItems,
-  LinkedRecords,
   NeedsKey,
   OpenOn,
   PageHeader,
-  Panel,
-  PanelHead,
-  ProgressStrip,
+  PanelState,
   RowLink,
   ScreenScroll,
   Sheet,
   SourceCard,
-  StatTiles,
   TextLink,
   ago,
-  rowStyle,
   useClock,
+  useKeepPlace,
   useOpen,
   useScrollTo,
 } from './kit';
 import { renderHookWithStore } from '@congress/test-utils/native';
 import { currentCongress, ordinal } from '@congress/core/format';
+import { PageTitle, RecordHero } from '@congress/ui';
+import { colors } from '@congress/ui/tokens';
 import { pressInAll } from '@congress/test-utils/fixtures/mobile-helpers';
-import { useTheme } from '~/theme';
 
 let mockFetchedAt: { at: number; ttl?: number } | null = null;
 let mockRateLimit: number | null = null;
@@ -125,6 +117,13 @@ describe('links', () => {
     await renderWithStore(<CitedText text={null} congress={119} token="small" tone="muted" />);
   });
 
+  test('a citation is underlined and in the face of the text around it', async () => {
+    await renderWithStore(<CitedText text="Passed with H.R. 5 and more" congress={119} token="reading" family="serif" />);
+    const link = screen.getByRole('link', { name: /H\.R\. 5/ });
+    expect(link).toHaveStyle({ textDecorationLine: 'underline', color: colors.light.accent });
+    expect(link).toHaveStyle({ fontFamily: StyleSheet.flatten(screen.getByText(/Passed with/).props.style).fontFamily });
+  });
+
   test('RowLink is a link when it has an href or handler, inert otherwise', async () => {
     const onPress = jest.fn();
     const { navigator } = await renderWithStore(
@@ -147,47 +146,22 @@ describe('links', () => {
     expect(screen.getByLabelText('inert').props.accessibilityRole).toBeUndefined();
   });
 
-  test('rowStyle: first row has no divider; wide pads more', async () => {
-    const { result } = await renderHookWithStore(() => useTheme());
-    expect(rowStyle(result.current, true).borderTopWidth).toBe(0);
-    expect(rowStyle(result.current, false).borderTopWidth).toBeGreaterThan(0);
-    expect(rowStyle({ ...result.current, wide: true }, false).paddingHorizontal).toBe(24);
-  });
 });
 
 describe('headers', () => {
-  test('Eyebrow, PageHeader with and without extras', async () => {
+  test('PageHeader with and without extras', async () => {
     await renderWithStore(
       <>
         <PageHeader eyebrow="119th Congress" title="Bills" blurb="All of them" actions={<RNText>act</RNText>} />
         <PageHeader title="Plain" />
-        <Eyebrow>Solo</Eyebrow>
+        <PageTitle title="Other" />
       </>,
     );
     expect(screen.getByText('119th Congress')).toBeTruthy();
     expect(screen.getByText('All of them')).toBeTruthy();
     expect(screen.getByText('act')).toBeTruthy();
-    expect(screen.getByText('Plain')).toBeTruthy();
-  });
-
-  test('Breadcrumbs: links before the last, text after', async () => {
-    const { navigator } = await renderWithStore(<Breadcrumbs items={[['Bills', '/'], ['No link', undefined], ['Current', '/x']] as never} />);
-    await fireEvent.press(screen.getByText('Bills'));
-    expect(navigator.push).toHaveBeenCalledWith('/', undefined);
-    expect(screen.getByText('No link')).toBeTruthy();
-    expect(screen.getByText('Current')).toBeTruthy();
-  });
-
-  test('DetailHeader with and without extras, sizes', async () => {
-    await renderWithStore(
-      <>
-        <DetailHeader eyebrow="E" status={<RNText>status</RNText>} title="T1" sub={<RNText>sub</RNText>} actions={<RNText>actions</RNText>} lead={<RNText>lead</RNText>} />
-        <DetailHeader title="T2" size="md" status={<RNText>only status</RNText>} />
-        <DetailHeader title="T3" eyebrow="only eyebrow" />
-        <DetailHeader title="T4" />
-      </>,
-    );
-    for (const t of ['T1', 'T2', 'T3', 'T4', 'status', 'sub', 'actions', 'lead']) expect(screen.getByText(t)).toBeTruthy();
+    // drawn as the title of every other list page
+    expect(StyleSheet.flatten(screen.getByText('Plain').props.style)).toEqual(StyleSheet.flatten(screen.getByText('Other').props.style));
   });
 
   test('OpenOn only for http(s) urls', async () => {
@@ -203,78 +177,42 @@ describe('headers', () => {
   });
 });
 
-describe('layout', () => {
-  test('DetailLayout stacks on phones', async () => {
-    await renderWithStore(
-      <DetailLayout aside={<RNText>rail</RNText>}>
-        <RNText>main</RNText>
-      </DetailLayout>,
-    );
-    expect(screen.getByText('main')).toBeTruthy();
-    expect(screen.getByText('rail')).toBeTruthy();
-  });
-
-  test('DetailLayout on tablets has a rail only with an aside', async () => {
-    const { Dimensions } = require('react-native') as typeof import('react-native');
-    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1024, height: 768, scale: 2, fontScale: 1 });
-    await renderWithStore(
-      <DetailLayout aside={<RNText>rail</RNText>}>
-        <RNText>main</RNText>
-      </DetailLayout>,
-    );
-    expect(screen.getByText('rail')).toBeTruthy();
-    await renderWithStore(
-      <DetailLayout>
-        <RNText>only main</RNText>
-      </DetailLayout>,
-    );
-    expect(screen.getByText('only main')).toBeTruthy();
-  });
-
-  test('Panel, PanelHead, CapsHead, AsideCard', async () => {
+describe('loading and failure', () => {
+  test('PanelState: loading, a failure with and without a retry, and the list’s own retry first', async () => {
+    const retry = jest.fn();
+    const own = jest.fn();
     await renderWithStore(
       <>
-        <Panel label="p1">
-          <RNText>padded</RNText>
-        </Panel>
-        <Panel padded={false} style={{ margin: 1 }}>
-          <RNText>flat</RNText>
-        </Panel>
-        <PanelHead title="Two" blurb="blurb" aside={<RNText>aside</RNText>} />
-        <PanelHead title="Three" level={3} />
-        <CapsHead>Caps</CapsHead>
-        <AsideCard title="Aside card">
-          <RNText>inside</RNText>
-        </AsideCard>
+        <PanelState state={{ loading: true }}>{() => null}</PanelState>
+        <PanelState state={{ loading: false, error: new Error('down') }} onRetry={retry}>
+          {() => null}
+        </PanelState>
+        <PanelState state={{ loading: false, error: new Error('own'), retry: own }} onRetry={retry}>
+          {() => null}
+        </PanelState>
+        <PanelState state={{ loading: false, data: [] }}>{() => <RNText>rows</RNText>}</PanelState>
       </>,
     );
-    for (const t of ['padded', 'flat', 'Two', 'blurb', 'aside', 'Three', 'Caps', 'Aside card', 'inside']) expect(screen.getByText(t)).toBeTruthy();
+    expect(screen.getByText('Loading…')).toBeTruthy();
+    expect(screen.getByText('rows')).toBeTruthy();
+    const again = screen.getAllByRole('button', { name: 'Try again' });
+    await fireEvent.press(again[0]!);
+    await fireEvent.press(again[1]!);
+    expect(retry).toHaveBeenCalledTimes(1);
+    expect(own).toHaveBeenCalledTimes(1);
   });
 
-  test('LinkedRecords: groups, internal and external links, plain labels; empty renders nothing', async () => {
-    const { navigator } = await renderWithStore(
-      <LinkedRecords
-        groups={[
-          {
-            section: 'Bills',
-            items: [
-              { label: 'H.R. 1', href: '/bill/119/hr/1' },
-              { label: 'Site', href: 'https://x.test', external: true },
-              { label: 'Plain' },
-              { label: '' },
-            ],
-          },
-          { section: 'Empty', items: [{ label: '' }] },
-        ]}
-      />,
+  test('Failed says why, with "Try again" only when there is a way', async () => {
+    const retry = jest.fn();
+    await renderWithStore(
+      <>
+        <Failed error={new Error('down')} onRetry={retry} />
+        <Failed error={new Error('gone')} />
+      </>,
     );
-    await fireEvent.press(screen.getByText('H.R. 1'));
-    expect(navigator.push).toHaveBeenCalled();
-    expect(screen.getByText(/Site ↗/)).toBeTruthy();
-    expect(screen.getByText('Plain')).toBeTruthy();
-    expect(screen.queryByText('Empty')).toBeNull();
-    const { toJSON } = await renderWithStore(<LinkedRecords groups={[]} title="Nothing" />);
-    expect(toJSON()).toBeNull();
+    expect(screen.getByText('gone')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Try again' }));
+    expect(retry).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -300,24 +238,20 @@ describe('SourceCard', () => {
 });
 
 describe('filters', () => {
-  test('FilterChips: chips drop their filter; nothing without chips or aside', async () => {
+  test('FilterChips: chips drop their filter; nothing without chips', async () => {
     const { navigator } = await renderWithStore(
       <FilterChips
         chips={[
           { label: '119th Congress', href: '/?x=1' },
           { label: 'House', href: '/' },
         ]}
-        aside={<RNText>count</RNText>}
       />,
     );
     await fireEvent.press(screen.getByLabelText('Remove filter House'));
     expect(navigator.push).toHaveBeenCalledWith('/', { scroll: false });
-    expect(screen.getByText('count')).toBeTruthy();
     expect(screen.getByText('Filtered by')).toBeTruthy();
     const none = await renderWithStore(<FilterChips chips={[]} />);
     expect(none.toJSON()).toBeNull();
-    await renderWithStore(<FilterChips chips={[]} aside={<RNText>only aside</RNText>} />);
-    expect(screen.getByText('only aside')).toBeTruthy();
   });
 
   test('FilterGroup and FilterPanel with Clear filters', async () => {
@@ -345,27 +279,133 @@ describe('filters', () => {
     );
   });
 
+  test('a group legend grows as far as a field label; legend swatches grow with their text', async () => {
+    const window = Dimensions.get('window');
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ ...window, fontScale: 2 });
+    await renderWithStore(
+      <>
+        <FilterGroup legend="State">
+          <RNText>states</RNText>
+        </FilterGroup>
+        <LegendItems items={[{ label: 'Senate', color: 'var(--dem)', shape: 'square' }, { label: 'House', color: 'var(--rep)', shape: 'diamond' }]} />
+      </>,
+    );
+    expect(screen.getByText('State').props.maxFontSizeMultiplier).toBe(1.6);
+    const dot = (label: string) => StyleSheet.flatten((screen.getByText(label, { includeHiddenElements: true }).parent!.children[0] as unknown as { props: { style: object } }).props.style);
+    expect(dot('Senate')).toMatchObject({ width: 13, height: 13 });
+    expect(dot('House')).toMatchObject({ width: 8 * 1.3, height: 8 * 1.3 });
+  });
+
   test('FiltersButton labels with and without a count', async () => {
     const onPress = jest.fn();
     await renderWithStore(<FiltersButton count={2} onPress={onPress} />);
     await fireEvent.press(screen.getByTestId('filters-button'));
     expect(onPress).toHaveBeenCalled();
-    expect(screen.getByText('Filters · 2')).toBeTruthy();
+    expect(screen.getByText('Filters (2)')).toBeTruthy();
     await renderWithStore(<FiltersButton count={0} onPress={onPress} />);
     expect(screen.getByText('Filters')).toBeTruthy();
   });
 
-  test('Sheet shows its children and closes by Done or the backdrop', async () => {
-    const onClose = jest.fn();
+  // The Filters button and its sheet, as the lists wire them.
+  function Filtering() {
+    const [open, setOpen] = useState(false);
+    const button = useRef<ComponentRef<typeof View>>(null);
+    return (
+      <>
+        <FiltersButton ref={button} count={0} onPress={() => setOpen(true)} />
+        <Sheet open={open} onClose={() => setOpen(false)} title="Filter bills" returnTo={button}>
+          <RNText>sheet body</RNText>
+        </Sheet>
+      </>
+    );
+  }
+  const closers = {
+    Done: () => fireEvent.press(screen.getByTestId('sheet-done')),
+    'a tap outside': () => fireEvent.press(screen.getByLabelText('Close', { includeHiddenElements: true })),
+    "Android's back button": () => fireEvent(screen.getByTestId('filter-sheet'), 'requestClose'),
+  };
+
+  test.each(['ios', 'android'] as const)('Sheet on %s: each way of closing, with screen reader focus in and back', async (platform) => {
+    const os = Platform.OS;
+    Platform.OS = platform;
+    jest.useFakeTimers();
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
+    // the label of the view each focus event went to
+    const focused = () => focus.mock.calls.map(([node, event]) => `${event} ${(node as unknown as { props: { accessibilityLabel?: string; testID?: string } }).props.accessibilityLabel ?? ''}`);
+    try {
+      await renderWithStore(<Filtering />);
+      for (const close of Object.values(closers)) {
+        focus.mockClear();
+        await fireEvent.press(screen.getByTestId('filters-button'));
+        expect(screen.getByText('sheet body')).toBeTruthy();
+        await fireEvent(screen.getByTestId('filter-sheet'), 'show');
+        expect(focused()).toEqual(['focus Filter bills']);
+        // the native view stays until iOS has dismissed it; the test renderer drops it at once
+        const sheet = screen.getByTestId('filter-sheet');
+        await close();
+        // iOS tells when the modal has gone; Android gets a short delay
+        if (platform === 'ios') await act(async () => void (sheet.props.onDismiss as () => void)());
+        else await act(async () => void jest.advanceTimersByTime(100));
+        expect(focused()).toEqual(['focus Filter bills', 'focus Filters']);
+        expect(screen.queryByText('sheet body')).toBeNull();
+      }
+    } finally {
+      jest.useRealTimers();
+      Platform.OS = os;
+    }
+  });
+
+  test('Sheet without a button to return to moves focus only inward', async () => {
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
     await renderWithStore(
-      <Sheet open onClose={onClose} title="Filter bills">
-        <RNText>sheet body</RNText>
+      <Sheet open onClose={() => {}} title="Filter bills">
+        <RNText>b</RNText>
       </Sheet>,
     );
-    expect(screen.getByText('sheet body')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('sheet-done'));
-    await fireEvent.press(screen.getByLabelText('Close'));
-    expect(onClose).toHaveBeenCalledTimes(2);
+    focus.mockClear();
+    await fireEvent(screen.getByTestId('filter-sheet'), 'dismiss');
+    expect(focus).not.toHaveBeenCalled();
+    expect(screen.getByRole('header', { name: 'Filter bills' })).toBeTruthy();
+  });
+
+  test('Sheet scrolls the focused field into view when the keyboard resizes it', async () => {
+    const measureLayout = jest.fn((_inner: unknown, done: (x: number, y: number) => void) => done(0, 500));
+    const field = jest.spyOn(TextInput.State, 'currentlyFocusedInput').mockReturnValue({ measureLayout } as never);
+    const proto = ScrollView.prototype as unknown as Record<string, jest.Mock>;
+    proto.getInnerViewRef.mockReturnValue({});
+    proto.scrollTo.mockClear();
+    await renderWithStore(
+      <Sheet open onClose={() => {}} title="Filter bills">
+        <RNText>b</RNText>
+      </Sheet>,
+    );
+    const layout = async () => {
+      await fireEvent(screen.getByTestId('sheet-scroll'), 'layout');
+      await act(() => new Promise((done) => requestAnimationFrame(done)));
+    };
+    await layout();
+    expect(proto.scrollTo).toHaveBeenLastCalledWith({ y: 452, animated: false });
+    // nothing focused: nothing to do
+    proto.scrollTo.mockClear();
+    field.mockReturnValue(null as never);
+    await layout();
+    expect(proto.scrollTo).not.toHaveBeenCalled();
+  });
+
+  test('every chip and Clear filters are at least 44pt tall', async () => {
+    await renderWithStore(
+      <>
+        <FilterChips chips={[{ label: 'House', href: '/' }]} />
+        <FilterPanel clearHref="/">
+          <RNText>panel of filters</RNText>
+        </FilterPanel>
+      </>,
+    );
+    expect(screen.getByRole('button', { name: 'Remove filter House' })).toHaveStyle({ minHeight: 44, borderWidth: 1 });
+    expect(screen.getByText('Remove')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Clear filters' })).toHaveStyle({ minHeight: 44 });
+    await fireEvent(screen.getByRole('link', { name: 'Clear filters' }), 'focus');
+    expect(screen.getByRole('link', { name: 'Clear filters' })).toHaveStyle({ outlineWidth: 3 });
   });
 
   test('CongressPicker keeps params, resets paging and drops the param for the current Congress', async () => {
@@ -388,49 +428,30 @@ describe('filters', () => {
 });
 
 describe('charts and figures', () => {
-  test('ChartCard: hideable, legend hidden with the chart', async () => {
+  test('ChartFigure: "Hide chart" takes the legend and the chart, not the sentence', async () => {
     await renderWithStore(
-      <ChartCard title="A chart" blurb="about" legend={<RNText>legend</RNText>} hideable>
+      <ChartFigure title="A chart" blurb="about" legend={<RNText>legend</RNText>}>
         <RNText>the chart</RNText>
-      </ChartCard>,
+      </ChartFigure>,
     );
-    expect(screen.getByText('the chart')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Hide chart'));
+    expect(screen.getByRole('header', { name: 'A chart' })).toBeTruthy();
+    expect(screen.getByText('legend')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Hide chart' }));
     expect(screen.queryByText('the chart')).toBeNull();
     expect(screen.queryByText('legend')).toBeNull();
-    await fireEvent.press(screen.getByText('Show chart'));
+    expect(screen.getByText('about')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Show chart' }));
     expect(screen.getByText('the chart')).toBeTruthy();
-  });
-
-  test('ChartCard: legend only, and neither', async () => {
-    await renderWithStore(
-      <ChartCard title="L" legend={<RNText>just legend</RNText>}>
-        <RNText>c1</RNText>
-      </ChartCard>,
-    );
-    expect(screen.getByText('just legend')).toBeTruthy();
-    await renderWithStore(
-      <ChartCard title="N">
-        <RNText>c2</RNText>
-      </ChartCard>,
-    );
-    expect(screen.getByText('c2')).toBeTruthy();
-    await renderWithStore(
-      <ChartCard title="H" hideable>
-        <RNText>c3</RNText>
-      </ChartCard>,
-    );
-    expect(screen.getByText('c3')).toBeTruthy();
   });
 
   test('LegendItems draws every shape', async () => {
     await renderWithStore(
       <LegendItems
         items={[
-          { label: 'dot', color: 'var(--c-D)' },
-          { label: 'sq', color: 'var(--c-R)', shape: 'square' },
-          { label: 'dia', color: 'var(--c-I)', shape: 'diamond' },
-          { label: 'ring', color: 'var(--c-D)', shape: 'ring' },
+          { label: 'dot', color: 'var(--dem)' },
+          { label: 'sq', color: 'var(--rep)', shape: 'square' },
+          { label: 'dia', color: 'var(--ind)', shape: 'diamond' },
+          { label: 'ring', color: 'var(--dem)', shape: 'ring' },
         ]}
       />,
     );
@@ -457,40 +478,6 @@ describe('charts and figures', () => {
     expect(screen.getByText(/Counts needs/)).toBeTruthy();
   });
 
-  test('StatTiles: tones and links', async () => {
-    const { navigator } = await renderWithStore(
-      <StatTiles
-        tiles={[
-          { n: 10, label: 'Yea', tone: 'yes' },
-          { n: 2, label: 'Nay', tone: 'no' },
-          { n: 1, label: 'Absent', tone: 'muted' },
-          { n: 5, label: 'Present', tone: 'ink', href: '/votes' },
-          { n: 6, label: 'Plain' },
-        ]}
-      />,
-    );
-    await fireEvent.press(screen.getByText('Present'));
-    expect(navigator.push).toHaveBeenCalledWith('/votes', undefined);
-    expect(screen.getByText('Plain')).toBeTruthy();
-  });
-
-  test('ProgressStrip: every state, and labels', async () => {
-    await renderWithStore(
-      <ProgressStrip
-        steps={[
-          { label: 'Introduced', date: 'Jan 3', done: true },
-          { label: 'Passed House', done: true },
-          { label: 'Failed', halted: true, done: false },
-          { label: 'Law', done: true, final: true },
-          { label: 'Pending', done: false },
-        ]}
-        label="Bill"
-      />,
-    );
-    expect(screen.getByLabelText(/^Bill: Introduced done Jan 3, Passed House done, Failed halted, Law done, Pending not yet$/)).toBeTruthy();
-    await renderWithStore(<ProgressStrip steps={[{ label: 'One', done: false }]} />);
-    expect(screen.getByLabelText('Progress: One not yet')).toBeTruthy();
-  });
 });
 
 describe('DemoBanner and Footer', () => {
@@ -516,6 +503,16 @@ describe('DemoBanner and Footer', () => {
     expect(screen.getByText('Get a free key')).toBeTruthy();
   });
 
+  test('a summary with its wording in demo mode; an alert when rate limited', async () => {
+    await renderWithStore(<DemoBanner />, { config: { demoKey: true } });
+    expect(screen.getByText('Demo key.').parent!.props.accessibilityRole).toBe('summary');
+    expect(screen.getByText('Limited to about 10 requests an hour, so counts and charts are off.')).toBeTruthy();
+    mockRateLimit = Date.now() + 10 * 60_000;
+    await renderWithStore(<DemoBanner />);
+    expect(screen.getByText('Rate limit reached.').parent!.props.accessibilityRole).toBe('alert');
+    expect(screen.getByText(/^congress\.gov is refusing requests until about .+; screens show what is cached\.$/)).toBeTruthy();
+  });
+
   test('a past rate-limit time is not limited', async () => {
     mockRateLimit = Date.now() - 1000;
     const { toJSON } = await renderWithStore(<DemoBanner />);
@@ -532,6 +529,31 @@ describe('DemoBanner and Footer', () => {
 });
 
 describe('ScreenScroll', () => {
+  test('on Android, where the keyboard covers the window, it pads for it', async () => {
+    const os = Platform.OS;
+    Platform.OS = 'android';
+    try {
+      await renderWithStore(
+        <ScreenScroll title="Plain" testID="scroll">
+          <RNText>body</RNText>
+        </ScreenScroll>,
+      );
+      expect(screen.getByTestId('scroll')).toBeTruthy();
+    } finally {
+      Platform.OS = os;
+    }
+  });
+
+  test('keeps a focused field above the keyboard, measured from where the screen starts', async () => {
+    await renderWithStore(
+      <ScreenScroll title="Plain" testID="scroll">
+        <RNText>body</RNText>
+      </ScreenScroll>,
+    );
+    await fireEvent(screen.getByTestId('keyboard-box'), 'layout');
+    expect(screen.getByTestId('scroll').props.automaticallyAdjustKeyboardInsets).toBe(true);
+  });
+
   test('wraps content with the banner and footer; pull to refresh; share header', async () => {
     const onRefresh = jest.fn();
     await renderWithStore(
@@ -555,6 +577,126 @@ describe('ScreenScroll', () => {
       </ScreenScroll>,
     );
     expect(screen.getByTestId('plain').props.refreshControl).toBeUndefined();
+  });
+
+  const hero = <RecordHero number="House vote 355" title="On Passage" />;
+  type Node = { type: string; props: Record<string, unknown>; children: (Node | string)[] | null };
+  // testIDs and text, in drawing order
+  const order = (n: Node | string): string[] => (typeof n === 'string' ? [n] : [...(n.props.testID ? [n.props.testID as string] : []), ...(n.children ?? []).flatMap(order)]);
+
+  test.each([
+    ['phone', 390, 16],
+    ['tablet', 820, 24],
+  ])('with and without a band on a %s', async (_name, width, padding) => {
+    const { Dimensions } = require('react-native') as typeof import('react-native');
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width, height: 1180, scale: 2, fontScale: 1 });
+    const pad = { padding, gap: 18, paddingBottom: 32 };
+    await renderWithStore(
+      <ScreenScroll title="Plain" testID="scroll" onRefresh={() => {}}>
+        <RNText>content</RNText>
+      </ScreenScroll>,
+    );
+    let sv = screen.getByTestId('scroll');
+    expect(sv.props.contentContainerStyle).toEqual(pad);
+    expect(sv.props.style).toBeUndefined();
+    expect(sv.props.refreshControl.props).toMatchObject({ tintColor: colors.light.accent, colors: [colors.light.accent] });
+    expect(sv.props.refreshControl.props.progressBackgroundColor).toBeUndefined();
+    expect(screen.queryByTestId('overscroll-fill')).toBeNull();
+
+    const view = await renderWithStore(
+      <ScreenScroll title="Banded" testID="banded" band={hero} onRefresh={() => {}}>
+        <RNText>content</RNText>
+      </ScreenScroll>,
+      { config: { demoKey: true } },
+    );
+    sv = screen.getByTestId('banded');
+    // nothing insets the band: the padding moves to the content under it
+    expect(sv.props.contentContainerStyle).toEqual({ flexGrow: 1, backgroundColor: colors.light.bg });
+    expect(sv.props.style).toEqual({ backgroundColor: colors.light.masthead });
+    expect(sv.props.refreshControl.props).toMatchObject({ tintColor: colors.light.onMasthead, colors: [colors.light.onMasthead], progressBackgroundColor: colors.light.masthead });
+    expect(screen.getByTestId('overscroll-fill')).toHaveStyle({ top: '100%', backgroundColor: colors.light.bg });
+    expect(screen.getByText('content').parent).toHaveStyle(pad);
+    expect(screen.getByRole('header', { name: 'On Passage' })).toBeTruthy();
+    const drawn = order(view.toJSON() as unknown as Node);
+    const at = ['On Passage', 'demo-banner', 'content'].map((x) => drawn.indexOf(x));
+    expect(at[0]).toBeGreaterThanOrEqual(0);
+    expect(at).toEqual([...at].sort((a, b) => a - b));
+  });
+
+  test('a change of width goes back to the block that was at the top', async () => {
+    const proto = ScrollView.prototype as unknown as Record<string, jest.Mock>;
+    proto.getInnerViewRef.mockReturnValue({});
+    proto.scrollTo.mockClear();
+    const window = Dimensions.get('window');
+    const sized = (width: number) => act(() => Dimensions.set({ window: { ...window, width } }));
+    const relayout = () => act(() => new Promise((done) => setTimeout(done, 200)));
+    // where the two blocks are, and their heights
+    const at = { first: [200, 0], second: [300, 400] };
+    const block = (name: keyof typeof at) => ({ current: { measureLayout: (_inner: unknown, done: (x: number, y: number, w: number, h: number) => void) => done(0, at[name][0]!, 0, at[name][1]!) } }) as never;
+    const blocks = [block('first'), block('second'), createRef<View>() as never];
+    function Probe() {
+      useKeepPlace(blocks);
+      return null;
+    }
+    await sized(390);
+    await renderWithStore(
+      <ScreenScroll title="Keep" testID="keep">
+        <Probe />
+      </ScreenScroll>,
+    );
+    const scrolled = (y: number, width = 390) => fireEvent.scroll(screen.getByTestId('keep'), { nativeEvent: { contentOffset: { x: 0, y }, layoutMeasurement: { width, height: 800 } } });
+    // above the first block: left where it is
+    await scrolled(50);
+    await sized(820);
+    await relayout();
+    expect(proto.scrollTo).not.toHaveBeenCalled();
+
+    // a quarter of the way into the second block
+    await scrolled(400, 820);
+    await scrolled(0, 390); // another width's offset says nothing
+    await sized(1180);
+    await scrolled(0, 1180); // nor does the relayout's own
+    at.second = [500, 200];
+    await relayout();
+    expect(proto.scrollTo).toHaveBeenLastCalledWith({ y: 550, animated: false });
+
+    // no inner view: nothing to measure against
+    proto.scrollTo.mockClear();
+    proto.getInnerViewRef.mockReturnValue(null);
+    await scrolled(400, 1180);
+    await sized(390);
+    await relayout();
+    expect(proto.scrollTo).not.toHaveBeenCalled();
+    await act(() => Dimensions.set({ window }));
+  });
+
+  test('between two blocks, a change of width keeps how far along the way to the next one the screen was', async () => {
+    const proto = ScrollView.prototype as unknown as Record<string, jest.Mock>;
+    proto.getInnerViewRef.mockReturnValue({});
+    proto.scrollTo.mockClear();
+    const window = Dimensions.get('window');
+    const sized = (width: number) => act(() => Dimensions.set({ window: { ...window, width } }));
+    const at = { first: [200, 100], second: [1300, 400], third: [1800, 100] };
+    const block = (name: keyof typeof at) => ({ current: { measureLayout: (_inner: unknown, done: (x: number, y: number, w: number, h: number) => void) => done(0, at[name][0]!, 0, at[name][1]!) } }) as never;
+    // Out of reading order, to show the order doesn't matter.
+    const blocks = [block('third'), block('second'), block('first')];
+    function Probe() {
+      useKeepPlace(blocks);
+      return null;
+    }
+    await sized(390);
+    await renderWithStore(
+      <ScreenScroll title="Keep" testID="keep">
+        <Probe />
+      </ScreenScroll>,
+    );
+    // halfway from the first block's end (300) to the second (1300)
+    await fireEvent.scroll(screen.getByTestId('keep'), { nativeEvent: { contentOffset: { x: 0, y: 800 }, layoutMeasurement: { width: 390, height: 800 } } });
+    await sized(820);
+    at.second = [700, 200];
+    await act(() => new Promise((done) => setTimeout(done, 200)));
+    expect(proto.scrollTo).toHaveBeenLastCalledWith({ y: 500, animated: false });
+    await act(() => Dimensions.set({ window }));
   });
 
   test('useScrollTo scrolls the screen to a view', async () => {
@@ -596,29 +738,22 @@ describe('pressed states and the wide layout', () => {
         <RNText>row</RNText>
       </RowLink>
       <FilterChips chips={[{ label: 'chip', href: '/' }]} />
-      <Breadcrumbs items={[['A', '/a'], ['B', undefined]] as never} />
-      <LinkedRecords groups={[{ section: 'S', items: [{ label: 'one', href: '/one' }] }]} />
-      <StatTiles tiles={[{ n: 1, label: 'tile', href: '/t' }, { n: 2, label: 'plain' }]} />
       <FilterPanel clearHref="/">
-        <RNText>f</RNText>
+        <RNText>panel of filters</RNText>
       </FilterPanel>
-      <DetailHeader title="Wide" eyebrow="e" />
-      <Panel>
-        <RNText>panel</RNText>
-      </Panel>
     </>
   );
 
   test('every pressable draws in its pressed state', async () => {
     await renderWithStore(everything);
-    expect(await pressInAll(screen, fireEvent as never)).toBeGreaterThan(4);
+    expect(await pressInAll(screen, fireEvent as never)).toBeGreaterThan(2);
   });
 
   test('on a tablet', async () => {
     const { Dimensions } = require('react-native') as typeof import('react-native');
     jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1024, height: 768, scale: 2, fontScale: 1 });
     await renderWithStore(<ScreenScroll title="Wide">{everything}</ScreenScroll>);
-    expect(screen.getByText('Wide')).toBeTruthy();
+    expect(screen.getByText('panel of filters')).toBeTruthy();
     await pressInAll(screen, fireEvent as never);
   });
 });

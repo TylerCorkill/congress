@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'React Aria `TextField` and `SearchField`; replace `.field` inputs. The label is a real `<label>`; without one pass `aria-label`. **SearchField:** Escape clears it, and the × button clears it too.',
+          'React Aria `TextField` and `SearchField`. The label is a real `<label>`; without one pass `aria-label`. **SearchField:** Escape clears it, and the "Clear" button clears it too.',
       },
     },
   },
@@ -23,6 +23,8 @@ export const Disabled: Story = { args: { isDisabled: true, defaultValue: 'HR 368
 export const Wide: Story = {
   args: { label: 'Filter this page', placeholder: 'Search titles, sponsors, actions…', size: undefined, className: 'max-w-md', inputClassName: 'w-full' },
 };
+
+export const DisabledSearch: Story = { render: () => <SearchField label="Articles" defaultValue="Senate" isDisabled className="max-w-md" /> };
 
 export const Search: Story = {
   render: () => (

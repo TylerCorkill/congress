@@ -24,13 +24,13 @@ describe('parseBillsParams', () => {
 
 describe('parseMembersParams', () => {
   test('defaults', () => {
-    expect(parseMembersParams({})).toEqual({ state: '', chamber: '', party: '', status: '', congress: currentCongress(), offset: 0 });
+    expect(parseMembersParams({})).toEqual({ state: '', chamber: '', party: '', status: '', q: '', congress: currentCongress(), offset: 0 });
   });
   test.each([
-    [{ state: 'or', chamber: 'senate', party: 'd', current: 'true', congress: '118', offset: '5' }, { state: 'OR', chamber: 'senate', party: 'D', status: 'current', congress: 118, offset: 5 }],
-    [{ state: 'ZZ', chamber: 'both', party: 'X', current: 'false', congress: '9999' }, { state: '', chamber: '', party: '', status: 'former', congress: currentCongress(), offset: 0 }],
-    [{ chamber: 'house', party: 'I', current: 'all' }, { state: '', chamber: 'house', party: 'I', status: 'all', congress: currentCongress(), offset: 0 }],
-    [{ current: 'maybe' }, { state: '', chamber: '', party: '', status: '', congress: currentCongress(), offset: 0 }],
+    [{ state: 'or', chamber: 'senate', party: 'd', current: 'true', congress: '118', offset: '5' }, { state: 'OR', chamber: 'senate', party: 'D', status: 'current', q: '', congress: 118, offset: 5 }],
+    [{ state: 'ZZ', chamber: 'both', party: 'X', current: 'false', congress: '9999' }, { state: '', chamber: '', party: '', status: 'former', q: '', congress: currentCongress(), offset: 0 }],
+    [{ chamber: 'house', party: 'I', current: 'all', q: ' ann lee ' }, { state: '', chamber: 'house', party: 'I', status: 'all', q: 'ann lee', congress: currentCongress(), offset: 0 }],
+    [{ current: 'maybe' }, { state: '', chamber: '', party: '', status: '', q: '', congress: currentCongress(), offset: 0 }],
   ])('%j', (sp, out) => {
     expect(parseMembersParams(sp)).toEqual(out);
   });
@@ -63,6 +63,8 @@ describe('parseCongressParam / parseSearchParams', () => {
   test('parseSearchParams trims q to 300 characters', () => {
     expect(parseSearchParams({ q: 'x'.repeat(400), congress: '117' })).toEqual({ q: 'x'.repeat(300), congress: 117 });
     expect(parseSearchParams({})).toEqual({ q: '', congress: currentCongress() });
+    expect(parseSearchParams({ q: 'farm', show: 'titles', offset: '50' })).toMatchObject({ show: 'titles', offset: 50 });
+    expect(parseSearchParams({ q: 'farm', show: 'other', offset: '50' })).toStrictEqual({ q: 'farm', congress: currentCongress() });
   });
 });
 
@@ -97,6 +99,12 @@ describe('parseCollectionRoute', () => {
       colKey: 'amendments', params: { congress: '117', type: 'a', empty: '' }, key: 'amendments?congress=117&type=a&empty=',
     });
   });
+  test('an offset that is no offset becomes one, or goes', () => {
+    const offset = (o: string) => parseCollectionRoute({ key: 'amendments' }, { offset: o })!.params.offset;
+    expect(offset('100')).toBe('100');
+    expect(offset('1.5')).toBe('1');
+    for (const o of ['-20', '0', 'nope', '', 'Infinity', '0.5']) expect(offset(o)).toBeUndefined();
+  });
   test('unknown key', () => {
     expect(parseCollectionRoute({ key: 'nope' }, {})).toBeNull();
     expect(parseCollectionRoute({}, {})).toBeNull();
@@ -106,6 +114,14 @@ describe('parseCollectionRoute', () => {
 describe('parseBillRoute', () => {
   test('valid', () => {
     expect(parseBillRoute({ congress: '117', type: 'HR', number: '3684' })).toEqual({ congress: 117, type: 'hr', number: 3684, key: '117-hr-3684' });
+  });
+  test('?tab= names one of the seven tabs, and is left out of the key', () => {
+    const p = { congress: '119', type: 'hr', number: '1' };
+    for (const tab of ['actions', 'cosponsors', 'votes', 'amendments', 'summaries', 'text', 'related']) expect(parseBillRoute(p, { tab })).toMatchObject({ tab, key: '119-hr-1' });
+    expect(parseBillRoute(p, { tab: ['text', 'votes'] })?.tab).toBe('text');
+  });
+  test.each([{}, { tab: '' }, { tab: 'nonsense' }, { tab: 'Text' }])('no tab, never "not found": %j', (sp) => {
+    expect(parseBillRoute({ congress: '119', type: 'hr', number: '1' }, sp)).toEqual({ congress: 119, type: 'hr', number: 1, key: '119-hr-1' });
   });
   test.each([
     [{ congress: 'x', type: 'hr', number: '1' }],
@@ -182,6 +198,8 @@ describe('record routes', () => {
   test('committee meeting', () => {
     expect(parseCommitteeMeetingRoute({ congress: '117', chamber: 'joint', id: '99' })).toEqual({ congress: 117, chamber: 'joint', id: '99', key: '117-joint-99' });
     expect(parseCommitteeMeetingRoute({ congress: '117', chamber: 'x', id: '99' })).toBeNull();
+    // A meeting of no one chamber, as the lists link it.
+    expect(parseCommitteeMeetingRoute({ congress: '119', chamber: 'NoChamber', id: '338960' })).toEqual({ congress: 119, chamber: 'nochamber', id: '338960', key: '119-nochamber-338960' });
     expect(parseCommitteeMeetingRoute({ congress: '117', chamber: 'house', id: '9 9' })).toBeNull();
   });
   test('communication', () => {

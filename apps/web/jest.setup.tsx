@@ -47,7 +47,7 @@ jest.mock('next/script', () => {
 
 jest.mock('next/font/google', () => {
   const font = () => ({ className: 'font-mock', variable: '--font-mock', style: { fontFamily: 'mock' } });
-  return { Public_Sans: font, Source_Serif_4: font, Geist: font, Geist_Mono: font };
+  return { Karla: font, Libre_Caslon_Text: font, Geist: font, Geist_Mono: font };
 });
 
 jest.mock('next/server', () => ({ connection: jest.fn(async () => {}) }));

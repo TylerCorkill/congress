@@ -18,11 +18,15 @@ export const DAY = 24 * HOUR;
 export const cacheDir = () =>
   process.env.CONGRESS_CACHE_DIR || (process.env.VERCEL ? path.join(tmpdir(), 'congress-api') : path.join('.next', 'cache', 'congress-api'));
 
-/** How long a congress.gov response (or an aggregate built from them, keyed by its own path) stays fresh, in ms. */
-export function ttlFor(apiPath: string): number {
-  const fp = /^fingerprint\/v\d+\/(\d+)$/.exec(apiPath);
-  // A whole Congress's fingerprint (fingerprint.ts): a day while the Congress sits, 30 days once it's over.
-  if (fp) return Number(fp[1]) >= currentCongress() ? DAY : 30 * DAY;
+/**
+ * How long a congress.gov response (or an aggregate built from them, keyed by its own path) stays
+ * fresh, in ms. builtAt: when it was written (now, if it is about to be).
+ */
+export function ttlFor(apiPath: string, builtAt = Date.now()): number {
+  const whole = /^(?:fingerprint|titles)\/v\d+\/(\d+)$/.exec(apiPath);
+  // A whole Congress's fingerprint (fingerprint.ts) or bill titles (titles.ts): 30 days if it
+  // was built once the Congress was over, else a day, so it is built again after the end.
+  if (whole) return Number(whole[1]) >= currentCongress(builtAt) ? DAY : 30 * DAY;
   if (apiPath.startsWith('member')) return DAY;
   if (apiPath.startsWith('congress')) return 7 * DAY;
   // A published roll call or Record issue doesn't change; the charts fetch hundreds.
@@ -33,20 +37,25 @@ export function ttlFor(apiPath: string): number {
 
 const cacheFile = (key: string) => path.join(cacheDir(), createHash('sha1').update(key).digest('hex') + '.json');
 
-/** The body cached under key if it is younger than ttl (ms), without producing it when it isn't. */
-export async function readCached(key: string, ttl: number): Promise<Fetched | null> {
+/** A life in ms, or how to tell it from when the entry was written (ttlFor). */
+export type Ttl = number | ((builtAt: number) => number);
+const lifeOf = (ttl: Ttl, builtAt: number) => (typeof ttl === 'function' ? ttl(builtAt) : ttl);
+
+/** The body cached under key if it is younger than ttl, without producing it when it isn't. */
+export async function readCached(key: string, ttl: Ttl): Promise<Fetched | null> {
   let entry: { t?: unknown; body?: unknown };
   try {
     entry = JSON.parse(await readFile(cacheFile(key), 'utf8'));
   } catch {
     return null; // missing or unreadable: produce it
   }
-  if (typeof entry?.t !== 'number' || entry.body === undefined || entry.body === null || Date.now() - entry.t >= ttl) return null;
-  return { kind: 'fetched', body: entry.body, at: entry.t, ttl };
+  if (typeof entry?.t !== 'number' || entry.body === undefined || entry.body === null) return null;
+  const life = lifeOf(ttl, entry.t);
+  return Date.now() - entry.t >= life ? null : { kind: 'fetched', body: entry.body, at: entry.t, ttl: life };
 }
 
 /** The body cached under key if it is younger than ttl (and fresh is false), else produce()'s, stored. */
-export async function cached(key: string, ttl: number, fresh: boolean, produce: () => Promise<unknown>): Promise<Fetched> {
+export async function cached(key: string, ttl: Ttl, fresh: boolean, produce: () => Promise<unknown>): Promise<Fetched> {
   if (!fresh) {
     const hit = await readCached(key, ttl);
     if (hit) return hit;
@@ -58,7 +67,7 @@ export async function cached(key: string, ttl: number, fresh: boolean, produce: 
   } catch (e) {
     console.error(`cache write ${key}:`, e); // still serve the response
   }
-  return { kind: 'fetched', body, at, ttl };
+  return { kind: 'fetched', body, at, ttl: lifeOf(ttl, at) };
 }
 
 let tmpSeq = 0;

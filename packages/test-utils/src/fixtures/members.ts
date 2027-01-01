@@ -125,3 +125,49 @@ export const sponsoredEnvelope = (
   request: { bioguideId: 'W000779', contentType: 'application/json', format: 'json' },
   ...over,
 });
+
+type Term = NonNullable<MemberDetail['terms']>[number];
+
+/** One two-year term from `start`; a House one unless said otherwise. */
+export const memberTerm = (start: number, over: Partial<Term> & { district?: number } = {}): Term => ({
+  chamber: 'House of Representatives',
+  congress: (start - 1787) / 2,
+  startYear: start,
+  endYear: start + 2,
+  ...over,
+});
+
+/** A current Texas Republican in the House since 2017, redistricted in 2023. */
+export const memberDetailRedistricted = (over: Partial<MemberDetail> = {}): MemberDetail =>
+  memberDetail({
+    bioguideId: 'A000375',
+    state: 'Texas',
+    birthYear: '1972',
+    partyHistory: [{ partyName: 'Republican', partyAbbreviation: 'R', startYear: 2017 }],
+    leadership: undefined,
+    terms: [
+      memberTerm(2017, { district: 19 }),
+      memberTerm(2019, { district: 19 }),
+      memberTerm(2021, { district: 19 }),
+      memberTerm(2023, { district: 13 }),
+      memberTerm(2025, { district: 13, endYear: undefined }),
+    ],
+    ...over,
+  });
+
+/** Bills spread over policy areas (null: none assigned yet), newest number first. */
+export const sponsoredCareer = (spread: [area: string | null, count: number][], congress = 119, from = 0): SponsoredItem[] =>
+  spread
+    .flatMap(([area, count]) => Array.from({ length: count }, () => area))
+    .map((area, i) =>
+      sponsoredItem({
+        congress,
+        number: String(from + i + 1),
+        title: `${area ?? 'Unassigned'} bill ${from + i + 1}`,
+        policyArea: area ? { name: area } : undefined,
+        url: `https://api.congress.gov/v3/bill/${congress}/s/${from + i + 1}?format=json`,
+      }),
+    );
+
+/** Fourteen subjects (two past the twelve a page shows first) and three bills with none. */
+export const FOURTEEN_SUBJECTS: [string | null, number][] = [...Array.from({ length: 14 }, (_, i): [string, number] => [`Subject ${String.fromCharCode(65 + i)}`, 15 - i]), [null, 3]];

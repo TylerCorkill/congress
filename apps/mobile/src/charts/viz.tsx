@@ -2,9 +2,6 @@ import { useMemo } from 'react';
 import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 import {
   barRows,
-  CALENDAR_SHADES,
-  calendarScene,
-  calendarTable,
   congressBarsScene,
   congressBarsTable,
   MARGINS_LEGEND,
@@ -14,29 +11,20 @@ import {
   marginsTable,
   monthBarsScene,
   monthBarsTable,
-  PARTY_MAP_LEGEND,
   partyMapScene,
   partyMapTable,
   RECORD_LEGEND,
   recordScene,
   recordTable,
-  shareBar,
-  treemapScene,
-  treemapTable,
   type BarRow,
-  type CalendarMeeting,
-  type CalendarPick,
-  type CalendarProps,
   type MarginBar,
   type MarginVote,
   type PartyPoint,
   type RecordIssueBar,
-  type Tile,
 } from '@congress/core/charts/viz';
 import type { LegendItem } from '@congress/core/charts/scene';
 import { useTheme } from '~/theme';
 import { resolveColor } from './colors';
-import { useChartFontScale } from './draw';
 import { ChartBox, Legend, useChartWidth } from './frame';
 
 // The Browse, /votes and member/fingerprint charts on native, with the web's props
@@ -48,19 +36,18 @@ export function PartyMap({
   points,
   onSelect,
   label,
-  legend = PARTY_MAP_LEGEND,
+  legend,
 }: {
   points: PartyPoint[];
   onSelect: (i: number) => void;
   label?: string;
-  /** Legend items; null hides it (when the screen shows its own). */
-  legend?: LegendItem[] | null;
+  legend: LegendItem[];
 }) {
   const [w, onLayout] = useChartWidth();
   const scene = useMemo(() => (w ? partyMapScene({ points, label }, w) : null), [points, label, w]);
   return (
     <>
-      {legend && <Legend items={legend} />}
+      <Legend items={legend} />
       <ChartBox scene={scene} onLayout={onLayout} onPick={onSelect} table={() => partyMapTable({ points })} />
     </>
   );
@@ -86,7 +73,7 @@ export function BarRows({ rows, selected = null, onPick, max }: { rows: BarRow[]
     <View style={{ gap: 8, marginTop: 12 }}>
       {barRows(rows, max).map((r) => {
         const on = selected === r.key;
-        const label = <Text style={[t.text('body', onPick ? { weight: 500 } : undefined), { color: onPick ? t.colors.accent : t.colors.text }]}>{r.label}</Text>;
+        const label = <Text style={[t.text('body'), { color: onPick ? t.colors.accent : t.colors.text }]}>{r.label}</Text>;
         return (
           <View key={r.key} style={{ gap: 2 }} accessible={!onPick} accessibilityLabel={`${r.label}: ${r.n.toLocaleString()}${r.note ? `, ${r.note}` : ''}`}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -103,8 +90,7 @@ export function BarRows({ rows, selected = null, onPick, max }: { rows: BarRow[]
                       justifyContent: 'center',
                       paddingHorizontal: 8,
                       marginLeft: -8,
-                      borderRadius: t.radii.control,
-                      backgroundColor: on ? t.colors.accentSoft : pressed ? t.colors.surface2 : 'transparent',
+                      backgroundColor: on ? t.colors.scale2 : pressed ? t.colors.bg : 'transparent',
                     })}
                   >
                     {label}
@@ -113,30 +99,15 @@ export function BarRows({ rows, selected = null, onPick, max }: { rows: BarRow[]
                   label
                 )}
               </View>
-              <View style={{ width: '35%', minWidth: 60, height: 12, borderRadius: 6, overflow: 'hidden', backgroundColor: t.colors.surface2 }}>
-                <View style={{ width: `${r.fill * 100}%`, height: '100%', borderRadius: 6, backgroundColor: resolveColor(r.color, t.colors) }} />
+              <View style={{ width: '35%', minWidth: 60, height: 12, overflow: 'hidden', backgroundColor: t.colors.bg }}>
+                <View style={{ width: `${r.fill * 100}%`, height: '100%', backgroundColor: resolveColor(r.color, t.colors) }} />
               </View>
-              <Text style={[t.text('body', { weight: 600 }), { color: t.colors.text, width: valueWidth, textAlign: 'right', fontVariant: ['tabular-nums'] }]}>{r.n.toLocaleString()}</Text>
+              <Text style={[t.text('body', { weight: 700 }), { color: t.colors.text, width: valueWidth, textAlign: 'right', fontVariant: ['tabular-nums'] }]}>{r.n.toLocaleString()}</Text>
             </View>
             {r.note ? <Text style={[t.text('small'), { color: t.colors.muted }]}>{r.note}</Text> : null}
           </View>
         );
       })}
-    </View>
-  );
-}
-
-export function ShareBar({ rows }: { rows: BarRow[] }) {
-  const t = useTheme();
-  return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={{ flexDirection: 'row', height: 12, borderRadius: 6, overflow: 'hidden', backgroundColor: t.colors.surface2, marginTop: 8, marginBottom: 6 }}
-    >
-      {shareBar(rows).map((r) => (
-        <View key={r.key} style={{ width: `${r.share * 100}%`, backgroundColor: resolveColor(r.color, t.colors) }} />
-      ))}
     </View>
   );
 }
@@ -149,27 +120,7 @@ export function MarginsChart({ votes, start, end, onSelect }: { votes: MarginVot
   return (
     <>
       <Legend items={MARGINS_LEGEND} />
-      <ChartBox scene={scene} onLayout={onLayout} onPick={onSelect} table={() => marginsTable({ votes })} />
-    </>
-  );
-}
-
-// ---------- committee calendar ----------
-
-export function CalendarHeatmap<M extends CalendarMeeting>({ strips, start, weeks, today, onPick }: CalendarProps<M> & { onPick: (p: CalendarPick<M>) => void }) {
-  const t = useTheme();
-  const [w, onLayout] = useChartWidth();
-  const scene = useMemo(() => (w ? calendarScene({ strips, start, weeks, today }, w) : null), [strips, start, weeks, today, w]);
-  return (
-    <>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Text style={[t.text('small'), { color: t.colors.muted }]}>Fewer</Text>
-        {CALENDAR_SHADES.map((s, i) => (
-          <View key={i} style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: resolveColor(s.color, t.colors), opacity: s.opacity ?? 1 }} />
-        ))}
-        <Text style={[t.text('small'), { color: t.colors.muted }]}>More</Text>
-      </View>
-      <ChartBox scene={scene} onLayout={onLayout} onPick={onPick} table={() => calendarTable({ strips, start, weeks, today })} />
+      <ChartBox scene={scene} onLayout={onLayout} onPage onPick={onSelect} table={() => marginsTable({ votes })} />
     </>
   );
 }
@@ -182,19 +133,9 @@ export function RecordChart({ issues, onSelect }: { issues: RecordIssueBar[]; on
   return (
     <>
       <Legend items={RECORD_LEGEND} />
-      <ChartBox scene={scene} onLayout={onLayout} onPick={onSelect} table={() => recordTable({ issues })} />
+      <ChartBox scene={scene} onLayout={onLayout} onPage onPick={onSelect} table={() => recordTable({ issues })} />
     </>
   );
-}
-
-// ---------- treemap ----------
-
-export function Treemap({ tiles, selected, onPick, height, label }: { tiles: Tile[]; selected: string | null; onPick: (key: string) => void; height?: number; label?: string }) {
-  const [w, onLayout] = useChartWidth();
-  const scale = useChartFontScale();
-  // Tile names are cut at ~7px a character; larger text cuts sooner.
-  const scene = useMemo(() => (w ? treemapScene({ tiles, selected, height, label }, w, 7 * scale) : null), [tiles, selected, height, label, w, scale]);
-  return <ChartBox scene={scene} onLayout={onLayout} onPick={onPick} table={() => treemapTable({ tiles })} />;
 }
 
 // ---------- monthly counts ----------

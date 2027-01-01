@@ -1,21 +1,8 @@
 import { describe, expect, test } from '@jest/globals';
 import { StyleSheet } from 'react-native';
 import { render, screen } from '@congress/test-utils/native';
-import { Loading, ProgressBar, Spinner } from './ProgressBar.native';
+import { Loading, ProgressBar } from './ProgressBar.native';
 import { colors } from './tokens.generated';
-
-describe('Spinner', () => {
-  test('a progressbar named Loading by default, or by label', async () => {
-    await render(
-      <>
-        <Spinner />
-        <Spinner label="Fetching bills" />
-      </>,
-    );
-    expect(screen.getByLabelText('Loading').props.accessibilityRole).toBe('progressbar');
-    expect(screen.getByLabelText('Fetching bills')).toBeTruthy();
-  });
-});
 
 describe('Loading', () => {
   test('busy progressbar named by its message', async () => {
@@ -23,6 +10,7 @@ describe('Loading', () => {
     const l = screen.getByRole('progressbar', { name: 'Counting…' });
     expect(l.props.accessibilityState.busy).toBe(true);
     expect(screen.getByText('Counting…')).toBeTruthy();
+    expect(JSON.stringify(screen.toJSON())).not.toContain('ActivityIndicator');
   });
 
   test('default message; an empty message is still named Loading', async () => {
@@ -56,11 +44,13 @@ describe('ProgressBar', () => {
     expect(screen.getByText('0%')).toBeTruthy();
   });
 
-  test('the fill is the accent at the percentage width', async () => {
+  test('the fill is the mark colour at the percentage width, square on a border track', async () => {
     await render(<ProgressBar label="x" value={25} />);
     const fill = JSON.stringify(screen.toJSON());
     expect(fill).toContain('"width":"25%"');
-    expect(fill).toContain(colors.light.accent);
+    expect(fill).toContain(colors.light.mark);
+    expect(fill).toContain(colors.light.border);
+    expect(fill).not.toContain('borderRadius');
     expect(StyleSheet.flatten(screen.getByRole('progressbar').props.style).gap).toBe(6);
   });
 });

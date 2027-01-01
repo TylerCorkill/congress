@@ -1,14 +1,15 @@
-import type { ComponentType } from 'react';
-import { Pressable, View } from 'react-native';
-import type { CalMeeting } from '@congress/core/charts/browse';
-import { meetingLine, useHouseVotesViz, useMeetingsViz, useNominationMargins, useNominationPipeline, useRecordViz, type VizProps } from '@congress/core/browse/viz';
-import { meetingStatusTag } from '@congress/core/browse/rows';
+import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { AccessibilityInfo, View } from 'react-native';
+import { meetingCalendarTable } from '@congress/core/charts/browse';
+import { NOMINATION_PIPELINE, useMeetingsViz, useNominationMargins, useNominationPipeline, useRecordViz, type VizProps } from '@congress/core/browse/viz';
 import { useNavigator } from '@congress/core/nav';
-import { Button, Loading, SegmentedControl, Select } from '@congress/ui';
-import { Text, useTheme } from '@congress/ui/native';
-import { CalendarHeatmap, MarginsChart, PartyMap, RecordChart } from '~/charts';
-import { ErrorBox } from '~/components/common';
-import { ChartCard, KeyRequired, LinkText, NeedsKey, Panel, PanelHead, Tags } from './kit';
+import { useDemoKey } from '@congress/core/store';
+import { toError } from '@congress/core/fetching';
+import { BarList, Button, ErrorBox as ErrorMessage, Loading, MeetingCalendar, Section, RadioGroup, Select, type ListRecord } from '@congress/ui';
+import { Text } from '@congress/ui/native';
+import { MarginsChart, RecordChart, TableToggle } from '~/charts';
+import { KeyRequired, NeedsKey } from '../kit';
+import { MeetingRow } from './layouts';
 
 // The charts above a Browse collection's list (the web's components/browse/viz), keyed
 // by collection in COLLECTION_VIZ. Data: @congress/core/browse/viz; drawing: ~/charts.
@@ -16,253 +17,195 @@ import { ChartCard, KeyRequired, LinkText, NeedsKey, Panel, PanelHead, Tags } fr
 type Viz = ComponentType<VizProps<unknown, unknown>>;
 const viz = <T, D>(c: ComponentType<VizProps<T, D>>) => c as unknown as Viz;
 
-// ---------- House roll calls ----------
+// A quiet button's padding and border: pulled left by it, its words start where the heading does.
+const QUIET_INSET = 9;
 
-function HouseVotesViz({ congress, sub, total, details }: VizProps<unknown, never>) {
-  const nav = useNavigator();
-  const v = useHouseVotesViz({ congress, sub, total, details });
+// A collection chart on the page background: heading and note, then one row with the status
+// text and "Hide chart", then the chart.
+function ChartSection({ title, blurb, status, hideable = false, children }: { title: string; blurb: string; status?: string | false; hideable?: boolean; children: ReactNode }) {
+  const [hidden, setHidden] = useState(false);
   return (
-    <Panel>
-      <PanelHead title={v.title} blurb={v.blurb} />
-      {v.status ? (
-        <Text token="small" tone="muted" num>
-          {v.status}
-        </Text>
+    <Section title={title} note={blurb}>
+      {status || hideable ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16, rowGap: 4 }}>
+          {!hidden && status ? (
+            <Text token="small" tone="muted" num>
+              {status}
+            </Text>
+          ) : null}
+          {hideable && (
+            <Button variant="quiet" onPress={() => setHidden((h) => !h)} style={{ marginLeft: -QUIET_INSET }}>
+              {hidden ? 'Show chart' : 'Hide chart'}
+            </Button>
+          )}
+        </View>
       ) : null}
-      {v.canMapAll && (
-        <Button variant="primary" isDisabled={v.mapping} onPress={() => void v.mapAll()} style={{ alignSelf: 'flex-start' }}>
-          {v.mapLabel}
-        </Button>
-      )}
-      {v.demoKey ? <KeyRequired /> : <PartyMap points={v.points} label={v.label} onSelect={(i) => nav.push(v.points[i].href)} />}
-    </Panel>
+      {hidden ? null : <View style={{ gap: 12 }}>{children}</View>}
+    </Section>
   );
 }
 
 // ---------- nominations ----------
 
 function NominationsViz({ congress, total, showItems, clearSignal }: VizProps<unknown, unknown>) {
+  const demoKey = useDemoKey();
   return (
     <>
-      <NeedsKey what="This chart">
+      {/* The stages read every nomination, which the demo key can't: they don't load at all. */}
+      {demoKey ? (
+        <ChartSection {...NOMINATION_PIPELINE}>
+          <KeyRequired />
+        </ChartSection>
+      ) : (
         <NominationPipeline congress={congress} total={total} showItems={showItems} clearSignal={clearSignal} />
-      </NeedsKey>
+      )}
       <NominationMargins congress={congress} />
     </>
   );
 }
 
 function NominationPipeline({ congress, total, showItems, clearSignal }: Pick<VizProps<unknown, unknown>, 'congress' | 'total' | 'showItems' | 'clearSignal'>) {
-  const t = useTheme();
   const v = useNominationPipeline({ congress, total, showItems, clearSignal });
-  const { q, stages, picked } = v;
+  const { q, picked } = v;
   return (
-    <ChartCard
-      title={v.title}
-      blurb={v.blurb}
-      legend={
-        <Text token="small" tone="muted" num>
-          {v.legend}
-        </Text>
-      }
-      hideable
-    >
+    <ChartSection title={v.title} blurb={v.blurb} status={!q.error && !v.empty && v.legend} hideable={!v.empty}>
       {q.loading ? (
         <Loading msg={v.loadingMsg} />
       ) : q.error ? (
-        <ErrorBox error={q.error} />
+        <ErrorMessage action={<Button onPress={v.retry}>Try again</Button>}>{toError(q.error).message}</ErrorMessage>
+      ) : v.empty ? (
+        <Text tone="muted">{v.empty}</Text>
       ) : (
         <>
           {v.splits.length > 3 ? (
             <Select label="Group nominations by" options={v.splits.map(([id, label]) => ({ id, label }))} value={v.split} onChange={v.setSplit} />
           ) : (
-            <SegmentedControl aria-label="Group nominations by" options={v.splits} value={v.split} onChange={v.setSplit} />
+            <RadioGroup label="Group nominations by" options={v.splits} value={v.split} onChange={v.setSplit} />
           )}
-          <View accessibilityLabel="Nominations by stage" style={{ flexDirection: 'row', height: 36, gap: 2, borderRadius: t.radii.control, overflow: 'hidden' }}>
-            {stages
-              .filter((r) => r.n)
-              .map((r) => (
-                <Pressable
-                  key={r.key}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${r.label}: ${r.n.toLocaleString()}`}
-                  accessibilityState={{ selected: picked === r.key }}
-                  onPress={() => v.pick(r.key)}
-                  style={{ width: `${r.share * 100}%`, minWidth: 4, backgroundColor: t.color(r.color), opacity: picked && picked !== r.key ? 0.35 : 1 }}
-                />
-              ))}
-          </View>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, rowGap: 4 }}>
-            {stages.map((r) => (
-              <Pressable
-                key={r.key}
-                accessibilityRole="button"
-                accessibilityState={{ selected: picked === r.key, disabled: !r.n }}
-                disabled={!r.n}
-                onPress={() => v.pick(r.key)}
-                style={({ pressed }) => ({
-                  minHeight: 44,
-                  justifyContent: 'center',
-                  paddingHorizontal: 6,
-                  paddingVertical: 4,
-                  borderRadius: t.radii.control,
-                  backgroundColor: picked === r.key ? t.colors.accentSoft : pressed ? t.colors.surface2 : 'transparent',
-                })}
-              >
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: t.color(r.color) }} />
-                  <Text token="small" weight={picked === r.key ? 600 : 400}>
-                    {r.label}
-                  </Text>
-                  <Text token="small" tone="muted" num>
-                    {r.n.toLocaleString()}
-                  </Text>
-                </View>
-                {r.note ? (
-                  <Text token="small" tone="muted" style={{ paddingLeft: 16 }}>
-                    {r.note}
-                  </Text>
-                ) : null}
-              </Pressable>
-            ))}
-          </View>
+          {/* Choosing a stage lists its nominations below; choosing it again puts the page back. */}
+          <BarList label="Nominations by stage" style={{ maxWidth: 720 }} items={v.bars} selected={picked} onSelect={(id) => v.pick(id ?? picked!)} />
+          <TableToggle table={v.table} />
         </>
       )}
-    </ChartCard>
+    </ChartSection>
   );
 }
 
 function NominationMargins({ congress }: { congress: number }) {
   const nav = useNavigator();
   const v = useNominationMargins({ congress });
-  const { votes, median: m } = v;
+  const { votes } = v;
+  const again = (
+    <Button onPress={v.retry} isDisabled={v.retrying}>
+      Try again
+    </Button>
+  );
   return (
-    <ChartCard
-      title={v.title}
-      blurb={v.blurb}
-      legend={
-        !v.loading && votes.length > 0 ? (
-          <Text token="small" tone="muted" num>
-            {`${votes.length.toLocaleString()} votes`}
-          </Text>
-        ) : null
-      }
-      hideable={votes.length > 0}
-    >
+    <ChartSection title={v.title} blurb={v.blurb} status={!v.loading && votes.length > 0 && v.count} hideable={votes.length > 0}>
       {v.loading ? (
         <Loading msg="Loading Senate votes…" />
-      ) : !votes.length ? (
-        v.error ? (
-          <ErrorBox error={v.error} />
-        ) : (
-          <Text token="control" tone="muted" style={{ textAlign: 'center', paddingVertical: 24 }}>
-            {v.empty}
-          </Text>
-        )
+      ) : v.error ? (
+        <ErrorMessage action={again}>{toError(v.error).message}</ErrorMessage>
       ) : (
         <>
-          {v.confirmations > 0 && m != null && (
-            <Text token="control">
-              {`${v.confirmations.toLocaleString()} confirmation votes · median margin `}
-              <Text token="control" weight={700} num>
-                {`${m > 0 ? '+' : ''}${m}`}
-              </Text>
-              {' · '}
-              <Text token="control" weight={700} num>
-                {v.close.toLocaleString()}
-              </Text>
-              {' decided by 10 votes or fewer'}
+          {v.missing ? <ErrorMessage action={again}>{v.missing}</ErrorMessage> : null}
+          {votes.length ? (
+            <>
+              {v.summary ? <Text token="small">{v.summary}</Text> : null}
+              <MarginsChart votes={votes} start={v.start} end={v.end} onSelect={(i) => nav.push(votes[i].href)} />
+            </>
+          ) : v.missing ? null : (
+            <Text token="small" tone="muted" style={{ textAlign: 'center', paddingVertical: 24 }}>
+              {v.empty}
             </Text>
           )}
-          <MarginsChart votes={votes} start={v.start} end={v.end} onSelect={(i) => nav.push(votes[i].href)} />
         </>
       )}
-    </ChartCard>
+    </ChartSection>
   );
 }
 
 // ---------- committee meetings ----------
 
-function MeetingLine({ m, first }: { m: CalMeeting; first: boolean }) {
-  const t = useTheme();
-  const l = meetingLine(m);
+// Read out when it changes (nothing for '').
+function useAnnounce(text: string) {
+  useEffect(() => {
+    if (text) AccessibilityInfo.announceForAccessibility(text);
+  }, [text]);
+}
+
+function Meetings({ heading, records, empty }: { heading: string; records: ListRecord[]; empty?: string }) {
   return (
-    <View style={{ borderTopWidth: first ? 0 : 1, borderColor: t.colors.border, paddingVertical: 8, gap: 2 }}>
-      <Text token="small" tone="muted" num>
-        {l.when}
+    <View style={{ gap: 8 }}>
+      <Text token="panel" family="serif" accessibilityRole="header">
+        {heading}
       </Text>
-      <LinkText href={l.href} sub={l.sub}>
-        {l.title}
-      </LinkText>
-      {l.status ? (
-        <View style={{ flexDirection: 'row' }}>
-          <Tags tags={[meetingStatusTag(l.status)]} />
+      {records.length ? (
+        <View role="list">
+          {records.map((r) => (
+            <MeetingRow key={r.key} record={r} />
+          ))}
         </View>
-      ) : null}
+      ) : (
+        <Text tone="muted">{empty}</Text>
+      )}
     </View>
   );
 }
 
-function MeetingsViz({ congress, sub, details }: VizProps<unknown, never>) {
-  const v = useMeetingsViz({ congress, sub, details });
+function MeetingsViz({ congress, sub, items, details }: VizProps<never, never>) {
+  const v = useMeetingsViz({ congress, sub, items, details });
+  const cal = { strips: v.strips, start: v.start, weeks: v.weeks, today: v.today };
+  useAnnounce(v.announce);
+  useAnnounce(v.pickedAnnounce);
+  // No count before the first meeting arrives: "0 meetings loaded" would read as a result.
   return (
-    <ChartCard hideable title={v.title} blurb={v.blurb}>
+    <ChartSection hideable title={v.title} blurb={v.blurb} status={!v.demoKey && v.strips.length > 0 && v.count}>
       {v.demoKey ? (
         <KeyRequired />
       ) : (
-        <>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
-            <Text token="small" tone="muted" num>
-              {v.count}
-            </Text>
-            {v.canFill && (
-              <Button variant="primary" isDisabled={v.filling} onPress={() => void v.fillIn()} accessibilityHint={v.fillHint} style={{ marginLeft: 'auto' }}>
+        // the section's own gap between the button, "Coming up" and the calendar
+        <View style={{ gap: 20 }}>
+            {v.fillError && <ErrorMessage action={<Button onPress={() => void v.fillIn()}>Try again</Button>}>{v.fillError.message}</ErrorMessage>}
+            {v.canFill && !v.fillError && (
+              <Button variant="primary" isDisabled={v.filling} onPress={() => void v.fillIn()} accessibilityHint={v.fillHint} style={{ alignSelf: 'flex-start' }}>
                 {v.fillLabel}
               </Button>
             )}
-          </View>
-          {v.upcoming.length > 0 && (
-            <View>
-              <Text token="label" tone="muted" caps accessibilityRole="header">
-                Coming up
-              </Text>
-              {v.upcoming.map((m, i) => (
-                <MeetingLine key={m.href} m={m} first={i === 0} />
-              ))}
-            </View>
-          )}
-          {v.strips.length ? <CalendarHeatmap strips={v.strips} start={v.start} weeks={v.weeks} today={v.today} onPick={v.setPicked} /> : <Loading msg="Waiting for meeting details…" />}
-          {v.picked && (
-            <View>
-              <Text token="heading" accessibilityRole="header">
-                {v.pickedTitle}
-              </Text>
-              {v.pickedList.map((m, i) => (
-                <MeetingLine key={m.href} m={m} first={i === 0} />
-              ))}
-            </View>
-          )}
-        </>
+            {v.waiting ? (
+              <Loading msg="Waiting for meeting details…" />
+            ) : !v.strips.length ? (
+              <Text tone="muted">{v.none}</Text>
+            ) : (
+              <>
+                <Meetings heading="Coming up" records={v.upcoming} empty={v.noneUpcoming} />
+                <View>
+                  <MeetingCalendar {...cal} selected={v.picked} onSelect={v.setPicked} />
+                  <TableToggle table={() => meetingCalendarTable(cal)} />
+                </View>
+                {v.picked && <Meetings heading={v.pickedTitle} records={v.pickedList} />}
+              </>
+            )}
+        </View>
       )}
-    </ChartCard>
+    </ChartSection>
   );
 }
 
 // ---------- Congressional Record ----------
 
-function RecordViz({ details }: VizProps<unknown, never>) {
+function RecordViz({ details, offset }: VizProps<unknown, never>) {
   const nav = useNavigator();
-  const v = useRecordViz({ details });
+  const v = useRecordViz({ details, offset });
   return (
-    <ChartCard hideable title={v.title} blurb={v.blurb}>
+    <ChartSection hideable title={v.title} blurb={v.blurb}>
       <NeedsKey>{v.list.length ? <RecordChart issues={v.bars} onSelect={(i) => nav.push(v.list[i].href)} /> : <Loading msg="Loading issues…" />}</NeedsKey>
-    </ChartCard>
+    </ChartSection>
   );
 }
 
 /** Charts above a collection's list, by collection key. */
 export const COLLECTION_VIZ: Record<string, Viz> = {
-  'house-votes': viz(HouseVotesViz),
   nominations: viz(NominationsViz),
   meetings: viz(MeetingsViz),
   'daily-record': viz(RecordViz),

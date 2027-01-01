@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, type ReactNode } from 'react';
-import { router, usePathname, useSegments } from 'expo-router';
-import { NavigatorProvider, type Navigator } from '@congress/core/nav';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { router, useGlobalSearchParams, useLocalSearchParams, usePathname, useSegments } from 'expo-router';
+import { NavigatorProvider, useNavigator, type Navigator } from '@congress/core/nav';
 import { sectionOf, sectionOfCollection } from '@congress/core/sections';
 import { redirectedHref, splitHref } from '@congress/core/legacy';
 
@@ -16,8 +16,9 @@ import { redirectedHref, splitHref } from '@congress/core/legacy';
 // - any other path opens on top of the current tab's stack (a bill opened from a member
 //   stays in the Members tab, like following a link on the web);
 // - a deep link (no current tab) opens in the tab of its section (sectionOf()).
-// - a push with {scroll: false} to the page already shown (the web's filter and paging
-//   links) replaces the screen in place instead of stacking a copy.
+// - a push with {scroll: false}, or a replace, to the page already shown (the web's filter,
+//   paging and typed-search links) changes that screen's params in place: nothing is stacked
+//   and nothing remounts, so a field keeps its focus and Back still leaves the page.
 
 export const TABS = ['bills', 'members', 'votes', 'browse', 'search'] as const;
 export type TabKey = (typeof TABS)[number];
@@ -64,7 +65,46 @@ export function tabHref(tab: TabKey, href: string): string {
 /** The Expo Router href a web href opens at as a deep link: in the tab of its section. */
 export function deepLinkHref(href: string): string {
   const target = normalizeHref(href);
-  return tabHref(tabOf(splitHref(target).path), target);
+  const { path, query } = splitHref(target);
+  // A search link says so, so that the search screen stays under a record it opens
+  // (SearchLinkNavigator).
+  return tabHref(tabOf(path), path === '/search' && query ? `${target}&${FROM_LINK}=${++searchLinks}` : target);
+}
+
+/**
+ * The param deepLinkHref() marks a search link with: a number of its own, so that the same
+ * link opened again is a new query. The website doesn't know it.
+ */
+export const FROM_LINK = 'from';
+let searchLinks = 0;
+
+/**
+ * Around the search screen. A query that names one record opens it by replacing the search
+ * (@congress/core/views/search). After a typed search that leaves the Search screen it was
+ * typed on, but a link's search screen is all there is, so the record is pushed on top of
+ * it instead. The tab is named: when a link arrives, the Navigator still holds the page
+ * that was on screen before it.
+ */
+export function SearchLinkNavigator({ children }: { children: ReactNode }) {
+  const params = useLocalSearchParams();
+  // Latched: a new query on a link's screen (the Congress picker) keeps it underneath too.
+  const [linked, setLinked] = useState(false);
+  if (params[FROM_LINK] && !linked) setLinked(true);
+  return linked ? <KeptUnder>{children}</KeptUnder> : children;
+}
+
+const Kept = createContext(false);
+/** Whether this search screen stays under the record it opens, so is seen again on Back. */
+export const useKeptUnder = () => useContext(Kept);
+
+function KeptUnder({ children }: { children: ReactNode }) {
+  const navigator = useNavigator();
+  const own = useMemo<Navigator>(() => ({ push: navigator.push, replace: (href) => router.push(tabHref('search', normalizeHref(href))) }), [navigator]);
+  return (
+    <Kept value>
+      <NavigatorProvider navigator={own}>{children}</NavigatorProvider>
+    </Kept>
+  );
 }
 
 /**
@@ -83,14 +123,27 @@ function tabOfSegments(segments: string[]): TabKey | undefined {
   return isTab(g) ? g : undefined;
 }
 
+// A link may spell a type or a member ID in the other case (/bill/119/HR/1): the same page.
+const samePage = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+
+// Gives the focused screen the query of `href`. setParams merges, so the old keys are
+// cleared first (undefined reads as absent everywhere params are parsed).
+function setQuery(href: string, old: string[]) {
+  const cleared = Object.fromEntries(old.map((k) => [k, undefined]));
+  router.setParams({ ...cleared, ...Object.fromEntries(new URLSearchParams(splitHref(href).query)) });
+}
+
 /** @congress/core's Navigator over Expo Router, for the view-models (useNavigator()). */
 export function ExpoNavigatorProvider({ children }: { children: ReactNode }) {
   const segments = useSegments() as string[];
   const pathname = usePathname();
-  const current = useRef<{ tab?: TabKey; pathname: string }>({ pathname });
+  const params = useGlobalSearchParams();
+  const current = useRef<{ tab?: TabKey; pathname: string; query: string[] }>({ pathname, query: [] });
   useEffect(() => {
-    current.current = { tab: tabOfSegments(segments), pathname };
-  }, [segments, pathname]);
+    // The screen's params less the path's own ([id]): what a new query replaces.
+    const query = Object.keys(params).filter((k) => !segments.includes(`[${k}]`));
+    current.current = { tab: tabOfSegments(segments), pathname, query };
+  }, [segments, pathname, params]);
 
   const navigator = useMemo<Navigator>(
     () => ({
@@ -99,13 +152,17 @@ export function ExpoNavigatorProvider({ children }: { children: ReactNode }) {
         const { path } = splitHref(target);
         const { tab, pathname: here } = current.current;
         const own = rootTab(path);
-        if (tab && opts?.scroll === false && path === here) router.replace(tabHref(tab, target));
+        if (opts?.scroll === false && samePage(path, here)) setQuery(target, current.current.query);
         else if (own && own !== tab) router.navigate(tabHref(own, target));
         else router.push(tabHref(tab ?? tabOf(path), target));
       },
-      replace(href) {
+      replace(href, opts) {
         const target = normalizeHref(href);
-        router.replace(tabHref(current.current.tab ?? tabOf(splitHref(target).path), target));
+        const { path } = splitHref(target);
+        const { tab, pathname: here, query } = current.current;
+        if (samePage(path, here)) setQuery(target, query);
+        // A typed search that comes due after another page has opened must not replace that page.
+        else if (opts?.scroll !== false) router.replace(tabHref(tab ?? tabOf(path), target));
       },
     }),
     [],

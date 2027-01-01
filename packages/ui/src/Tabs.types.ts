@@ -26,8 +26,8 @@ export type TabListCommonProps = {
 
 export type TabCommonProps = {
   id: TabKey;
-  /** A count after the label, in a pill. */
-  count?: ReactNode;
+  /** A count, after the label and a comma: "Cosponsors, 57". 0 shows ", 0". */
+  count?: number | string;
   children: ReactNode;
   className?: string;
 };
@@ -38,3 +38,6 @@ export type TabPanelCommonProps = {
   children?: ReactNode;
   className?: string;
 };
+
+/** A tab's count as shown: a number gets thousands separators, a string stays as it is. */
+export const countOf = (count: number | string): string => (typeof count === 'number' ? count.toLocaleString('en-US') : count);

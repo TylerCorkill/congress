@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import { render, screen } from '@congress/test-utils/render';
-import { ErrorBox, ExtLinks, Grid, LinkCard, SafeHtml, photoUrl } from './ui';
+import { ErrorBox, ExtLinks, SafeHtml } from './ui';
 
 describe('ErrorBox', () => {
   test('shows the message of an Error or a thrown value', () => {
@@ -8,43 +8,6 @@ describe('ErrorBox', () => {
     expect(screen.getByText('boom')).toBeInTheDocument();
     rerender(<ErrorBox error={{ status: 500, data: { error: 'upstream down' } }} />);
     expect(screen.getByText(/upstream down|500/)).toBeInTheDocument();
-  });
-});
-
-describe('photoUrl', () => {
-  test('builds the photo URL from a Bioguide ID', () => {
-    expect(photoUrl('A000360')).toBe('https://unitedstates.github.io/images/congress/225x275/A000360.jpg');
-    expect(photoUrl()).toBeUndefined();
-  });
-});
-
-describe('LinkCard', () => {
-  test('is a link with a name, and a line per sub, ignoring empty ones', () => {
-    render(<LinkCard href="/member/A1" name="Jane" sub={['Oregon', '', 'Senate']} lead={<i data-testid="lead" />} />);
-    const link = screen.getByRole('link');
-    expect(link).toHaveAttribute('href', '/member/A1');
-    expect(link).toHaveTextContent('JaneOregonSenate');
-    expect(screen.getByTestId('lead')).toBeInTheDocument();
-  });
-
-  test('without an href it is a plain block; a single sub works', () => {
-    render(<LinkCard name="Plain" sub="one line" />);
-    expect(screen.queryByRole('link')).toBeNull();
-    expect(screen.getByText('one line')).toBeInTheDocument();
-  });
-
-  test('no sub at all', () => {
-    render(<LinkCard name="Only" />);
-    expect(screen.getByText('Only')).toBeInTheDocument();
-  });
-});
-
-describe('Grid', () => {
-  test('wraps children, and renders nothing when empty', () => {
-    const { container, rerender } = render(<Grid>{[<span key="a">a</span>]}</Grid>);
-    expect(container.querySelector('.people')).toHaveTextContent('a');
-    rerender(<Grid>{[]}</Grid>);
-    expect(container).toBeEmptyDOMElement();
   });
 });
 

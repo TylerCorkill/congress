@@ -1,6 +1,7 @@
 import { describe, expect, jest, test } from '@jest/globals';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { DAY, readCached } from './cache';
 import { resetLimits } from './limit';
 import { configGET, fingerprintGET, proxyGET, senateVoteGET, senateVoteListGET } from './routes';
 import { jsonResponse, read, req, serverTest, stubFetch } from './testkit';
@@ -76,13 +77,15 @@ describe('fingerprintGET', () => {
 describe('senateVoteGET', () => {
   const p = { congress: '119', session: '1', roll: '12' };
 
-  test('parses and caches for 30 days under v2', async () => {
+  test('parses and caches for 30 days under v3', async () => {
     const calls = stubFetch(() => new Response(fixture('vote_detail.xml')));
     const r = await read(await senateVoteGET(req('/'), p));
     expect(r.body).toMatchObject({ chamber: 'Senate', roll: 12, majority: '1/2' });
     expect(r.header('X-Cache-TTL')).toBe(String(30 * 86400));
     await senateVoteGET(req('/'), p);
     expect(calls).toHaveLength(1);
+    expect((await readCached('vote/senate/v4/119/1/12', 30 * DAY))?.body).toMatchObject({ resultShort: 'Nomination Confirmed' });
+    expect(await readCached('vote/senate/v2/119/1/12', 30 * DAY)).toBeNull();
   });
 
   test('bad numbers, upstream failures and the upstream limit', async () => {

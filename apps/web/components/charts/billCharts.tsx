@@ -4,7 +4,6 @@ import {
   AMENDMENT_LEGEND,
   progressScene,
   progressTable,
-  supportLegend,
   supportScene,
   supportTable,
   voteLegend,
@@ -30,20 +29,18 @@ export function ProgressChart(props: ProgressProps) {
   return <ChartFrame name="bill-progress" draw={(w) => <SceneSvg name="bill-progress" scene={progressScene(props, w)} />} table={() => progressTable(props)} />;
 }
 
+// No legend: each line is named and counted at its right end.
 export function SupportChart(props: SupportProps) {
   if (!props.events.length) return null;
   return (
-    <>
-      <Legend items={legendOf(supportLegend(props))} />
-      <ChartFrame
-        name="bill-support"
-        draw={(w) => {
-          const scene = supportScene(props, w);
-          return scene && <SceneSvg name="bill-support" scene={scene} />;
-        }}
-        table={() => supportTable(props)}
-      />
-    </>
+    <ChartFrame
+      name="bill-support"
+      draw={(w) => {
+        const scene = supportScene(props, w);
+        return scene && <SceneSvg name="bill-support" scene={scene} />;
+      }}
+      table={() => supportTable(props)}
+    />
   );
 }
 

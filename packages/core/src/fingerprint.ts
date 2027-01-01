@@ -1,5 +1,5 @@
 import type { SponsoredItem } from '@congress/api/types';
-import { congressFirstYear, STATES, type PartyKey } from './format';
+import { congressFirstYear, currentCongress, STATES, type PartyKey } from './format';
 import { stageFromLatest, type Stage } from './status';
 
 // The legislative fingerprint of a Congress (/fingerprint/{congress}): one aggregate per
@@ -47,6 +47,12 @@ export type FPScope = { party: FPParty; state: string; chamber: FPChamber };
 
 export const NO_AREA = 'No policy area yet';
 export const areaName = (fp: Fingerprint, b: FPBill) => (b.area >= 0 ? fp.areas[b.area] : NO_AREA);
+// Whether a Congress that has just begun may still be missing members from congress.gov's
+// list: in its first two months, with fewer listed than the seats (less a few vacancies).
+// Until then nothing can say how many served or that a whole delegation did anything.
+export const memberListFilling = (fp: Fingerprint, now = Date.now()) =>
+  fp.congress === currentCongress(now) && now < Date.UTC(congressFirstYear(fp.congress), 2, 3) && fp.members.length < 530;
+
 // A bill's chamber is its type's: hr, hres, ... House; s, sres, ... Senate.
 export const billChamber = (b: FPBill): 'house' | 'senate' => (b.type.startsWith('s') ? 'senate' : 'house');
 
@@ -67,12 +73,12 @@ export type FPItem = { area: string; stage: Stage; introduced: string; party?: P
 
 // Where a bill stands, grouped for "Where they stand".
 export const REACH: [key: string, label: string, color: string][] = [
-  ['Law', 'Became law', 'var(--success)'],
-  ['To President', 'Sent to the President', 'var(--c-I)'],
-  ['Passed', 'Passed a chamber', 'var(--accent)'],
-  ['Committee', 'In committee', 'var(--c-other)'],
-  ['Introduced', 'Introduced only', 'var(--c-other)'],
-  ['Stopped', 'Vetoed or failed', 'var(--c-fail)'],
+  ['Law', 'Became law', 'var(--text)'],
+  ['To President', 'Sent to the President', 'var(--mark)'],
+  ['Passed', 'Passed a chamber', 'var(--mark)'],
+  ['Committee', 'In committee', 'var(--mark)'],
+  ['Introduced', 'Introduced only', 'var(--mark)'],
+  ['Stopped', 'Vetoed or failed', 'var(--mark)'],
 ];
 export const reachOf = (stage: Stage) =>
   stage === 'Passed House' || stage === 'Passed Senate' ? 'Passed' : stage === 'Vetoed' || stage === 'Failed' ? 'Stopped' : stage;
@@ -80,7 +86,7 @@ export const reachOf = (stage: Stage) =>
 export const PASSED = new Set(['Law', 'To President', 'Passed']);
 
 export const areaOf = (b: SponsoredItem) => b.policyArea?.name || 'No policy area yet';
-export const itemOf = (b: SponsoredItem): FPItem => ({ area: areaOf(b), stage: stageFromLatest(b.latestAction), introduced: String(b.introducedDate || ''), congress: b.congress ?? undefined });
+export const itemOf = (b: SponsoredItem): FPItem => ({ area: areaOf(b), stage: stageFromLatest(b.latestAction, String(b.type ?? '')), introduced: String(b.introducedDate || ''), congress: b.congress ?? undefined });
 
 // Counts by policy area, largest first, with the party split when asked for.
 export function areaCounts(items: FPItem[]) {

@@ -1,91 +1,54 @@
 'use client';
 
-import Link from 'next/link';
-import { join } from '@congress/core/format';
-import { totalsTiles } from '@congress/core/votes';
 import { useSenateVote } from '@congress/core/views/senateVote';
-import { Breadcrumbs, DetailHeader, LegendItems, OpenOn, Panel, PanelHead, SourceCard, StatTiles } from '../page';
-import { ErrorBox, Loading } from '../ui';
-import { MemberVotes, PartyTable, ResultPill, RollNav, SeatGrid } from './votes/parts';
+import { RecordHero, Section } from '@congress/ui';
+import { SeatChart } from '../charts/seats';
+import { useLandFocus } from '../keepFocus';
+import { SourceCard } from '../page';
+import { KeptRecord } from '../refreshFailed';
+import { MemberVoteList, VoteActions, VoteBody, VoteOverview, VotePending } from './votes/parts';
 
 // A Senate roll call (/vote/senate/{congress}/{session}/{roll}). The vote, the measure and
-// the senators' Bioguide IDs come from useSenateVote (@congress/core/views/senateVote).
+// the senators' Bioguide IDs come from useSenateVote (@congress/core/views/senateVote). The
+// layout is the House page's (components/browse/details/votes.tsx).
 export function SenateVoteView(props: { congress: number; session: number; roll: number }) {
   const v = useSenateVote(props);
-  const { roll, data, measure, date, demoKey } = v;
+  const { number, data, demoKey } = v;
+  // "Try again" goes with the page it was on.
+  const land = useLandFocus(v.status === 'loading');
 
-  const crumbs = <Breadcrumbs items={v.crumbs} />;
-  if (v.status === 'loading')
+  if (v.status === 'loading' || !data)
     return (
-      <>
-        {crumbs}
-        <Loading msg={`Loading Senate roll call ${roll}…`} />
-      </>
-    );
-  if (!data)
-    return (
-      <>
-        {crumbs}
-        <ErrorBox error={v.error} />
-      </>
+      <VotePending
+        number={number}
+        loading={v.status === 'loading'}
+        error={v.error}
+        onRetry={land(() => void v.q.refetch())}
+        actions={<VoteActions roll={v.roll} last={v.last} href={v.rollHref} />}
+      />
     );
 
-  const parties = v.parties;
   return (
-    <>
-      {crumbs}
-      <DetailHeader
-        size="md"
-        eyebrow={`Senate record vote ${roll}${date ? ` · ${date}` : ''}`}
-        status={data.result && <ResultPill result={data.result} strong />}
-        title={data.question || `Roll call ${roll}`}
-        sub={
-          <>
-            {measure ? (
-              measure.href ? (
-                <Link href={measure.href} className="font-medium">
-                  {measure.label}
-                </Link>
-              ) : (
-                measure.label
-              )
-            ) : data.document ? (
-              join(data.document, data.documentTitle)
-            ) : (
-              data.description
-            )}
-            {data.majority && ` · Majority required: ${data.majority}`}
-          </>
-        }
-        actions={
-          <>
-            <RollNav roll={roll} last={v.last} href={v.rollHref} />
-            <OpenOn url={data.source} label="Open on senate.gov" />
-          </>
-        }
+    <KeptRecord error={v.q.error} onRetry={v.q.refetch}>
+      <RecordHero
+        number={number}
+        title={v.title}
+        status={v.statusSentence}
+        actions={<VoteActions roll={v.roll} last={v.last} href={v.rollHref} source={data.source} sourceLabel="Open on senate.gov" />}
       />
-      <StatTiles tiles={totalsTiles(parties)} />
-      <div className="flex flex-wrap items-start gap-6">
-        <Panel className="flex flex-[1_1_420px] flex-col gap-3.5">
-          <PanelHead title="The chamber" />
-          <SeatGrid members={data.members} />
-          <LegendItems
-            items={[
-              { label: 'Yea', color: 'var(--c-D)' },
-              { label: 'Nay', color: 'var(--c-R)', shape: 'ring' },
-              { label: 'Not voting', color: 'var(--border)' },
-            ]}
+      <VoteBody>
+        <VoteOverview chamber="Senate" split={v.splitSentence} parties={v.parties} facts={v.facts}>
+          <SeatChart members={data.members} />
+        </VoteOverview>
+        <Section title="How each member voted">
+          <MemberVoteList
+            key={v.apiPath}
+            members={data.members}
+            note={demoKey ? 'Senators link to their member pages with an API key (matching them needs the member list).' : undefined}
           />
-          <p className="m-0 text-small text-muted">Dot color is the senator’s party: Democrat, Republican or Independent.</p>
-        </Panel>
-        <PartyTable rows={parties} />
-      </div>
-      <MemberVotes
-        data={data}
-        title="How senators voted"
-        note={demoKey ? 'Senators link to their member pages with an API key (matching them needs the member list).' : undefined}
-      />
-      <SourceCard apiPath={v.apiPath} senate />
-    </>
+        </Section>
+        <SourceCard apiPath={v.apiPath} senate />
+      </VoteBody>
+    </KeptRecord>
   );
 }

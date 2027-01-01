@@ -19,8 +19,8 @@ function deferred<T>() {
 describe('useAsync', () => {
   test('loads, then reports data', async () => {
     const { result } = renderHook(() => useAsync(async () => 5, []));
-    expect(result.current).toEqual({ data: undefined, error: undefined, loading: true });
-    await waitFor(() => expect(result.current).toEqual({ data: 5, error: undefined, loading: false }));
+    expect(result.current).toEqual({ data: undefined, error: undefined, loading: true, refreshing: false, retry: expect.any(Function) });
+    await waitFor(() => expect(result.current).toEqual({ data: 5, error: undefined, loading: false, refreshing: false, retry: expect.any(Function) }));
   });
 
   test('errors become Error objects', async () => {
@@ -32,7 +32,7 @@ describe('useAsync', () => {
   test('disabled: no load, not loading', () => {
     const load = jest.fn(async () => 1);
     const { result } = renderHook(() => useAsync(load, [], false));
-    expect(result.current).toEqual({ data: undefined, error: undefined, loading: false });
+    expect(result.current).toEqual({ data: undefined, error: undefined, loading: false, refreshing: false, retry: expect.any(Function) });
     expect(load).not.toHaveBeenCalled();
   });
 
@@ -55,6 +55,54 @@ describe('useAsync', () => {
     expect(result.current.data).toBeUndefined();
     await act(async () => second.resolve('fresh'));
     expect(result.current).toMatchObject({ data: 'fresh', loading: false });
+  });
+
+  test('a refresh keeps the data until the new result, and after one that fails; other deps start empty', async () => {
+    const runs: ReturnType<typeof deferred<string>>[] = [];
+    const kept: (string | undefined)[] = [];
+    const { result, rerender } = renderHook(
+      ({ id, n }) =>
+        useAsync((_, last: string | undefined) => {
+          kept.push(last);
+          runs.push(deferred<string>());
+          return runs.at(-1)!.promise;
+        }, [id], true, n),
+      { initialProps: { id: 1, n: 0 } },
+    );
+    await act(async () => runs[0]!.resolve('one'));
+    rerender({ id: 1, n: 1 });
+    expect(result.current).toMatchObject({ data: 'one', loading: false, refreshing: true });
+    await act(async () => runs[1]!.resolve('one again'));
+    expect(result.current).toMatchObject({ data: 'one again', refreshing: false });
+    rerender({ id: 1, n: 2 });
+    await act(async () => runs[2]!.reject(new Error('offline')));
+    expect(result.current).toMatchObject({ data: 'one again', loading: false, refreshing: false });
+    expect(result.current.error?.message).toBe('offline');
+    // trying again keeps the data and says why it is there until the answer
+    await act(async () => result.current.retry!());
+    expect(result.current).toMatchObject({ data: 'one again', loading: false, refreshing: true });
+    expect(result.current.error?.message).toBe('offline');
+    await act(async () => runs[3]!.resolve('back'));
+    expect(result.current).toMatchObject({ data: 'back', error: undefined, refreshing: false });
+    // another subject, with a refresh at the same time or not, keeps nothing
+    rerender({ id: 2, n: 3 });
+    expect(result.current).toMatchObject({ data: undefined, loading: true, refreshing: false });
+    expect(kept).toEqual([undefined, 'one', 'one again', 'one again', undefined]);
+  });
+
+  test('with nothing loaded, trying again is a plain load', async () => {
+    const runs: ReturnType<typeof deferred<string>>[] = [];
+    const { result } = renderHook(() =>
+      useAsync(() => {
+        runs.push(deferred<string>());
+        return runs.at(-1)!.promise;
+      }, []),
+    );
+    await act(async () => runs[0]!.reject(new Error('offline')));
+    await act(async () => result.current.retry!());
+    expect(result.current).toMatchObject({ data: undefined, error: undefined, loading: true });
+    await act(async () => runs[1]!.resolve('here'));
+    expect(result.current).toMatchObject({ data: 'here', loading: false });
   });
 
   test('a late rejection after abort is ignored', async () => {

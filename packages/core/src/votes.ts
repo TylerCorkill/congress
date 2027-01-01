@@ -1,7 +1,7 @@
 import type { HouseVoteMembers } from '@congress/api/generated';
 import { citationHref } from './citations';
-import { partyKey, type PartyKey } from './format';
-import { legHref } from './routes';
+import { isBillType, label, legLabel, ordinal, partyKey, type BillType, type PartyKey } from './format';
+import { billHref, legHref, treatyHref, voteHref, votesHref } from './routes';
 
 // One roll call in the shape the vote breakdown renders, from either chamber:
 // House roll calls come from the generated congress.gov house-vote endpoints
@@ -11,9 +11,12 @@ export type VoteCast = 'Yes' | 'No' | 'Present' | 'Not Voting';
 
 export type VoteMember = {
   name: string;
+  lastName?: string;
   party: string;
   state: string;
   vote: VoteCast;
+  /** The source's own word when it is none of the known ones (a Speaker candidate); vote is then 'Not Voting'. */
+  cast?: string;
   bioguideId?: string;
   lisId?: string;
 };
@@ -33,6 +36,12 @@ export type RollCall = {
   document?: string;
   documentTitle?: string;
   majority?: string;
+  // Senate only: the short question ("On the Nomination") and result ("Nomination Confirmed"),
+  // and an amendment vote's amendment ("S.Amdt. 6883") and the measure it amends ("H.R. 2347").
+  questionShort?: string;
+  resultShort?: string;
+  amendment?: string;
+  amendmentTo?: string;
   members: VoteMember[];
 };
 
@@ -71,17 +80,26 @@ export function houseRollCall(v: HouseVoteMembers): RollCall {
     members: (v.results || []).map((r) => ({
       bioguideId: r.bioguideID,
       name: [r.firstName, r.lastName].filter(Boolean).join(' '),
+      ...(r.lastName ? { lastName: r.lastName } : {}),
       party: r.voteParty || '',
       state: r.voteState || '',
-      vote: normalizeVote(r.voteCast),
+      ...castOf(r.voteCast),
     })),
   };
 }
 
-// Normalize vote strings across chambers: Yea/Aye -> Yes, Nay/No -> No.
+// The counted vote, plus the source's word when it is none of the known ones (keep in step with
+// apps/web/lib/server/senate.ts).
+function castOf(word: string | undefined): Pick<VoteMember, 'vote' | 'cast'> {
+  const vote = normalizeVote(word);
+  return vote === 'Not Voting' && word && !/^not voting$/i.test(word) ? { vote, cast: word } : { vote };
+}
+
+// Normalize vote strings across chambers: Yea/Aye -> Yes, Nay/No -> No. In an impeachment trial
+// Guilty counts as Yes and Not Guilty as No, as senate.gov counts them.
 export function normalizeVote(v: string | undefined): VoteCast {
-  if (/^(yea|aye)$/i.test(v || '')) return 'Yes';
-  if (/^(nay|no)$/i.test(v || '')) return 'No';
+  if (/^(yes|yea|aye|guilty)$/i.test(v || '')) return 'Yes';
+  if (/^(no|nay|not guilty)$/i.test(v || '')) return 'No';
   if (/present/i.test(v || '')) return 'Present';
   return 'Not Voting';
 }
@@ -105,12 +123,19 @@ export type VoteRow = {
   leg?: [string, string];
   /** Senate: the measure's title from the vote menu. */
   title: string;
+  /** House: the amendment voted on ("H.Amdt. 12") and who offered it. */
+  amendment?: string;
+  amendmentAuthor?: string;
   /** House vote type ("Yea-and-Nay") when the question isn't known yet. */
   kind?: string;
   result: string;
   yes?: number;
   no?: number;
 };
+
+const SHORT_DAY = { timeZone: 'UTC', month: 'short', day: 'numeric' } as const;
+/** "Dec 11" from YYYY-MM-DD; '' for no date. */
+export const shortDay = (ymd: string) => (ymd ? new Date(`${ymd}T12:00:00Z`).toLocaleDateString('en-US', SHORT_DAY) : '');
 
 export const voteKey = (r: { chamber: string; session: number; roll: number }) => `${r.chamber[0]}${r.session}-${r.roll}`;
 
@@ -149,6 +174,9 @@ type HouseVoteLike = {
   voteType?: string;
   legislationType?: string;
   legislationNumber?: string;
+  amendmentType?: string;
+  amendmentNumber?: string;
+  amendmentAuthor?: string;
 };
 type HousePartyTotal = { yeaTotal?: number; nayTotal?: number; presentTotal?: number; notVotingTotal?: number; voteParty?: string; party?: { name?: string; type?: string } };
 
@@ -158,6 +186,8 @@ export function houseVoteRow(v: HouseVoteLike, detail?: (HouseVoteLike & { voteQ
   const totals = d?.votePartyTotal;
   const sum = (rows: HousePartyTotal[], k: 'yeaTotal' | 'nayTotal') => rows.reduce((n, p) => n + (p[k] || 0), 0);
   const type = v.legislationType || '';
+  const amdtType = d?.amendmentType || v.amendmentType;
+  const author = d?.amendmentAuthor || v.amendmentAuthor;
   return {
     chamber: 'House',
     congress: v.congress ?? 0,
@@ -168,12 +198,26 @@ export function houseVoteRow(v: HouseVoteLike, detail?: (HouseVoteLike & { voteQ
     issue: type ? `${type} ${v.legislationNumber ?? ''}`.trim() : '',
     leg: type ? [type, String(v.legislationNumber ?? '')] : undefined,
     title: '',
+    ...(amdtType ? { amendment: legLabel(amdtType, d?.amendmentNumber || v.amendmentNumber) } : {}),
+    ...(author ? { amendmentAuthor: author } : {}),
     kind: v.voteType,
     result: d?.result || v.result || '',
     yes: totals?.length ? sum(totals, 'yeaTotal') : undefined,
     no: totals?.length ? sum(totals, 'nayTotal') : undefined,
   };
 }
+
+/** A House vote's party totals as PartyTotals, Democrats first. */
+export const houseParties = (totals: HousePartyTotal[] | undefined): PartyTotals[] =>
+  (totals || [])
+    .map((p) => ({
+      party: partyKey(p.party?.type || p.voteParty),
+      yes: p.yeaTotal || 0,
+      no: p.nayTotal || 0,
+      present: p.presentTotal || 0,
+      nv: p.notVotingTotal || 0,
+    }))
+    .sort((a, b) => 'DIR'.indexOf(a.party) - 'DIR'.indexOf(b.party));
 
 // Yea share of each party's Yes/No votes, from House party totals (null: no D or R votes).
 export function houseShares(totals: HousePartyTotal[] | undefined) {
@@ -259,6 +303,213 @@ export function crossedSet(members: VoteMember[]) {
   }
   return new Set(members.filter((m) => (m.vote === 'Yes' || m.vote === 'No') && maj.has(partyKey(m.party)) && maj.get(partyKey(m.party)) !== m.vote));
 }
+
+// ---------- a roll call's title and facts ----------
+
+// What the vote pages and the Votes list call a vote, so it has the same title in both.
+
+export type BillRef = { type: BillType; number: number };
+
+/** The bill or resolution a type and number name ("HR" or "H.J.Res.", "3684"); null for anything else. */
+export function billRef(type: string | undefined, number: string | number | undefined): BillRef | null {
+  const t = String(type ?? '').replace(/[.\s]/g, '').toLowerCase();
+  return isBillType(t) && /^\d+$/.test(String(number)) ? { type: t, number: Number(number) } : null;
+}
+
+/** billRef of a citation as senate.gov writes it ("H.R. 3684", "S.J.Res. 5"). */
+export function citedBill(cite: string): BillRef | null {
+  const m = cite.match(/^(.*?)\s*(\d+)$/);
+  return m ? billRef(m[1], m[2]) : null;
+}
+
+// Question wordings shown sentence-cased; any other keeps the official casing.
+const QUESTIONS = [
+  'On passage', 'On passage of the bill', 'On the nomination', 'On the cloture motion', 'On the motion to proceed',
+  'On the motion to table', 'On the resolution', 'On the joint resolution', 'On the concurrent resolution',
+  'On the amendment', 'On agreeing to the resolution', 'On agreeing to the amendment', 'On motion to recommit',
+  'On motion to suspend the rules and pass', 'On the motion', 'On the motion to discharge', 'On cloture on the motion to proceed',
+  'On overriding the veto', 'On the point of order',
+];
+
+/** A vote's question as shown, naming the amendment ("S.Amdt. 6883") when it was on one. */
+export function voteQuestionText(question: string, amendment?: string): string {
+  const q = QUESTIONS.find((s) => s.toLowerCase() === question.toLowerCase()) ?? question;
+  if (!q || !amendment || q.includes(amendment)) return q;
+  // "On the amendment S.Amdt. 1", but "On the cloture motion, S.Amdt. 1"
+  return `${q}${/(amendment|to table)$/i.test(q) ? '' : ','} ${amendment}`;
+}
+
+export type VoteTitleSource = {
+  /** The measure voted on, as cited ("PN12-3", "Treaty Doc. 117-3"); '' when none. */
+  measure: string;
+  /** The bill or resolution voted on or amended, and its title once loaded. */
+  bill?: BillRef | null;
+  billTitle?: string;
+  /** As shown (voteQuestionText). */
+  question: string;
+  // senate.gov's text: the vote menu's title, the document's title and the vote's description.
+  menuTitle?: string;
+  documentTitle?: string;
+  description?: string;
+};
+
+const unprefixed = (s = '') => s.replace(/^(Confirmation|Motion to Invoke Cloture):\s*/i, '');
+
+/**
+ * What a vote was about. A bill's title comes only from the bill (senate.gov's text can be out of
+ * date), else its citation. A nomination takes the vote menu's title (the list has no other, so the
+ * list and the page agree), else its document's; anything else the menu title
+ * without a repeat of the number. With no measure, the question.
+ */
+export function voteTitle({ measure, bill, billTitle, question, menuTitle = '', documentTitle, description }: VoteTitleSource): string {
+  if (bill) return billTitle || label(bill.type, bill.number);
+  if (!measure) return question;
+  if (/^PN/i.test(measure)) return unprefixed(menuTitle) || unprefixed(documentTitle) || unprefixed(description) || question;
+  const menu = menuTitle.startsWith(measure) ? menuTitle.slice(measure.length).replace(/^[\s;:,.·-]+/, '') : menuTitle;
+  return menu || documentTitle || description || question;
+}
+
+// ---------- a row of the Votes list ----------
+
+/** The bill or resolution a list row's vote was on (or amended); null for anything else. */
+export const rowBill = (row: Pick<VoteRow, 'issue' | 'leg'>): BillRef | null => (row.leg ? billRef(row.leg[0], row.leg[1]) : citedBill(row.issue));
+
+/** What a row of the Votes list shows; plain values only. */
+export type VoteListRow = {
+  key: string;
+  chamber: 'House' | 'Senate';
+  roll: number;
+  /** The vote's page. */
+  href: string;
+  /** "House vote 355" */
+  number: string;
+  /** "Dec 11"; '' when unknown. */
+  date: string;
+  title: string;
+  /** The procedural question; '' when it is already the title. */
+  question: string;
+  /** "H.R. 1520", "PN12-3"; '' when the vote had no measure. */
+  measureLabel: string;
+  measureHref: string | null;
+  /** The totals: with yes and no, still to come, or not to be had (totalsNote says why, if known). */
+  totals: 'ready' | 'loading' | 'none';
+  yes?: number;
+  no?: number;
+  totalsNote?: string;
+  /** The source's own words. */
+  result: string;
+  /** The whole row is waiting for its vote's detail. */
+  pending: boolean;
+};
+
+export function voteListRow(row: VoteRow, { billTitle, pending = false, note }: { billTitle?: string; pending?: boolean; note?: string } = {}): VoteListRow {
+  // The vote menu ends an amendment vote's question with the amendment's number.
+  const cited = row.question.match(/^(.*?)\s*(S\.(?:Up\.)?\s?Amdt\.\s*\d+)$/i);
+  const [words, amendment] = cited ? [cited[1], cited[2]] : [row.question, row.amendment];
+  // As the vote's page words it.
+  const asked = voteQuestionText(words, amendment) || (row.kind ? `${row.kind} vote` : 'Roll-call vote');
+  const question = row.amendmentAuthor && /^on agreeing to the amendment/i.test(words) ? `${asked}: ${row.amendmentAuthor}` : asked;
+  const measureLabel = row.leg ? legLabel(row.leg[0], row.leg[1]) : row.issue;
+  const title = voteTitle({ measure: measureLabel, bill: rowBill(row), billTitle, question: asked, menuTitle: row.title });
+  // Quorum calls and Speaker elections have no yes or no.
+  const counted = !/quorum|election of the speaker/i.test(row.question) && !!(row.yes || row.no);
+  const uncounted = row.yes == null || row.no == null;
+  return {
+    key: voteKey(row),
+    chamber: row.chamber,
+    roll: row.roll,
+    href: voteHref(row.chamber, row.congress, row.session, row.roll),
+    number: `${row.chamber} vote ${row.roll}`,
+    date: shortDay(row.date),
+    title,
+    question: question === title ? '' : question,
+    measureLabel,
+    measureHref: measureLabel ? measureHref(row) : null,
+    ...(counted ? { totals: 'ready' as const, yes: row.yes, no: row.no } : { totals: pending ? ('loading' as const) : ('none' as const) }),
+    ...(!counted && !pending && uncounted && note ? { totalsNote: note } : {}),
+    result: row.result,
+    pending,
+  };
+}
+
+/** One "At a glance" fact. */
+export type VoteFact = { label: string; text: string; href?: string };
+
+const NEEDED: Record<string, string> = { '1/2': 'A simple majority', '3/5': 'Three fifths', '2/3': 'Two thirds', '3/4': 'Three quarters' };
+
+// A cited nomination or treaty as a fact; bills come from `bill`.
+function measureFact(congress: number, cite: string): VoteFact | null {
+  if (/^PN/i.test(cite)) return { label: 'Nomination', text: cite, href: measureHref({ congress, issue: cite }) ?? undefined };
+  const t = cite.match(/^(?:Treaty Doc\.|TDoc)\s*(\d+)-(\d+)([A-Z])?$/i);
+  return t ? { label: 'Treaty', text: cite, href: treatyHref(t[1], t[2], t[3]) } : null;
+}
+
+export type VoteFactsSource = {
+  chamber: 'House' | 'Senate';
+  congress: number;
+  session: number;
+  measure: string;
+  bill: BillRef | null;
+  amendment?: { label: string; href: string | null; author?: string } | null;
+  question: string;
+  result: string;
+  /** Senate: the majority required ("1/2"). */
+  majority?: string;
+  /** House: "Yea-and-Nay". */
+  voteType?: string;
+  /** "December 11, 2026" and "10:53 a.m.", Eastern. */
+  date: string;
+  time: string;
+};
+
+/** The "At a glance" facts, each left out when missing. */
+export function voteFacts(v: VoteFactsSource): VoteFact[] {
+  const fact = (name: string, text: string | undefined, href?: string | null): VoteFact | null =>
+    text ? { label: name, text, ...(href ? { href } : {}) } : null;
+  return [
+    v.bill ? fact('Bill', label(v.bill.type, v.bill.number), billHref(v.congress, v.bill.type, v.bill.number)) : measureFact(v.congress, v.measure),
+    fact('Amendment', v.amendment?.label, v.amendment?.href),
+    fact('Offered by', v.amendment?.author),
+    fact('Question', v.question),
+    fact('Result', v.result),
+    fact('Needed', v.majority && (NEEDED[v.majority] ?? v.majority)),
+    fact('Vote type', v.voteType),
+    fact('Date', v.date),
+    fact('Time', v.time),
+    fact('Session', `${ordinal(v.congress)} Congress, ${ordinal(v.session)} session`, votesHref({ chamber: v.chamber === 'House' ? 'house' : 'senate', congress: v.congress, session: v.session })),
+  ].filter((f): f is VoteFact => !!f);
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const clock = (h: number, minute: string, pm: boolean) => `${h}:${minute} ${pm ? 'p.m.' : 'a.m.'}`;
+const longDate = (ymd: string) => `${MONTHS[Number(ymd.slice(5, 7)) - 1]} ${Number(ymd.slice(8, 10))}, ${ymd.slice(0, 4)}`;
+
+/** A roll call's day and time in Eastern time: the YYYY-MM-DD, "December 11, 2026" and "10:53 a.m.". */
+export type VoteTime = { day: string; date: string; time: string };
+const at = (day: string, time: string): VoteTime => ({ day, date: day ? longDate(day) : '', time });
+
+/** A House roll call's startDate, an instant with its offset. */
+export function houseVoteTime(startDate: string | undefined): VoteTime {
+  const t = new Date(startDate || '');
+  if (Number.isNaN(t.getTime())) return at('', '');
+  const zone = { timeZone: 'America/New_York' };
+  const [h, minute] = t.toLocaleTimeString('en-GB', { ...zone, hour: '2-digit', minute: '2-digit' }).split(':');
+  return at(t.toLocaleDateString('en-CA', zone), clock(Number(h) % 12 || 12, minute, Number(h) >= 12));
+}
+
+/** A Senate roll call's date, already Eastern ("December 10, 2026,  11:50 AM"). menuDay (YYYY-MM-DD) wins. */
+export function senateVoteTime(xmlDate: string | undefined, menuDay?: string): VoteTime {
+  const m = String(xmlDate || '').match(/^([A-Za-z]+) (\d{1,2}), (\d{4})(?:,\s*(\d{1,2}):(\d{2})\s*([AP])M)?/);
+  const month = m ? MONTHS.indexOf(m[1]) + 1 : 0;
+  const day = month ? `${m![3]}-${String(month).padStart(2, '0')}-${m![2].padStart(2, '0')}` : '';
+  return at(menuDay || day, m?.[4] ? clock(Number(m[4]), m[5], m[6] === 'P') : '');
+}
+
+const collator = new Intl.Collator('en');
+
+/** Members by last name, then state, then full name. */
+export const byLastName = (a: VoteMember, b: VoteMember) =>
+  collator.compare(a.lastName || a.name, b.lastName || b.name) || collator.compare(a.state, b.state) || collator.compare(a.name, b.name);
 
 // ---------- Senate Bioguide IDs ----------
 

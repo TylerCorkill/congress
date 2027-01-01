@@ -1,100 +1,72 @@
 'use client';
 
-import Link from 'next/link';
 import { useHouseVote } from '@congress/core/views/houseVote';
-import { Breadcrumbs, DetailHeader, OpenOn, Panel, PanelHead, SourceCard, StatTiles } from '../../page';
-import { ErrorBox, Loading } from '../../ui';
-import { VoteBreakdown } from '../../votes';
-import { PartyTable, ResultPill, RollNav, totalsTiles } from '../../views/votes/parts';
+import { toError } from '@congress/core/fetching';
+import { clerkVoteHref, hasHouseVotes } from '@congress/core/routes';
+import { OFFICIAL_ROLL_CALL } from '@congress/core/views/billWords';
+import { Button, LoadingRows, Notice, RecordHero, Section } from '@congress/ui';
+import { SeatChart } from '../../charts/seats';
+import { SourceCard } from '../../page';
+import { MemberVoteList, VoteActions, VoteBody, VoteOverview, VotePending } from '../../views/votes/parts';
+import { Held, useLandFocus } from '../../keepFocus';
+import { KeptRecord } from '../../refreshFailed';
 
 // Votes section detail pages: House roll calls (Senate roll calls: components/views/SenateVoteView.tsx).
 // Routes mirror the congress.gov API path (app/nomination/[congress]/[id], ...), so apiHref() links straight here.
 
+const NO_HOUSE_VOTES = 'The congress.gov API has House roll calls from the 115th Congress (2017) on.';
+
 export function HouseVoteView(props: { congress: number; session: 1 | 2; roll: number }) {
   const h = useHouseVote(props);
-  const { roll, vote: v, members, measure, amendment, parties, last } = h;
+  const { number, vote: v, members } = h;
+  // "Try again" goes with the page it was on.
+  const land = useLandFocus(h.status === 'loading');
 
-  const crumbs = <Breadcrumbs items={h.crumbs} />;
-  if (h.status === 'loading')
+  if (h.status === 'loading' || !v) {
+    // The source has no House votes before the 115th Congress.
+    const none = !hasHouseVotes(props.congress);
     return (
-      <>
-        {crumbs}
-        <Loading msg={`Loading roll call ${roll}…`} />
-      </>
+      <VotePending
+        number={number}
+        loading={h.status === 'loading'}
+        error={none ? NO_HOUSE_VOTES : h.error}
+        onRetry={none ? undefined : land(() => void h.q.refetch())}
+        actions={<VoteActions roll={h.roll} last={h.last} href={h.rollHref} source={none ? clerkVoteHref(props.congress, props.session, h.roll) : undefined} sourceLabel={OFFICIAL_ROLL_CALL} />}
+      />
     );
-  if (!v)
-    return (
-      <>
-        {crumbs}
-        <ErrorBox error={h.error} />
-      </>
-    );
+  }
 
   return (
-    <>
-      {crumbs}
-      <DetailHeader
-        size="md"
-        eyebrow={h.eyebrow}
-        status={v.result && <ResultPill result={v.result} strong />}
-        title={v.voteQuestion || 'Roll-call vote'}
-        sub={
-          <span className="flex flex-wrap gap-x-2">
-            {measure &&
-              (measure.href ? (
-                <Link href={measure.href} className="font-medium">
-                  {measure.label}
-                </Link>
-              ) : (
-                <span>{measure.label}</span>
-              ))}
-            {amendment?.href && (
-              <>
-                <span aria-hidden="true">·</span>
-                <Link href={amendment.href}>{amendment.label}</Link>
-                {amendment.author && <span>({amendment.author})</span>}
-              </>
-            )}
-            {v.voteType && (
-              <>
-                {v.legislationType && <span aria-hidden="true">·</span>}
-                <span>{v.voteType}</span>
-              </>
-            )}
-            {v.startDate && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>{h.when}</span>
-              </>
-            )}
-          </span>
-        }
-        actions={
-          <>
-            <RollNav roll={roll} last={last} href={h.rollHref} />
-            <OpenOn url={v.sourceDataURL} label="Clerk XML" />
-          </>
-        }
+    <KeptRecord error={h.q.error} onRetry={h.q.refetch}>
+      <RecordHero
+        number={number}
+        title={h.title}
+        status={h.statusSentence}
+        actions={<VoteActions roll={h.roll} last={h.last} href={h.rollHref} source={v.sourceDataURL} sourceLabel="Clerk XML" />}
       />
-      {parties.length > 0 && (
-        <>
-          <StatTiles tiles={totalsTiles(parties)} />
-          <div className="flex flex-wrap items-start gap-6">
-            <PartyTable rows={parties} />
-          </div>
-        </>
-      )}
-      <Panel className="flex flex-col gap-3.5">
-        <PanelHead title="How representatives voted" />
-        {members.isLoading ? (
-          <Loading msg="Loading how members voted…" />
-        ) : members.data ? (
-          <VoteBreakdown data={members.data} summary={false} />
-        ) : (
-          <ErrorBox error={members.error || 'Member votes unavailable.'} />
-        )}
-      </Panel>
-      <SourceCard apiPath={h.apiPath} />
-    </>
+      <VoteBody>
+        {/* A Speaker election is a vote for a name, so there is no party table. */}
+        <VoteOverview chamber="House" split={h.splitSentence} parties={v.voteQuestion === 'Election of the Speaker' ? [] : h.parties} facts={h.facts}>
+          {/* The member panel below reports loading and errors. */}
+          {members.data && <SeatChart members={members.data.members} />}
+        </VoteOverview>
+        <Section title="How each member voted">
+          <Held>
+            {(keep) =>
+              members.isLoading ? (
+                <LoadingRows label="Loading how members voted" />
+              ) : members.data ? (
+                <MemberVoteList key={h.apiPath} members={members.data.members} />
+              ) : (
+                <Notice urgent title="Member votes can’t be shown" action={<Button onPress={keep(() => void members.refetch())}>Try again</Button>}>
+                  {toError(members.error || 'Member votes unavailable.').message}
+                </Notice>
+              )
+            }
+          </Held>
+        </Section>
+        <SourceCard apiPath={h.apiPath} />
+      </VoteBody>
+    </KeptRecord>
   );
 }

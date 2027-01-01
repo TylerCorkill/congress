@@ -4,6 +4,6 @@ import { VotesScreen } from '~/screens/VotesScreen';
 
 // /votes?chamber=&congress=&session=&result=&sort=&offset=
 export default function VotesRoute() {
-  const { key, ...p } = parseVotesParams(useLocalSearchParams());
-  return <VotesScreen key={key} {...p} />;
+  const { key: _key, ...params } = parseVotesParams(useLocalSearchParams());
+  return <VotesScreen {...params} />;
 }

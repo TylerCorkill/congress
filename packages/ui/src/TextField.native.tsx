@@ -1,14 +1,14 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { Pressable, Text as RNText, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
-import { Close } from './icons';
 import type { FieldProps, SearchFieldCommonProps, TextFieldCommonProps } from './TextField.types';
-import { fieldBox, fieldLabel, fieldPlaceholder, fieldText, focusedField } from './native/field';
+import { FIELD_HEIGHT, fieldBox, fieldLabel, fieldPlaceholder, focusedField, inputText } from './native/field';
 import { textOf } from './native/label';
+import { FocusRingColor } from './native/ringColor';
 import { maxScale, MIN_TOUCH, useTheme } from './native/theme';
 
 // Native TextField and SearchField: a TextInput in the design system's field box, with
-// the caps label and the description; the input shows the accent ring while focused.
-// SearchField adds a clear button and the keyboard's search key (onSubmit).
+// the label and the description; the input shows the accent ring while focused.
+// SearchField adds a "Clear" button and the keyboard's search key (onSubmit).
 export type { FieldProps };
 type NativeExtras = {
   style?: StyleProp<ViewStyle>;
@@ -28,6 +28,7 @@ const autoCompleteOf = (v?: string) => (v && AUTOCOMPLETE.has(v) ? (v as TextInp
 
 function Field({ search, ...props }: SearchFieldProps & { search?: boolean }) {
   const t = useTheme();
+  const ringColor = useContext(FocusRingColor);
   const {
     label,
     description,
@@ -42,7 +43,6 @@ function Field({ search, ...props }: SearchFieldProps & { search?: boolean }) {
     autoFocus,
     autoComplete,
     'aria-label': ariaLabel,
-    tone = 'default',
     style,
     keyboardType,
     autoCapitalize,
@@ -57,19 +57,19 @@ function Field({ search, ...props }: SearchFieldProps & { search?: boolean }) {
     onChange?.(v);
   };
   return (
-    <View style={[{ gap: 4 }, style]}>
+    <View style={[{ gap: 8 }, style]}>
       {label != null && (
-        <RNText style={fieldLabel(t, tone)} maxFontSizeMultiplier={maxScale.control} importantForAccessibility="no" accessibilityElementsHidden>
+        <RNText style={fieldLabel(t)} maxFontSizeMultiplier={maxScale.control} importantForAccessibility="no" accessibilityElementsHidden>
           {label}
         </RNText>
       )}
-      <View style={[fieldBox(t, tone), { paddingHorizontal: 0 }, focused && focusedField(t), isDisabled && { opacity: 0.5 }]}>
+      <View style={[fieldBox(t, isDisabled), { paddingHorizontal: 0, gap: 0 }, focused && focusedField(t, ringColor)]}>
         <TextInput
           value={text}
           onChangeText={set}
           onSubmitEditing={() => onSubmit?.(text)}
           placeholder={placeholder}
-          placeholderTextColor={fieldPlaceholder(t, tone)}
+          placeholderTextColor={fieldPlaceholder(t)}
           editable={!isDisabled && !isReadOnly}
           autoFocus={autoFocus}
           autoComplete={autoCompleteOf(autoComplete)}
@@ -85,7 +85,7 @@ function Field({ search, ...props }: SearchFieldProps & { search?: boolean }) {
           maxFontSizeMultiplier={maxScale.control}
           selectionColor={t.colors.accent}
           testID={testID}
-          style={[fieldText(t, tone), { flex: 1, minHeight: MIN_TOUCH - 2, paddingHorizontal: 10, paddingVertical: 8 }]}
+          style={[inputText(t, isDisabled), { flex: 1, minHeight: FIELD_HEIGHT - 2, paddingHorizontal: 12, paddingVertical: 8 }]}
         />
         {search && text !== '' && !isDisabled && (
           <Pressable
@@ -95,15 +95,19 @@ function Field({ search, ...props }: SearchFieldProps & { search?: boolean }) {
               set('');
               onClear?.();
             }}
-            hitSlop={4}
-            style={{ width: 36, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' }}
+            style={{ minWidth: MIN_TOUCH, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 }}
           >
-            <Close color={tone === 'navy' ? t.colors.onNavyMuted : t.colors.muted} />
+            <RNText
+              maxFontSizeMultiplier={maxScale.control}
+              style={[t.text('small'), { color: t.colors.accent, textDecorationLine: 'underline' }]}
+            >
+              Clear
+            </RNText>
           </Pressable>
         )}
       </View>
       {description != null && (
-        <RNText style={[t.text('small'), { color: t.colors.muted }]} importantForAccessibility="no" accessibilityElementsHidden>
+        <RNText style={[t.text('caption'), { color: t.colors.muted }]} importantForAccessibility="no" accessibilityElementsHidden>
           {description}
         </RNText>
       )}

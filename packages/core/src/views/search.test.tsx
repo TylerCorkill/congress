@@ -7,7 +7,7 @@ import { memberListItem, memberListItemHouse, memberListItemSparse, membersEnvel
 import type { SearchKind, SearchResult } from '../analytics';
 import { parseQuery, type Reading } from '../search';
 import { makeStore } from '../store';
-import { recentCongresses, SEARCH_EXAMPLES, SEARCH_RECENT, useBillLookup, useMemberMatches, useSearch } from './search';
+import { recentCongresses, SEARCH_EXAMPLES, SEARCH_RECENT, useBillLookup, useFoundEvent, useMemberMatches, useSearch, useTitleMatches } from './search';
 
 let stub: FetchStub;
 afterEach(() => stub?.restore());
@@ -62,6 +62,18 @@ describe('useSearch', () => {
 const reading = { kind: 'bill', type: 'hr', number: 1 } as const;
 
 describe('useBillLookup', () => {
+  // H.R. 766 of the 119th: its record carries S. 766's law number.
+  test('a referred bill’s law number is not trusted: no law in the card', async () => {
+    const latestAction = { actionDate: '2025-01-28', text: 'Referred to the House Committee on Energy and Commerce.' };
+    stub = stubFetch({ '/api/cg/bill/119/hr/1': { body: billEnvelope(billDetail({ latestAction, laws: [{ number: '119-120', type: 'Public Law' }] })) } });
+    const { result } = renderHookWithStore(() => useBillLookup(reading, 119));
+    await waitFor(() => expect(result.current.bill).toBeTruthy());
+    expect(result.current.law).toBeUndefined();
+    expect(result.current.meta).not.toContain('Became');
+    expect(result.current.stage).toBe('Committee');
+    expect(result.current.status?.text.replaceAll('\u00a0', ' ')).toBe('The House sent it to the Committee on Energy and Commerce.');
+  });
+
   test('found: sponsor, law and stage', async () => {
     stub = stubFetch({ '/api/cg/bill/119/hr/1': { body: billEnvelope() } });
     const { result } = renderHookWithStore(() => useBillLookup(reading, 119));
@@ -71,6 +83,7 @@ describe('useBillLookup', () => {
     expect(result.current.meta).toContain('Rep. Arrington');
     expect(result.current.meta).toContain('Became Public Law 119-21');
     expect(result.current.stage).toBeTruthy();
+    expect(result.current.status).toEqual({ text: 'It became law.', plain: true });
     expect(result.current.missing).toBe(false);
   });
 
@@ -88,10 +101,39 @@ describe('useBillLookup', () => {
     expect(result.current.meta).toBe('');
   });
 
+  test('the row: number, title, Congress and sponsor, status, law and date', async () => {
+    stub = stubFetch({ '/api/cg/bill/119/hr/1': { body: billEnvelope() } });
+    const release = stub.hold();
+    const { result } = renderHookWithStore(() => useBillLookup(reading, 119));
+    expect(result.current.row).toMatchObject({ number: 'H.R. 1', title: 'H.R. 1 in the 119th Congress', loading: true, failed: false, href: undefined, meta: undefined, date: undefined });
+    release();
+    await waitFor(() => expect(result.current.row.loading).toBe(false));
+    expect(result.current.row).toMatchObject({
+      title: 'One Big Beautiful Bill Act',
+      href: '/bill/119/hr/1',
+      meta: '119th Congress, Jodey C. Arrington (R-TX)',
+      status: 'It became law.',
+      plain: true,
+      law: 'Public Law 119-21',
+      date: 'Jul 4, 2025',
+    });
+  });
+
+  test('a failed lookup says why and can be tried again', async () => {
+    stub = stubFetch({ '/api/cg/bill/119/hr/1': { status: 500, body: { error: 'boom' } } });
+    const { result } = renderHookWithStore(() => useBillLookup(reading, 119));
+    await waitFor(() => expect(result.current.row.failed).toBe(true));
+    expect(result.current.row).toMatchObject({ meta: 'boom', href: '/bill/119/hr/1' });
+    const calls = stub.calls.length;
+    await act(async () => void result.current.retry());
+    await waitFor(() => expect(stub.calls.length).toBeGreaterThan(calls));
+  });
+
   test('404 is missing', async () => {
     stub = stubFetch({ '/api/cg/bill/119/hr/1': { status: 404, body: { error: 'no' } } });
     const { result } = renderHookWithStore(() => useBillLookup(reading, 119));
     await waitFor(() => expect(result.current.missing).toBe(true));
+    expect(result.current.row).toMatchObject({ title: 'No H.R. 1 in the 119th Congress', href: undefined, meta: undefined, failed: false });
   });
 });
 
@@ -119,6 +161,30 @@ describe('useMemberMatches', () => {
     expect(result.current.rows[1]).toMatchObject({ chamber: 'House', tag: expect.stringContaining('R-TX-19') });
   });
 
+  test('a row’s party in words and its seat; no ID still has a key', async () => {
+    stub = stubFetch({
+      '/api/cg/member/congress/119': {
+        body: membersEnvelope([
+          memberListItem({ name: 'Doe, A', partyName: 'Democratic', state: 'Ohio', district: 3, terms: { item: [{ chamber: 'House of Representatives', startYear: 2021 }] } }),
+          memberListItem({ name: 'Doe, B', bioguideId: undefined, partyName: undefined, state: 'Ohio', district: undefined }),
+        ]),
+      },
+    });
+    const { result } = renderHookWithStore(() => useMemberMatches('doe', 119));
+    await waitFor(() => expect(result.current.total).toBe(2));
+    expect(result.current.rows[0]).toMatchObject({ partyWord: 'Democrat', place: 'Ohio, district 3' });
+    expect(result.current.rows[1]).toMatchObject({ key: 'member-1', partyWord: undefined, place: 'Ohio' });
+  });
+
+  test('retry loads the list again', async () => {
+    let asked = 0;
+    stub = stubFetch({ '/api/cg/member/congress/119': () => (asked++ ? { body: membersEnvelope([memberListItem()]) } : { status: 500, body: { error: 'boom' } }) });
+    const { result } = renderHookWithStore(() => useMemberMatches('wyden', 119));
+    await waitFor(() => expect(result.current.error).toBeTruthy());
+    act(() => result.current.retry());
+    await waitFor(() => expect(result.current.total).toBe(1));
+  });
+
   test('rows without terms, party or a known state', async () => {
     stub = stubFetch(route);
     const { result } = renderHookWithStore(() => useMemberMatches('other', 119));
@@ -138,25 +204,21 @@ describe('useMemberMatches', () => {
   });
 });
 
-// The page as the views build it: useSearch above, and under it a row per recent Congress
-// for a bill with none, or the member list for a name. Rows' effects run first, as there.
+// The page as the web's view builds it: useSearch, the bill titles and the member list, and
+// under them a row per recent Congress for a bill with none. Rows' effects run first, as there.
 function BillRow({ r, congress }: { r: Extract<Reading, { kind: 'bill' }>; congress: number }) {
   useBillLookup(r, congress);
   return null;
 }
 
-function MemberRows({ name, congress }: { name: string; congress: number }) {
-  useMemberMatches(name, congress);
-  return null;
-}
-
-function Page({ q, congress = 119, demoKey = false }: { q: string; congress?: number; demoKey?: boolean }) {
+function Page({ q, congress = 119, demoKey = false, show }: { q: string; congress?: number; demoKey?: boolean; show?: 'titles' }) {
   const { readings, direct } = useSearch({ q, congress });
+  const titles = useTitleMatches({ q, congress, show });
+  const name = readings[0]?.kind === 'member' ? readings[0].name : '';
+  const members = useMemberMatches(name, congress, !!name && !demoKey && !titles.full);
+  useFoundEvent({ q, congress, readings, members, titles });
   if (direct || demoKey) return null;
-  return readings.map((r, i) => {
-    if (r.kind === 'bill') return recentCongresses(congress).map((c) => <BillRow key={c} r={r} congress={c} />);
-    return r.kind === 'member' ? <MemberRows key={i} name={r.name} congress={congress} /> : null;
-  });
+  return readings.map((r) => r.kind === 'bill' && recentCongresses(congress).map((c) => <BillRow key={c} r={r} congress={c} />));
 }
 
 const found = { body: billEnvelope() };
@@ -164,7 +226,12 @@ const gone = { status: 404, body: { error: 'no' } };
 const broken = { status: 500, body: { error: 'boom' } };
 const billPath = (c: number) => `/api/cg/bill/${c}/hr/1`;
 const bills = (replies: StubReply[]) => Object.fromEntries(replies.map((reply, i) => [billPath(119 - i), reply]));
-const members = { '/api/cg/member/congress/119': { body: membersEnvelope([memberListItem({ name: 'Warren, Elizabeth' })]) } };
+const titles = (total: number): StubReply => ({
+  body: { congress: 119, total, listed: 20000, closest: false, bills: total ? [{ type: 'hr', number: '7', title: 'Farm Act', introducedDate: '2025-03-01', latestAction: null }] : [] },
+});
+const TITLES = 're:^/api/search/bills/';
+const memberList = { body: membersEnvelope([memberListItem({ name: 'Warren, Elizabeth' })]) };
+const members = { '/api/cg/member/congress/119': memberList, [TITLES]: titles(0), 're:^/api/cg/bill/119/hr/7$': { body: billEnvelope() } };
 
 const event = (kind: SearchKind, result: SearchResult) => ['search', { kind, result }];
 
@@ -181,12 +248,13 @@ describe('the search event', () => {
     ['Roll 369', 'vote', 'listed'],
     ['Oregon', 'state', 'listed'],
     ['https://www.congress.gov/help', 'external', 'none'],
-    ['12345', 'unknown', 'none'],
+    ['7', 'unknown', 'none'],
   ])('%s sends %s, %s at once', (q, kind, result) => {
     stub = stubFetch();
     const { track } = renderWithStore(<Page q={q} />, { rtl: { reactStrictMode: true } });
     expect(track.mock.calls).toEqual([event(kind, result)]);
-    expect(stub.calls).toHaveLength(0);
+    // a state's name is looked for in the titles too, which its event doesn't wait for
+    if (kind !== 'state') expect(stub.calls).toHaveLength(0);
   });
 
   test('"Roll 369" reads as several votes (and sends one, above)', () => {
@@ -275,9 +343,45 @@ describe('the search event', () => {
   });
 
   test('a name whose member list fails sends error', async () => {
-    stub = stubFetch({ '/api/cg/member/congress/119': broken });
+    stub = stubFetch({ ...members, '/api/cg/member/congress/119': broken });
     const { track } = renderWithStore(<Page q="Warren" />);
     await waitFor(() => expect(track.mock.calls).toEqual([event('member', 'error')]));
+  });
+
+  test.each<[string, string, SearchKind, StubReply, StubReply, SearchResult]>([
+    ['a name only titles match', 'Farm', 'member', memberList, titles(1), 'listed'],
+    ['a name whose titles fail', 'Farm', 'member', memberList, broken, 'error'],
+    ['a name that matches, whose titles fail', 'Warren', 'member', memberList, broken, 'listed'],
+    ['words that titles match', '12345 farms', 'unknown', memberList, titles(1), 'listed'],
+    ['words nothing matches', '12345 farms', 'unknown', memberList, titles(0), 'none'],
+    ['words whose titles fail', '12345 farms', 'unknown', memberList, broken, 'error'],
+  ])('%s', async (_, q, kind, list, titleReply, result) => {
+    stub = stubFetch({ ...members, '/api/cg/member/congress/119': list, [TITLES]: titleReply });
+    const { track } = renderWithStore(<Page q={q} />, { rtl: { reactStrictMode: true } });
+    await waitFor(() => expect(track).toHaveBeenCalled());
+    await act(() => new Promise((r) => setTimeout(r, 0)));
+    expect(track.mock.calls).toEqual([event(kind, result)]);
+  });
+
+  test('a match is sent without waiting for the other lookup; no match waits for both', async () => {
+    stub = stubFetch(members);
+    const release = stub.hold(/search\/bills/);
+    const match = renderWithStore(<Page q="Warren" />);
+    await waitFor(() => expect(match.track.mock.calls).toEqual([event('member', 'listed')]));
+    const none = renderWithStore(<Page q="Nobody" />);
+    await waitFor(() => expect(Object.values(none.store.getState().congressApi.queries).length + stub.calls.length).toBeGreaterThan(2));
+    await act(() => new Promise((r) => setTimeout(r, 0)));
+    expect(none.track).not.toHaveBeenCalled();
+    release();
+    await waitFor(() => expect(none.track.mock.calls).toEqual([event('member', 'none')]));
+  });
+
+  test('the full list of titles is the same search: it sends nothing', async () => {
+    stub = stubFetch({ ...members, [TITLES]: titles(1) });
+    const { track } = renderWithStore(<Page q="Farm" show="titles" />);
+    await waitFor(() => expect(stub.calls.some((c) => c.path.includes('/hr/7'))).toBe(true));
+    await act(() => new Promise((r) => setTimeout(r, 0)));
+    expect(track).not.toHaveBeenCalled();
   });
 
   test('demo key: a bill is listed at once and a name sends nothing', () => {
@@ -285,6 +389,7 @@ describe('the search event', () => {
     const demo = { config: { demoKey: true } };
     expect(renderWithStore(<Page q="HR 1" demoKey />, demo).track.mock.calls).toEqual([event('bill', 'listed')]);
     expect(renderWithStore(<Page q="Warren" demoKey />, demo).track).not.toHaveBeenCalled();
+    expect(renderWithStore(<Page q="12345 farms" demoKey />, demo).track).not.toHaveBeenCalled();
     expect(stub.calls).toHaveLength(0);
   });
 
@@ -292,7 +397,7 @@ describe('the search event', () => {
     stub = stubFetch({ ...members, ...bills([found, found, found, found]) });
     const typed = [
       '117 hr 3684', 'HR 1', 'S.Amdt. 2137', 'PN1272-5', 'Treaty Doc. 117-1', 'Roll 369', 'Oregon', 'Warren',
-      'https://www.congress.gov/member/elizabeth-warren/W000817', 'https://www.congress.gov/help', '12345',
+      'https://www.congress.gov/member/elizabeth-warren/W000817', 'https://www.congress.gov/help', '12345 farms',
     ];
     for (const q of typed) {
       const { track, unmount } = renderWithStore(<Page q={q} />);

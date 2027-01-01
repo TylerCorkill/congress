@@ -10,20 +10,21 @@
 import { FIRST_CONGRESS, type FPBill, type FPMember, type Fingerprint } from '@congress/core/fingerprint';
 import { congressFirstYear, currentCongress, partyKey, stateCode } from '@congress/core/format';
 import { stageFromLatest } from '@congress/core/status';
-import { cached, readCached, ttlFor } from './cache';
+import { cachedOrBuilding, newBuilds, type Build } from './build';
 import { congressApiWith, isDemoKey } from './congress';
 import { HttpError } from './errors';
 import type { Fetched, FingerprintPending } from './http';
 
-// v3: v1 and v2 stopped paging members' lists early and missed bills.
-export const FINGERPRINT_VERSION = 'v3';
+// v4: stages are read with the bill type, and agree with the sentences (CR-93).
+// v1 and v2 stopped paging members' lists early and missed bills.
+// v5: more passage wordings are read (CR-96).
+export const FINGERPRINT_VERSION = 'v5';
 export { FIRST_CONGRESS };
 
 /** The cache key; ttlFor gives it a day while the Congress sits, 30 days after. */
 export const fingerprintKey = (c: number) => `fingerprint/${FINGERPRINT_VERSION}/${c}`;
 
-type Build = { running: boolean; done: number; total: number; error?: unknown };
-let builds = new Map<number, Build>();
+let builds = newBuilds();
 
 /** Uncached congress.gov requests are spaced 250 ms apart: a build shares the key's 5,000 requests an hour with everything else. */
 export const PACE_MS = 250;
@@ -40,43 +41,18 @@ export const timing = {
 
 /** Forgets every build (tests). */
 export function resetFingerprints() {
-  builds = new Map();
+  builds = newBuilds();
   nextSlot = 0;
 }
 
 /**
  * The route's answer: the cached aggregate (a Fetched), or a FingerprintPending while a build
- * runs. fresh starts a rebuild that also refetches every upstream page. A build that failed
- * reports its error once; the next request starts over (the pages that loaded are in the cache
- * by then). keepAlive receives the build's promise, so the platform lets it finish after the
- * response (Next's after()).
+ * runs (cachedOrBuilding, build.ts). fresh starts a rebuild that also refetches every upstream
+ * page.
  */
 export async function fingerprintFor(c: number, fresh: boolean, keepAlive: (p: Promise<unknown>) => void): Promise<Fetched | FingerprintPending> {
   if (isDemoKey()) throw new HttpError(403, 'The fingerprint of a Congress needs a congress.gov API key (CONGRESS_API_KEY in apps/web/.env).');
-  let b = builds.get(c);
-  if (!b) builds.set(c, (b = { running: false, done: 0, total: 0 }));
-  if (b.running) return { building: true, done: b.done, total: b.total };
-  if (b.error !== undefined) {
-    const e = b.error;
-    b.error = undefined;
-    throw e;
-  }
-  const key = fingerprintKey(c);
-  if (!fresh) {
-    const hit = await readCached(key, ttlFor(key));
-    if (hit) return hit;
-    // Another request may have started a build while the cache was read.
-    if (b.running) return { building: true, done: b.done, total: b.total };
-  }
-  const build = b;
-  Object.assign(build, { running: true, done: 0, total: 0 });
-  keepAlive(
-    cached(key, ttlFor(key), true, () => buildFingerprint(c, fresh, build)).then(
-      () => Object.assign(build, { running: false }),
-      (error: unknown) => Object.assign(build, { running: false, error }),
-    ),
-  );
-  return { building: true, done: 0, total: 0 };
+  return cachedOrBuilding(builds, { id: c, key: fingerprintKey(c), fresh, keepAlive, build: (b) => buildFingerprint(c, fresh, b) });
 }
 
 /** congressApiWith at the upstream pace, retrying a 429 or 5xx twice. */
@@ -121,9 +97,6 @@ const PAGE = 250;
 
 type RawBill = { bill: Omit<FPBill, 'member' | 'area'>; area: string };
 
-/** congress.gov's state name as a code ('' if unknown); it writes the Virgin Islands both ways. */
-const stateOf = (name = '') => stateCode(name === 'Virgin Islands' ? 'U.S. Virgin Islands' : name);
-
 export async function buildFingerprint(c: number, fresh: boolean, b: Build): Promise<Fingerprint> {
   const first = congressFirstYear(c);
   const members: FPMember[] = [];
@@ -146,7 +119,7 @@ export async function buildFingerprint(c: number, fresh: boolean, b: Build): Pro
         bioguideId: m.bioguideId,
         name: m.name ?? '',
         party: partyKey(m.partyName),
-        state: stateOf(m.state),
+        state: stateCode(m.state),
         chamber: chamber.toLowerCase().includes('senate') ? 'Senate' : 'House',
         district: m.district ?? null,
       });
@@ -207,7 +180,7 @@ export async function memberBills(id: string, c: number, fresh: boolean): Promis
           type: it.type.toLowerCase(),
           number: it.number,
           title: it.title ?? '',
-          stage: stageFromLatest({ text: it.latestAction?.text ?? '' }),
+          stage: stageFromLatest({ text: it.latestAction?.text ?? '' }, it.type),
           introduced: it.introducedDate ?? '',
         },
         area: it.policyArea?.name ?? '',

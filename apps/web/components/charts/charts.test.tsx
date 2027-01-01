@@ -137,8 +137,10 @@ describe('core', () => {
 
     expect(legendOf([{ color: 'red', text: 'a' }, { color: 'blue', text: 'b', shape: 'ring' }])).toEqual([
       ['red', 'a'],
-      ['var(--surface)', 'b', { boxShadow: 'inset 0 0 0 2px blue' }],
+      ['transparent', 'b', { boxShadow: 'inset 0 0 0 2px blue' }],
     ]);
+    expect(legendOf([{ color: 'red', text: 'c', shape: 'cross' }])).toEqual([['red', 'c', { borderRadius: 0, clipPath: expect.stringMatching(/^polygon\(/) }]]);
+    expect(legendOf([{ color: 'red', text: 'd', shape: 'square' }])).toEqual([['red', 'd', { borderRadius: 0, width: 14, height: 14 }]]);
     render(<Legend items={[['red', 'Red'], ['blue', 'Blue', { opacity: 0.5 }]]} />);
     expect(screen.getByText('Blue').querySelector('i')).toHaveStyle({ opacity: '0.5' });
 

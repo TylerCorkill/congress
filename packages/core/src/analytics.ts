@@ -1,7 +1,7 @@
 'use client';
 
 import type { congressApi } from '@congress/api/generated';
-import { createContext, createElement, useContext, type ReactNode } from 'react';
+import { createContext, createElement, useCallback, useContext, useRef, type ReactNode } from 'react';
 import type { CollectionKey } from './browse/keys';
 import type { CommitteeTab } from './browse/committees';
 import type { MemberTab } from './routeParams';
@@ -16,14 +16,14 @@ import type { BillTab } from './views/bill';
 export type SearchKind = Reading['kind'] | 'unknown';
 export type SearchResult = 'opened' | 'listed' | 'none' | 'error';
 export type FilterList = 'bills' | 'members' | 'votes' | 'fingerprint' | 'search' | CollectionKey;
-/** `text` means the "Filter this page" box was used, never what was typed. */
+/** `text` means a list's text box ("Filter this page", a member's name) was used, never what was typed. */
 export type FilterName =
   | 'congress' | 'chamber' | 'type' | 'sort' | 'dates' | 'state' | 'party' | 'status' | 'session' | 'result' | 'year' | 'page-size' | 'text';
 export type ChartName =
-  | 'bill-progress' | 'bill-support' | 'bill-votes' | 'party-map' | 'vote-margins' | 'nomination-stages' | 'nomination-votes'
+  | 'bill-progress' | 'bill-support' | 'bill-votes' | 'vote-seats' | 'party-map' | 'vote-margins' | 'nomination-stages' | 'nomination-votes'
   | 'meeting-calendar' | 'record-pages' | 'policy-areas' | 'bills-by-month' | 'bills-by-congress';
-/** An endpoint's name in the code, or the fingerprint poll. */
-export type LoadEndpoint = keyof typeof congressApi.endpoints | keyof typeof senateApi.endpoints | 'fingerprint';
+/** An endpoint's name in the code, or a load that bypasses the store: the fingerprint, the bill title search. */
+export type LoadEndpoint = keyof typeof congressApi.endpoints | keyof typeof senateApi.endpoints | 'fingerprint' | 'bill-titles';
 
 // The privacy page (apps/web/app/privacy/page.tsx) describes these events: change it with
 // this list when adding an event, a property, or a value that says something new about a
@@ -56,4 +56,18 @@ export function TrackProvider({ track, children }: { track: Track; children?: Re
 /** The app's tracker: the same function on every render, so effects can depend on it. */
 export function useTrack(): Track {
   return useContext(TrackContext);
+}
+
+/** For a list's text box: sends `filter` with `text` once while the list is open, when something is first typed. */
+export function useTrackText(list: FilterList) {
+  const track = useTrack();
+  const sent = useRef<FilterList>(undefined);
+  return useCallback(
+    (text: string) => {
+      if (!text || sent.current === list) return;
+      sent.current = list;
+      track('filter', { list, name: 'text' });
+    },
+    [track, list],
+  );
 }

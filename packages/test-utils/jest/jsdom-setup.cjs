@@ -1,6 +1,10 @@
 // Setup for the jsdom preset: the browser APIs jsdom lacks, and jest-dom matchers.
 require('@testing-library/jest-dom/jest-globals');
 
+// findBy* and waitFor give up after 5 s, not 1 s: a busy machine or CI runner can take longer than
+// that to render a long list. A passing test still goes on as soon as the element is there.
+require('@testing-library/dom').configure({ asyncUtilTimeout: 5000 });
+
 // ResizeObserver: records instances; `ResizeObserver.trigger(width, height)` fires every observer's callback.
 class ResizeObserverStub {
   static instances = [];

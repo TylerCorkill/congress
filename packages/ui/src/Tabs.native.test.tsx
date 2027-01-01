@@ -86,29 +86,63 @@ describe('Tabs', () => {
     expect(screen.getByText('just text')).toBeTruthy();
   });
 
-  test('disabledKeys dims a tab and ignores presses', async () => {
+  test('disabledKeys mutes a tab, without fading it, and ignores presses', async () => {
     const onSelectionChange = jest.fn();
     await render(demo({ disabledKeys: ['text'], onSelectionChange }));
     const tab = screen.getByRole('tab', { name: 'Text' });
     expect(tab.props.accessibilityState.disabled).toBe(true);
-    expect(flat(tab).opacity).toBe(0.5);
+    expect(flat(tab).opacity).toBeUndefined();
+    expect(flat(screen.getByText('Text')).color).toBe(colors.light.muted);
     await fireEvent.press(tab);
     expect(onSelectionChange).not.toHaveBeenCalled();
   });
 
-  test('the selected tab is underlined in the accent, others are transparent', async () => {
+  test('the selected tab is bold with a 3px accent bar, others are not', async () => {
     await render(demo());
+    expect(flat(screen.getByTestId('tab-actions')).borderBottomWidth).toBe(3);
+    expect(flat(screen.getByText('Actions, 82')).fontFamily).toBe('Karla_700Bold');
+    expect(flat(screen.getByText('Text')).fontFamily).toBe('Karla_400Regular');
+    expect(flat(screen.getByText('Text')).color).toBe(colors.light.text);
     expect(flat(screen.getByTestId('tab-actions')).borderBottomColor).toBe(colors.light.accent);
     expect(flat(screen.getByTestId('tab-text')).borderBottomColor).toBe('transparent');
     expect(flat(screen.getByTestId('tab-text')).minHeight).toBeGreaterThanOrEqual(44);
   });
 
-  test('pressed unselected tabs dim; focus shows the ring', async () => {
+  test('the label carries the count after a comma, with thousands separators; 0 shows', async () => {
+    await render(
+      <Tabs>
+        <TabList aria-label="x">
+          <Tab id="a" count={1234}>
+            Actions
+          </Tab>
+          <Tab id="b" count={0}>
+            Bills
+          </Tab>
+          <Tab id="c" count="9876">
+            Cosponsors
+          </Tab>
+        </TabList>
+      </Tabs>,
+    );
+    for (const name of ['Actions, 1,234', 'Bills, 0', 'Cosponsors, 9876']) {
+      expect(screen.getByRole('tab', { name })).toBeTruthy();
+      expect(screen.getByText(name)).toBeTruthy();
+    }
+  });
+
+  test('a hidden bold copy of the label reserves the width', async () => {
+    await render(demo());
+    const copy = screen.getAllByText('Text', { includeHiddenElements: true })[1];
+    expect(copy.props.importantForAccessibility).toBe('no-hide-descendants');
+    expect(flat(copy)).toMatchObject({ height: 0, opacity: 0, fontFamily: 'Karla_700Bold' });
+  });
+
+  test('a pressed unselected tab is underlined; focus shows an inset ring', async () => {
     await render(demo());
     await hold(screen.getByTestId('tab-text'));
-    expect(flat(screen.getByTestId('tab-text')).opacity).toBe(0.7);
+    expect(flat(screen.getByText('Text')).textDecorationLine).toBe('underline');
     await fireEvent(screen.getByTestId('tab-text'), 'focus');
-    expect(flat(screen.getByTestId('tab-text')).outlineWidth).toBe(2);
+    expect(flat(screen.getByTestId('tab-text'))).toMatchObject({ outlineWidth: 3, outlineOffset: -3 });
     await fireEvent(screen.getByTestId('tab-text'), 'blur');
     expect(flat(screen.getByTestId('tab-text')).outlineWidth).toBeUndefined();
   });
@@ -165,21 +199,62 @@ describe('Tabs', () => {
     expect(screen.getByTestId('tab-solo').props.accessibilityState.selected).toBe(false);
   });
 
-  test('the selected tab scrolls into view when its layout is known', async () => {
+  // The jest ScrollView mock keeps scrollTo on the instance.
+  const spyScroll = async (run: (scrollTo: jest.Mock) => Promise<void>) => {
     const scrollTo = jest.fn();
-    // The jest ScrollView mock keeps scrollTo on the instance.
     const { ScrollView } = jest.requireActual<typeof import('react-native')>('react-native');
     const proto = (ScrollView as unknown as { prototype: Record<string, unknown> }).prototype;
     const original = proto.scrollTo;
     proto.scrollTo = scrollTo;
     try {
-      await render(demo());
-      await fireEvent(screen.getByLabelText('Bill'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 200, height: 46 } } });
-      await fireEvent(screen.getByTestId('tab-votes'), 'layout', { nativeEvent: { layout: { x: 400, y: 0, width: 100, height: 46 } } });
-      await fireEvent.press(screen.getByTestId('tab-votes'));
-      expect(scrollTo).toHaveBeenCalledWith({ x: 350, animated: true });
+      await run(scrollTo);
     } finally {
       proto.scrollTo = original;
     }
-  });
+  };
+  const at = (x: number, width: number) => ({ nativeEvent: { layout: { x, y: 0, width, height: 46 } } });
+  const strip = () => fireEvent(screen.getByLabelText('Bill'), 'layout', at(0, 200));
+  const votes = (x = 400) => fireEvent(screen.getByTestId('tab-votes'), 'layout', at(x, 100));
+
+  test('the selected tab scrolls into view when the selection changes', () =>
+    spyScroll(async (scrollTo) => {
+      await render(demo());
+      await strip();
+      await votes();
+      expect(scrollTo).not.toHaveBeenCalled();
+      await fireEvent.press(screen.getByTestId('tab-votes'));
+      expect(scrollTo).toHaveBeenCalledWith({ x: 350, animated: false });
+    }));
+
+  test.each([
+    ['the strip before the tab', [strip, votes]],
+    ['the tab before the strip', [votes, strip]],
+  ])('mounted on a later tab it scrolls there, %s', (_, layouts) =>
+    spyScroll(async (scrollTo) => {
+      await render(demo({ defaultSelectedKey: 'votes' }));
+      await layouts[0]!();
+      expect(scrollTo).not.toHaveBeenCalled();
+      await layouts[1]!();
+      expect(scrollTo).toHaveBeenLastCalledWith({ x: 350, animated: false });
+    }),
+  );
+
+  test('labels that widen later are followed until the reader scrolls the strip; a new selection scrolls again', () =>
+    spyScroll(async (scrollTo) => {
+      await render(demo({ defaultSelectedKey: 'votes' }));
+      await strip();
+      await votes();
+      await votes(420);
+      await fireEvent(screen.getByLabelText('Bill'), 'contentSizeChange', 520, 46);
+      expect(scrollTo).toHaveBeenLastCalledWith({ x: 370, animated: false });
+      scrollTo.mockClear();
+      await fireEvent(screen.getByLabelText('Bill'), 'scrollBeginDrag');
+      await fireEvent(screen.getByTestId('tab-text'), 'layout', at(120, 90));
+      await votes(440);
+      await strip();
+      await fireEvent(screen.getByLabelText('Bill'), 'contentSizeChange', 540, 46);
+      expect(scrollTo).not.toHaveBeenCalled();
+      await fireEvent.press(screen.getByTestId('tab-text'));
+      expect(scrollTo).toHaveBeenLastCalledWith({ x: 65, animated: false });
+    }));
 });

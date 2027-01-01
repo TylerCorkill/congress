@@ -1,7 +1,8 @@
 import type { ComponentProps } from 'react';
 import { Tabs } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
-import { useTheme } from '~/theme';
+import type { SymbolView } from 'expo-symbols';
+import { Icon } from '~/symbol';
+import { useTabBarOptions } from '~/tabBar';
 import type { TabKey } from '~/navigation';
 
 // The tab bar: five tabs, each a stack (./(bills,members,votes,browse,search)/_layout.tsx).
@@ -19,15 +20,12 @@ const TAB: Record<TabKey, { title: string; icon: Symbol }> = {
 };
 
 export default function TabsLayout() {
-  const t = useTheme();
+  const tabBar = useTabBarOptions();
   return (
     <Tabs
       screenOptions={{
+        ...tabBar,
         headerShown: false,
-        tabBarActiveTintColor: t.colors.accent,
-        tabBarInactiveTintColor: t.colors.muted,
-        tabBarStyle: { backgroundColor: t.colors.surface, borderTopColor: t.colors.border },
-        tabBarLabelStyle: t.text('caption', { weight: 500 }),
         // Leaving a tab and coming back keeps its stack, like browser tabs.
         popToTopOnBlur: false,
       }}
@@ -39,7 +37,7 @@ export default function TabsLayout() {
           options={{
             title: TAB[key].title,
             tabBarAccessibilityLabel: TAB[key].title,
-            tabBarIcon: ({ color, size }) => <SymbolView name={TAB[key].icon} tintColor={color} size={size} />,
+            tabBarIcon: ({ color, size }) => <Icon name={TAB[key].icon} tintColor={color} size={size} />,
           }}
         />
       ))}

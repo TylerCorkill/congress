@@ -15,6 +15,8 @@ describe('ttlFor', () => {
     ['fingerprint/v3/120', DAY],
     ['fingerprint/v3/118', 30 * DAY],
     ['fingerprint/v3/93', 30 * DAY],
+    ['titles/v1/119', DAY],
+    ['titles/v1/118', 30 * DAY],
     ['member/A000001', DAY],
     ['member', DAY],
     ['congress/119', 7 * DAY],
@@ -37,6 +39,14 @@ test('a fingerprint keeps its short life until the next Congress starts', () => 
   expect(ttlFor('fingerprint/v3/119')).toBe(DAY);
   jest.setSystemTime(new Date('2027-01-03T17:00:00Z'));
   expect(ttlFor('fingerprint/v3/119')).toBe(30 * DAY);
+});
+
+test('a list built before its Congress ended keeps its short life after it', () => {
+  jest.useFakeTimers({ now: new Date('2027-01-20T12:00:00Z') });
+  for (const key of ['fingerprint/v3/119', 'titles/v1/119']) {
+    expect(ttlFor(key, Date.parse('2027-01-02T12:00:00Z'))).toBe(DAY);
+    expect(ttlFor(key, Date.parse('2027-01-03T17:00:00Z'))).toBe(30 * DAY);
+  }
 });
 
 describe('cacheDir', () => {

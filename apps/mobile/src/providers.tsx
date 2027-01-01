@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 import { Provider } from 'react-redux';
 import { DarkTheme, DefaultTheme, SplashScreen, ThemeProvider, type Theme as NavTheme } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -14,6 +14,7 @@ import { API_ORIGIN } from './config';
 import { useAppFonts } from './fonts';
 import { ExpoNavigatorProvider } from './navigation';
 import { face, useTheme, type Theme } from './theme';
+import { useSideInsets } from './insets';
 
 // Everything above the routes (app/_layout.tsx): fonts, the server's config, the Redux
 // store, the Navigator for @congress/core's view-models, and the theme (navigation colours,
@@ -55,11 +56,11 @@ function navTheme(t: Theme): NavTheme {
   return {
     ...base,
     dark: t.scheme === 'dark',
-    colors: { primary: t.colors.accent, background: t.colors.bg, card: t.colors.surface, text: t.colors.text, border: t.colors.border, notification: t.colors.danger },
+    colors: { primary: t.colors.accent, background: t.colors.bg, card: t.colors.surface, text: t.colors.text, border: t.colors.border, notification: t.colors.text },
     fonts: {
       regular: { fontFamily: face('sans', 400).fontFamily!, fontWeight: 'normal' },
-      medium: { fontFamily: face('sans', 500).fontFamily!, fontWeight: 'normal' },
-      bold: { fontFamily: face('sans', 600).fontFamily!, fontWeight: 'normal' },
+      medium: { fontFamily: face('sans', 400).fontFamily!, fontWeight: 'normal' },
+      bold: { fontFamily: face('sans', 700).fontFamily!, fontWeight: 'normal' },
       heavy: { fontFamily: face('sans', 700).fontFamily!, fontWeight: 'normal' },
     },
   };
@@ -67,9 +68,10 @@ function navTheme(t: Theme): NavTheme {
 
 function Unreachable({ error, onRetry }: { error: string; onRetry: () => void }) {
   const t = useTheme();
+  const sides = useSideInsets();
   return (
-    <View style={{ flex: 1, justifyContent: 'center', gap: 16, padding: 24, backgroundColor: t.colors.bg }}>
-      <Text token="title" family="serif" accessibilityRole="header">
+    <View style={{ flex: 1, justifyContent: 'center', gap: 16, paddingVertical: 24, paddingLeft: 24 + sides.paddingLeft, paddingRight: 24 + sides.paddingRight, backgroundColor: t.colors.bg }}>
+      <Text token="panel" family="serif" accessibilityRole="header">
         Can’t reach the server
       </Text>
       <Text tone="muted">
@@ -99,18 +101,22 @@ export function AppProviders({ children }: { children: ReactNode }) {
     if (ready) void SplashScreen.hideAsync();
   }, [ready]);
 
-  // Under the splash screen at launch; on a retry, a spinner.
+  // Under the splash screen at launch; on a retry, still text (the design has no motion).
   if (!fontsReady) return null;
+  // Screens without a header draw on the page colour: dark status-bar content in Marble.
+  const onPage = t.scheme === 'dark' ? 'light' : 'dark';
   if (!boot)
     return (
-      <View style={{ flex: 1, justifyContent: 'center', backgroundColor: t.colors.bg }}>
-        <ActivityIndicator color={t.colors.accent} accessibilityLabel="Connecting" />
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: t.colors.bg }}>
+        <StatusBar style={onPage} />
+        <Text tone="muted">Connecting</Text>
       </View>
     );
   return (
     <ThemeProvider value={theme}>
-      {/* Headers are navy (the web masthead) in both schemes: light status-bar content. */}
-      <StatusBar style="light" />
+      {/* Headers are the web's dark masthead in both schemes: light status-bar content.
+          "Can't reach the server" has no header. */}
+      <StatusBar style={'store' in boot ? 'light' : onPage} />
       <NavigationBar style={t.scheme === 'dark' ? 'light' : 'dark'} />
       {'store' in boot ? (
         <Provider store={boot.store}>

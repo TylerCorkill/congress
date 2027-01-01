@@ -1,8 +1,8 @@
 import type { BillAction, BillAmendment, BillCosponsor, BillDetail } from '@congress/api/types';
-import { AMDT_LABEL, DAY_MS, fmtDay, partyKey, PARTY_NAME, plural, toT, type PartyKey } from '../format';
+import { AMDT_LABEL, DAY_MS, fmtDay, partyKey, PARTY_NAME, plural, toT, type PartyKey, personName } from '../format';
 import { milestonesFromActions, SHORT_STAGE, type Progress, type Stage } from '../status';
 import type { RollCall } from '../votes';
-import { billAmendmentOutcome } from '../views/bill';
+import { billAmendmentOutcome } from '../bills';
 import { countTicks, g, line, r1, rect, text, timeTicks, type DataTable, type LegendItem, type Mark, type Scene, type Target, type Tip } from './scene';
 
 // The bill page's charts:
@@ -13,17 +13,49 @@ import { countTicks, g, line, r1, rect, text, timeTicks, type DataTable, type Le
 
 const PARTIES: PartyKey[] = ['D', 'R', 'I'];
 const PARTY_SHORT: Record<PartyKey, string> = { D: 'Dem', R: 'Rep', I: 'Ind' };
-export const partyColor = (p: PartyKey) => `var(--c-${p})`;
+const PARTY_TOKEN: Record<PartyKey, string> = { D: 'dem', R: 'rep', I: 'ind' };
+export const partyColor = (p: PartyKey) => `var(--${PARTY_TOKEN[p]})`;
+
+// About how wide a character of chart text is (13px Karla), to keep labels inside the chart:
+// the dates and counts, and the bold labels at the ends of the support lines.
+const TICK_CHAR = 6.5;
+const DIGIT_CHAR = 8;
+const END_CHAR = 8;
+/** The least space between two dates. */
+const DATE_GAP = 4;
+
+/**
+ * How each date under a chart is anchored. One that would pass an edge is anchored inwards (at
+ * the left edge: `undefined`, the start), and a date it would then run into is left out (null).
+ */
+export function dateAnchors(ticks: { x: number; label: string }[], w: number, textScale = 1): ('middle' | 'end' | undefined | null)[] {
+  const boxes = ticks.map(({ x, label }) => {
+    const width = label.length * TICK_CHAR * textScale;
+    const anchor = x + width / 2 > w ? ('end' as const) : x - width / 2 < 0 ? undefined : ('middle' as const);
+    const left = anchor === 'end' ? x - width : anchor ? x - width / 2 : x;
+    return { anchor, left, right: left + width };
+  });
+  const kept = boxes.map(() => true);
+  boxes.forEach((b, i) => {
+    if (!b.anchor) for (let j = i + 1; j < boxes.length && boxes[j].left < b.right + DATE_GAP; j++) kept[j] = false;
+    if (b.anchor === 'end') for (let j = i - 1; j >= 0 && boxes[j].right + DATE_GAP > b.left; j--) kept[j] = false;
+  });
+  return boxes.map((b, i) => (kept[i] ? b.anchor : null));
+}
 
 // ---------- progress & amendments ----------
 
+// An outcome is told by its fill as well as its name: adopted is solid text, rejected is an
+// outline, anything else is solid mark. Vote colors are for votes only.
 export const OUTCOMES = [
-  ['Adopted', 'var(--yes)'],
-  ['Rejected', 'var(--no)'],
-  ['Other', 'var(--c-other)'],
+  ['Adopted', 'var(--text)'],
+  ['Rejected', 'var(--text)'],
+  ['Other', 'var(--mark)'],
 ] as const;
 export type Outcome = (typeof OUTCOMES)[number][0];
-export const AMENDMENT_LEGEND: LegendItem[] = OUTCOMES.map(([n, c]) => ({ color: c, text: n === 'Other' ? 'Other / pending' : n }));
+export const AMENDMENT_LEGEND: LegendItem[] = OUTCOMES.map(([n, c]) => ({ color: c, text: n === 'Other' ? 'Other / pending' : n, ...(n === 'Rejected' ? { shape: 'ring' as const } : {}) }));
+/** The space between two segments of one bar. */
+const SEG_GAP = 2;
 
 export type ProgressRow = {
   label: string;
@@ -65,11 +97,12 @@ export function progressData({
 }) {
   if (!actions.length) return null;
   // One row per stage, dated by the first action that reached it.
-  const ms = milestonesFromActions(actions);
+  const ms = milestonesFromActions(actions, String(bill.type ?? ''));
   if (!ms.has('Introduced') && bill.introducedDate) ms.set('Introduced', { actionDate: bill.introducedDate, text: 'Introduced' });
   const names: Stage[] = [...stages];
   for (const bad of ['Vetoed', 'Failed'] as Stage[]) {
-    if (!ms.has(bad)) continue;
+    // A failure a later vote cleared gets no row; a veto stays, even one that was overridden.
+    if (!ms.has(bad) || (bad === 'Failed' && progress.terminal !== bad)) continue;
     const li = names.indexOf('Law');
     if (li >= 0) names.splice(li, 0, bad);
     else names.push(bad);
@@ -126,12 +159,15 @@ function progressSpan({ rows, actions, amendments }: ProgressProps) {
   return [t0, t1] as const;
 }
 
-export function progressScene(props: ProgressProps, w: number): Scene {
+/** `textScale`: how much larger than 13px the chart's text is drawn (a phone's font size). */
+export function progressScene(props: ProgressProps, w: number, textScale = 1): Scene {
   const { rows, actions, amendments } = props;
   const [t0, t1] = progressSpan(props);
   const narrow = w < 560;
-  const L = narrow ? 64 : 118;
-  const R = 14;
+  // Left of the plot: the row names, and beside them the amendment counts. Right of it: half a
+  // date label.
+  const L = narrow ? 76 : 118;
+  const R = 24;
   const ROW = 28;
   const AH = amendments.length ? 88 : 0;
   const top = 4;
@@ -146,18 +182,21 @@ export function progressScene(props: ProgressProps, w: number): Scene {
   const targets: Target[] = [];
   const target = (tip: Tip) => targets.push({ tip }) - 1;
 
-  for (const k of timeTicks(t0, t1, Math.max(2, Math.floor(plotW / 80)))) {
-    out.push(line(x(k.t), x(k.t), top, axisY, 'grid'));
-    out.push(text(x(k.t), axisY + 14, k.label, 'tick', 'middle'));
-  }
+  const dates = timeTicks(t0, t1, Math.max(2, Math.floor(plotW / 80))).map((k) => ({ x: x(k.t), label: k.label }));
+  const anchors = dateAnchors(dates, w, textScale);
+  dates.forEach((k, i) => {
+    out.push(line(k.x, k.x, top, axisY, 'grid'));
+    const anchor = anchors[i];
+    if (anchor !== null) out.push(text(k.x, axisY + 14, k.label, 'tick', anchor));
+  });
 
   rows.forEach((r, i) => {
     const y = top + i * ROW + ROW / 2;
     out.push(text(0, y + 4, narrow ? r.short : r.label, `lbl ${r.reached ? '' : 'off'}`));
     out.push(line(L, w - R, y, y, 'track'));
     if (r.t == null) return;
-    const color = r.kind === 'law' ? 'var(--success)' : r.kind === 'bad' ? 'var(--danger)' : 'var(--accent)';
-    if (r.until != null && r.until > r.t) out.push(rect(x(r.t), y - 3, r1(x(r.until) - x(r.t)), 6, { rx: 3, cls: 'bar', style: { fill: color } }));
+    const color = r.kind === 'law' || r.kind === 'bad' ? 'var(--text)' : 'var(--mark)';
+    if (r.until != null && r.until > r.t) out.push(rect(x(r.t), y - 3, r1(x(r.until) - x(r.t)), 6, { cls: 'bar', style: { fill: color } }));
     out.push({ kind: 'circle', cx: x(r.t), cy: y, r: 5.5, cls: 'dot', style: { fill: color } });
     const hw = Math.max(18, (r.until != null ? x(r.until) - x(r.t) : 0) + 18);
     out.push(rect(x(r.t) - 9, y - ROW / 2, hw, ROW, { cls: 'hit', target: target(r.tip || [{ head: [{ b: r.label }] }]) }));
@@ -173,9 +212,9 @@ export function progressScene(props: ProgressProps, w: number): Scene {
   }
 
   if (AH) {
-    // Bucket so bars are at least ~4px wide.
+    // Bucket so bars are wide enough for an outline to show as hollow.
     const pxPerDay = plotW / ((t1 - t0) / DAY_MS);
-    const bDays = Math.max(1, Math.ceil(5 / pxPerDay));
+    const bDays = Math.max(1, Math.ceil(8 / pxPerDay));
     const buckets = new Map<number, AmendmentMark[]>();
     for (const a of amendments) {
       const b = Math.floor((a.t - t0) / (bDays * DAY_MS));
@@ -191,7 +230,7 @@ export function progressScene(props: ProgressProps, w: number): Scene {
       out.push(line(L, w - R, yv(v), yv(v), `grid ${v ? '' : 'base'}`));
       if (v) out.push(text(L - 6, yv(v) + 4, String(v), 'tick', 'end'));
     }
-    const barW = Math.min(14, Math.max(2, bDays * pxPerDay - 2));
+    const barW = Math.min(14, Math.max(6, bDays * pxPerDay - 2));
     for (const [b, list] of buckets) {
       const bt = t0 + b * bDays * DAY_MS;
       const cx = x(bt) + ((bDays - 1) * pxPerDay) / 2;
@@ -201,7 +240,15 @@ export function progressScene(props: ProgressProps, w: number): Scene {
         const n = list.filter((a) => a.outcome === name).length;
         counts[name] = n;
         if (!n) continue;
-        out.push(rect(r1(cx - barW / 2), yv(acc + n), r1(barW), r1(yv(acc) - yv(acc + n)), { cls: 'seg', style: { fill: color } }));
+        const h = Math.max(1, yv(acc) - yv(acc + n) - (acc ? SEG_GAP : 0));
+        // The outline is drawn inside the segment's box, so both kinds are the same size.
+        const inset = name === 'Rejected' ? 0.75 : 0;
+        out.push(
+          rect(r1(cx - barW / 2) + inset, yv(acc + n) + inset, r1(barW - 2 * inset), r1(Math.max(1, h - 2 * inset)), {
+            cls: 'seg',
+            style: inset ? { fill: 'none', stroke: color, strokeWidth: 1.5 } : { fill: color, stroke: 'none' },
+          }),
+        );
         acc += n;
       }
       const when = bDays === 1 ? fmtDay(bt) : `${fmtDay(bt)} – ${fmtDay(bt + (bDays - 1) * DAY_MS)}`;
@@ -238,7 +285,7 @@ export function progressTable({ rows, actions, amendments }: ProgressProps): Dat
 
 // ---------- support over time ----------
 
-export type SupportEvent = { t: number; party: PartyKey; delta: 1 | -1; name: string };
+export type SupportEvent = { t: number; party: PartyKey; delta: 1 | -1; name: string; sponsor?: true };
 export type SupportProps = { events: SupportEvent[]; start: number; end: number };
 
 /** The sponsor and cosponsors as party counts, and the support chart's events. */
@@ -249,9 +296,9 @@ export function supportData(bill: BillDetail, cosponsors: BillCosponsor[]) {
   const counts: Partial<Record<PartyKey, number>> = {};
   for (const sp of supporters) counts[partyKey(sp.party)] = (counts[partyKey(sp.party)] || 0) + 1;
   const events: SupportEvent[] = [];
-  if (sponsor && bill.introducedDate) events.push({ t: toT(bill.introducedDate), party: partyKey(sponsor.party), delta: 1, name: `${sponsor.fullName} (sponsor)` });
+  if (sponsor && bill.introducedDate) events.push({ t: toT(bill.introducedDate), party: partyKey(sponsor.party), delta: 1, name: `${sponsor.fullName} (sponsor)`, sponsor: true });
   for (const c of cosponsors) {
-    const ev = { party: partyKey(c.party), name: c.fullName || `${c.firstName} ${c.lastName}` };
+    const ev = { party: partyKey(c.party), name: personName(c) };
     if (c.sponsorshipDate) events.push({ ...ev, t: toT(c.sponsorshipDate), delta: 1 });
     if (c.sponsorshipWithdrawnDate) events.push({ ...ev, t: toT(c.sponsorshipWithdrawnDate), delta: -1 });
   }
@@ -294,11 +341,23 @@ function supportStates({ events }: SupportProps) {
   return { parties, states };
 }
 
-export const supportLegend = ({ events }: SupportProps): LegendItem[] =>
-  PARTIES.filter((p) => events.some((e) => e.party === p)).map((p) => ({ color: partyColor(p), text: PARTY_NAME[p] }));
+const PARTY_NOUN: Record<PartyKey, string> = { D: 'Democrat', R: 'Republican', I: 'Independent' };
+
+/** The support chart in a sentence, for screen readers: who, how many of each party, and when. */
+function supportSentence(events: SupportEvent[], states: ReturnType<typeof supportStates>['states'], end: number) {
+  const { t, counts } = states[states.length - 1];
+  const sponsor = events.some((e) => e.sponsor);
+  const byParty = PARTIES.filter((p) => counts[p]);
+  const cosponsors = byParty.reduce((n, p) => n + counts[p], 0) - (sponsor ? 1 : 0);
+  const from = fmtDay(states[0].t);
+  const to = fmtDay(Math.max(end, t));
+  const who = `${sponsor ? 'the sponsor and ' : ''}${plural(cosponsors, 'active cosponsor')}`;
+  const split = byParty.length ? `: ${byParty.map((p) => plural(counts[p], PARTY_NOUN[p])).join(', ')}` : '';
+  return `Support over time, ${from === to ? `on ${from}` : `from ${from} to ${to}`}, ${who}${split}`;
+}
 
 /** null when there are no events. */
-export function supportScene(props: SupportProps, w: number): Scene | null {
+export function supportScene(props: SupportProps, w: number, textScale = 1): Scene | null {
   const { start, end } = props;
   const { parties, states } = supportStates(props);
   if (!states.length) return null;
@@ -309,26 +368,36 @@ export function supportScene(props: SupportProps, w: number): Scene | null {
   const yTicks = countTicks(maxV);
   const final = states[states.length - 1].counts;
 
-  const L = 34;
-  const R = 76;
+  // Larger text needs wider margins: for the counts at the left and the labels at the lines' ends.
+  const room = (s: string, char: number) => (textScale > 1 ? Math.ceil(s.length * char * textScale) : 0);
+  const L = Math.max(34, 10 + room(String(yTicks[yTicks.length - 1]), DIGIT_CHAR));
+  const R = Math.max(76, 22 + Math.max(0, ...parties.map((p) => room(`${PARTY_SHORT[p]} ${final[p]}`, END_CHAR))));
   const top = 10;
   const PH = w < 560 ? 170 : 210;
   const base = top + PH;
-  const H = base + 24;
+  // The dates sit under the chart, lower with larger text so they clear the labels above.
+  const dateY = base + 4 + 13 * textScale;
+  const H = dateY + 7 * textScale;
   const plotW = w - L - R;
   const x = (t: number) => r1(L + ((t - t0) / (t1 - t0)) * plotW);
   const y = (v: number) => r1(base - (v / yTicks[yTicks.length - 1]) * PH);
 
   // Direct labels at the right edge, nudged apart so they don't collide.
   const labels = parties.map((p) => ({ p, y: y(final[p]) })).sort((a, b) => a.y - b.y);
-  for (let i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 15);
+  for (let i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 15 * textScale);
   /* v8 ignore next -- there is a state, so there is at least one party and one label */
   const overflow = labels.length ? labels[labels.length - 1].y - base : 0;
   if (overflow > 0) labels.forEach((l) => (l.y -= overflow));
 
+  const dates = timeTicks(t0, t1, Math.max(2, Math.floor(plotW / 80))).map((k) => ({ x: x(k.t), label: k.label }));
+  const anchors = dateAnchors(dates, w, textScale);
+
   const marks: Mark[] = [
     ...yTicks.map((v) => g([line(L, w - R, y(v), y(v), `grid ${v ? '' : 'base'}`), text(L - 8, y(v) + 4, String(v), 'tick', 'end')])),
-    ...timeTicks(t0, t1, Math.max(2, Math.floor(plotW / 80))).map((k) => g([line(x(k.t), x(k.t), base, base + 4, 'tickmark'), text(x(k.t), base + 17, k.label, 'tick', 'middle')])),
+    ...dates.map((k, i) => {
+      const anchor = anchors[i];
+      return g([line(k.x, k.x, base, base + 4, 'tickmark'), ...(anchor !== null ? [text(k.x, dateY, k.label, 'tick', anchor)] : [])]);
+    }),
     ...parties.map((p): Mark => {
       let d = `M${x(t0)},${y(0)}`;
       for (const st of states) d += `H${x(st.t)}V${y(st.counts[p])}`;
@@ -338,13 +407,18 @@ export function supportScene(props: SupportProps, w: number): Scene | null {
     ...labels.map((l) => g([line(w - R + 6, w - R + 16, l.y, l.y, 'key', { stroke: partyColor(l.p) }), text(w - R + 20, l.y + 4, `${PARTY_SHORT[l.p]} ${final[l.p]}`, 'lbl')])),
   ];
 
-  const who = (list: SupportEvent[], verb: string): Tip =>
-    list.length ? [{ text: `${verb} ${list.slice(0, 4).map((e) => e.name).join('; ')}${list.length > 4 ? ` and ${list.length - 4} more` : ''}`, muted: true }] : [];
+  // The verb already says how many: those with no name are only part of "and N more".
+  const who = (list: SupportEvent[], verb: string): Tip => {
+    const names = list.map((e) => e.name).filter(Boolean).slice(0, 4);
+    const rest = list.length - names.length;
+    const text = names.length ? `${verb} ${names.join('; ')}${rest ? ` and ${rest} more` : ''}` : verb.replace(/:$/, '');
+    return list.length ? [{ text, muted: true }] : [];
+  };
 
   return {
     w,
     h: H,
-    label: `Supporters by party over time: ${parties.map((p) => `${PARTY_NAME[p]} ${final[p]}`).join(', ')}`,
+    label: supportSentence(props.events, states, end),
     marks,
     targets: [],
     scrub: {
@@ -402,12 +476,17 @@ export function voteChartRow(v: { chamber: string; roll: number; date?: string; 
     if (m.vote === 'Yes') c.yes++;
     else if (m.vote === 'No') c.no++;
   }
+  return chartRow(v, data.question || v.label || '', data.result, parties);
+}
+
+/** The same row from party totals already counted. */
+export function chartRow(v: { chamber: string; roll: number; date?: string }, question: string, result: string, parties: VoteChartRow['parties']): VoteChartRow {
   return {
     label: `${v.chamber} #${v.roll}`,
     short: new Date(toT(v.date)).toLocaleDateString(undefined, { timeZone: 'UTC', month: 'short', day: 'numeric' }),
     date: fmtDay(toT(v.date)),
-    question: data.question || v.label || '',
-    result: data.result,
+    question,
+    result,
     parties,
   };
 }
@@ -419,14 +498,15 @@ export const voteLegend = ({ votes }: VoteChartProps): LegendItem[] => voteParti
 export function voteScene({ votes }: VoteChartProps, w: number): Scene {
   const parties = voteParties(votes);
   const L = 42;
-  const R = 10;
+  // Half of the longest roll-call label ("Senate #372"), for one under the last point.
+  const R = 32;
   const top = 10;
   const PH = 170;
   const base = top + PH;
   const H = base + 36;
   const plotW = w - L - R;
   const band = plotW / votes.length;
-  const every = Math.max(1, Math.ceil((votes.length * 60) / plotW));
+  const every = Math.max(1, Math.ceil((votes.length * 80) / plotW));
   const dodge: Record<PartyKey, number> = band > 30 ? { D: -7, I: 0, R: 7 } : { D: 0, I: 0, R: 0 };
   const y = (f: number) => r1(base - f * PH);
   const targets: Target[] = [];
@@ -455,7 +535,9 @@ export function voteScene({ votes }: VoteChartProps, w: number): Scene {
     inner.push(rect(r1(L + band * i), top - 6, r1(band), PH + 12, { cls: 'hit', target: t }));
     marks.push(g(inner));
   });
-  return { w, h: H, label: 'Share of each party voting Yes on each roll call', marks, targets };
+  const [first, last] = [votes[0].date, votes[votes.length - 1].date];
+  const label = `Share of each party voting Yes on ${plural(votes.length, 'roll call')}, ${first === last ? `on ${first}` : `from ${first} to ${last}`}`;
+  return { w, h: H, label, marks, targets };
 }
 
 export function voteTable({ votes }: VoteChartProps): DataTable {

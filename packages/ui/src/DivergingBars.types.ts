@@ -18,5 +18,9 @@ export type DivergingBarsProps = {
   className?: string;
 };
 
-/** A bar's width as a share of the largest count on either side (a sliver for any non-zero). */
-export const barWidth = (n: number, max: number) => (n ? Math.max(0.8, (n / max) * 100) : 0);
+/** A bar's width as a share of the largest count on either side, in percent. A count above 0
+ * is also at least 2 pixels wide (each drawing's min width), and 0 has no bar. */
+export const barWidth = (n: number, max: number) => (n / max) * 100;
+
+/** The largest count on either side (at least 1). */
+export const barMax = (rows: DivergingRow[]) => Math.max(1, ...rows.map((r) => Math.max(r.left, r.right)));

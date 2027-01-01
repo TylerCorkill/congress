@@ -12,8 +12,10 @@ export type SectionTab = {
   blurb: string;
   /** The Browse collection key behind this tab, if any. */
   collection?: CollectionKey;
-  /** Whether the tab's list takes ?congress= (the masthead Congress picker writes it). */
+  /** Whether the tab's list takes ?congress= (the list's Congress picker writes it). */
   byCongress?: boolean;
+  /** First path segments of the record pages that belong to this list. */
+  records?: string[];
 };
 
 export type Section = {
@@ -28,12 +30,13 @@ export type Section = {
 
 export type SectionKey = 'bills' | 'members' | 'votes' | 'committees' | 'senate' | 'record';
 
-const col = (key: CollectionKey, label: string, blurb: string, byCongress = true): SectionTab => ({
+const col = (key: CollectionKey, label: string, blurb: string, byCongress = true, records?: string[]): SectionTab => ({
   label,
   href: `/browse/${key}`,
   blurb,
   collection: key,
   byCongress,
+  records,
 });
 
 export const SECTIONS: Section[] = [
@@ -43,8 +46,8 @@ export const SECTIONS: Section[] = [
     name: 'Bills',
     blurb: 'Legislation and what amends or summarizes it.',
     tabs: [
-      { label: 'Bills', href: '/', blurb: 'Every measure introduced, with its stage.', byCongress: true },
-      col('amendments', 'Amendments', 'House and Senate amendments and what they amend.'),
+      { label: 'Bills', href: '/', blurb: 'Every measure introduced, with its stage.', byCongress: true, records: ['bill'] },
+      col('amendments', 'Amendments', 'House and Senate amendments and what they amend.', true, ['amendment']),
       col('summaries', 'Summaries', 'CRS summaries as each version is written.'),
     ],
     details: ['bill', 'amendment'],
@@ -63,7 +66,7 @@ export const SECTIONS: Section[] = [
     name: 'Votes',
     blurb: 'House and Senate roll calls side by side.',
     tabs: [
-      { label: 'All roll calls', href: '/votes', blurb: 'House and Senate roll calls together.', byCongress: true },
+      { label: 'All roll calls', href: '/votes', blurb: 'House and Senate roll calls together.', byCongress: true, records: ['house-vote', 'vote'] },
       { label: 'House', href: '/votes?chamber=house', blurb: 'From the congress.gov house-vote endpoints.', byCongress: true },
       { label: 'Senate', href: '/votes?chamber=senate', blurb: 'From senate.gov roll-call XML.', byCongress: true },
     ],
@@ -75,11 +78,11 @@ export const SECTIONS: Section[] = [
     name: 'Committees',
     blurb: 'Committees and their paper: reports, prints, meetings, hearings.',
     tabs: [
-      col('committees', 'Committees', 'House, Senate and joint committees and subcommittees.'),
-      col('reports', 'Reports', 'Reports that accompany legislation out of committee.'),
-      col('prints', 'Prints', 'Committee publications other than reports.'),
-      col('meetings', 'Meetings', 'Markups and hearings, scheduled and held.'),
-      col('hearings', 'Hearings', 'Published hearing transcripts.'),
+      col('committees', 'Committees', 'House, Senate and joint committees and subcommittees.', true, ['committee']),
+      col('reports', 'Reports', 'Reports that accompany legislation out of committee.', true, ['committee-report']),
+      col('prints', 'Prints', 'Committee publications other than reports.', true, ['committee-print']),
+      col('meetings', 'Meetings', 'Markups and hearings, scheduled and held.', true, ['committee-meeting']),
+      col('hearings', 'Hearings', 'Published hearing transcripts.', true, ['hearing']),
     ],
     details: ['committee', 'committee-report', 'committee-print', 'committee-meeting', 'hearing'],
   },
@@ -89,9 +92,9 @@ export const SECTIONS: Section[] = [
     name: 'Senate',
     blurb: 'Business only the Senate does: advice and consent, and its messages.',
     tabs: [
-      col('nominations', 'Nominations', 'Presidential nominations sent to the Senate.'),
-      col('treaties', 'Treaties', 'Treaty documents sent for advice and consent.'),
-      col('senate-communications', 'Communications', 'Executive communications and petitions.'),
+      col('nominations', 'Nominations', 'Presidential nominations sent to the Senate.', true, ['nomination']),
+      col('treaties', 'Treaties', 'Treaty documents sent for advice and consent.', true, ['treaty']),
+      col('senate-communications', 'Communications', 'Executive communications and petitions.', true, ['senate-communication']),
     ],
     details: ['nomination', 'treaty', 'senate-communication'],
   },
@@ -101,11 +104,11 @@ export const SECTIONS: Section[] = [
     name: 'Record',
     blurb: 'The published record and reference material.',
     tabs: [
-      col('daily-record', 'Daily Record', 'Daily issues, by section and page.', false),
-      col('bound-record', 'Bound Record', 'The permanent edition, by day.', false),
-      col('crs', 'CRS reports', 'Congressional Research Service reports.', false),
-      col('house-communications', 'House comms', 'Executive communications, memorials, petitions.'),
-      col('requirements', 'Requirements', 'Reporting requirements and their communications.', false),
+      col('daily-record', 'Daily Record', 'Daily issues, by section and page.', false, ['daily-congressional-record']),
+      col('bound-record', 'Bound Record', 'The permanent edition, by day.', false, ['bound-congressional-record']),
+      col('crs', 'CRS reports', 'Congressional Research Service reports.', false, ['crsreport']),
+      col('house-communications', 'House comms', 'Executive communications, memorials, petitions.', true, ['house-communication']),
+      col('requirements', 'Requirements', 'Reporting requirements and their communications.', false, ['house-requirement']),
       col('congresses', 'Congresses', 'Dates of every Congress and session.', false),
     ],
     details: ['daily-congressional-record', 'bound-congressional-record', 'crsreport', 'house-communication', 'house-requirement'],
@@ -142,4 +145,10 @@ export function activeTab(section: Section, pathname: string, search: URLSearchP
     return [...new URLSearchParams(q)].every(([k, v]) => search.get(k) === v);
   });
   return withQuery ?? candidates.find((t) => !t.href.includes('?'));
+}
+
+// The tab to mark in the row: a list page's active tab, or the list a record page belongs to.
+export function currentTab(section: Section, pathname: string, search: URLSearchParams): SectionTab | undefined {
+  const head = pathname.split('/')[1];
+  return activeTab(section, pathname, search) ?? section.tabs.find((t) => t.records?.includes(head));
 }

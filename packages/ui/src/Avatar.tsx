@@ -14,7 +14,7 @@ export function Avatar({ url, name, size = 'md' }: AvatarProps) {
   const cls = cx('shrink-0 rounded-full bg-line object-cover', size === 'lg' ? 'size-24' : 'size-13');
   if (url && !failed) return <img className={cls} src={url} alt="" loading="lazy" onError={() => setFailed(true)} />;
   return (
-    <div aria-hidden="true" className={cx(cls, 'grid place-items-center font-bold text-muted')}>
+    <div aria-hidden="true" className={cx(cls, 'grid place-items-center font-bold text-ink')}>
       {initials(name)}
     </div>
   );

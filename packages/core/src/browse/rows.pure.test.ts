@@ -1,8 +1,37 @@
 import { describe, expect, test } from '@jest/globals';
 import {
-  amendmentOutcome, cmteNames, keyFor, latestLine, lines, listRows, meetingStatusTag, meetingStatusTone, nominationId, nominationStatus, rowText,
-  treatyHref, voteResultTone, type RowConfig, type RowModel,
+  cmteNames, keyFor, listRows, meetingStatusTag, meetingStatusTone, nominationId, recordOf, rowText,
+  treatyHref, type RowConfig, type RowModel,
 } from './rows';
+
+describe('recordOf', () => {
+  test('the row as a record list takes it', () => {
+    const r: RowModel = { href: '/x', num: 'N1', title: 'T', line: 'who', status: 'Reported', date: 'Dec 11' };
+    expect(recordOf({ k: 'a', r, pending: false })).toEqual({ key: 'a', number: 'N1', title: 'T', href: '/x', meta: 'who', status: 'Reported', date: 'Dec 11', testID: 'collection-row', loading: false });
+  });
+
+  test.each([
+    [{ num: 'N1', fallback: 'fb' }, false, 'fb', false],
+    [{ num: 'N1', fallback: 'fb' }, true, 'fb', true],
+    [{ num: 'N1' }, true, 'N1', true],
+    [{ num: 'N1' }, false, 'Untitled', false],
+    [{}, true, 'Untitled', true],
+    [{ num: 'N1', title: 'T' }, true, 'T', false],
+  ])('%j (pending %s) is titled "%s"', (r, pending, title, loading) => {
+    expect(recordOf({ k: 'a', r, pending })).toMatchObject({ title, loading, href: undefined, meta: undefined, status: undefined, date: undefined });
+  });
+
+  test('a status of official text loses its period, which would sit before the date', () => {
+    const status = (s: string) => recordOf({ k: 'a', r: { status: s }, pending: false }).status;
+    expect(status('Referred to the Committee.')).toBe('Referred to the Committee');
+    expect(status('Held...')).toBe('Held...');
+    expect(status('Agreed to, 51 to 50')).toBe('Agreed to, 51 to 50');
+  });
+
+  test('a row without a number has an empty one', () => {
+    expect(recordOf({ k: 'a', r: {}, pending: false }).number).toBe('');
+  });
+});
 
 describe('keyFor', () => {
   test('uses keyOf or the index', () => {
@@ -12,17 +41,19 @@ describe('keyFor', () => {
 });
 
 describe('rowText', () => {
-  test('joins number, title or fallback, a plain meta line and the search extras, lowercased', () => {
-    expect(rowText({ num: 'H.R. 1', title: 'The Title', meta: 'Some Meta', search: ['Extra', null, undefined] })).toBe('h.r. 1 the title some meta extra  ');
-    expect(rowText({ fallback: 'Fallback', meta: [['x']] })).toBe(' fallback ');
-    expect(rowText({})).toBe('  ');
+  test('joins number, title or fallback, line, status, date and the search extras, lowercased, without the empty ones', () => {
+    expect(rowText({ num: 'H.R. 1', title: 'The Title', search: ['Extra', null, undefined, false, 0] })).toBe('h.r. 1 the title extra');
+    expect(rowText({ title: 'T', line: 'Amends H.R. 1', status: 'Agreed to', date: 'Dec 11' })).toContain('t amends h.r. 1 agreed to dec 11');
+    expect(rowText({ fallback: 'Fallback' })).toBe('fallback');
+    expect(rowText({ title: 'T', match: 'Only This' })).toBe('only this');
+    expect(rowText({})).toBe('');
   });
 });
 
 describe('listRows', () => {
   type Item = { id: string; name: string };
   const items: Item[] = [{ id: 'a', name: 'Alpha' }, { id: 'b', name: 'Beta' }];
-  const row = (it: Item, d?: string | null): RowModel => ({ title: it.name, meta: d ?? undefined });
+  const row = (it: Item, d?: string | null): RowModel => ({ title: it.name, line: d ?? undefined });
   const plain: RowConfig<Item, string> = { row, keyOf: (it) => it.id };
   const enriched: RowConfig<Item, string> = { ...plain, enrich: (it) => (it.id === 'a' ? async () => 'detail' : null) };
 
@@ -31,7 +62,7 @@ describe('listRows', () => {
   });
   test('pending until the detail arrives, except in demo mode or when there is nothing to fetch', () => {
     expect(listRows(items, enriched, new Map(), false).map((r) => r.pending)).toEqual([true, false]);
-    expect(listRows(items, enriched, new Map([['a', 'x']]), false)[0]).toMatchObject({ pending: false, r: { meta: 'x' } });
+    expect(listRows(items, enriched, new Map([['a', 'x']]), false)[0]).toMatchObject({ pending: false, r: { line: 'x' } });
     expect(listRows(items, enriched, new Map([['a', null]]), false)[0].pending).toBe(false);
     expect(listRows(items, enriched, new Map(), true).map((r) => r.pending)).toEqual([false, false]);
   });
@@ -39,42 +70,6 @@ describe('listRows', () => {
     expect(listRows(items, plain, new Map(), false, '  BET ').map((r) => r.k)).toEqual(['b']);
     expect(listRows(items, plain, new Map(), false, '  ').map((r) => r.k)).toEqual(['a', 'b']);
     expect(listRows(items, plain, new Map([['a', 'zed']]), false, 'zed').map((r) => r.k)).toEqual(['a']);
-  });
-});
-
-describe('meta helpers', () => {
-  test('latestLine', () => {
-    expect(latestLine({ actionDate: '2025-01-03', text: 'Referred' })).toEqual([{ bold: 'Jan 3, 2025' }, ' · Referred']);
-    expect(latestLine({ text: 'x' })).toEqual([{ bold: '' }, ' · x']);
-    expect(latestLine({ actionDate: '2025-01-03' })).toEqual([]);
-    expect(latestLine(null)).toEqual([]);
-    expect(latestLine()).toEqual([]);
-  });
-  test('lines drops empty parts and wraps strings', () => {
-    expect(lines('a', null, undefined, false, '', [], ['b', { bold: 'c' }])).toEqual([['a'], ['b', { bold: 'c' }]]);
-    expect(lines()).toEqual([]);
-  });
-});
-
-describe('nominationStatus', () => {
-  test.each([
-    ['Confirmed by the Senate', ['Confirmed', 'law']],
-    ['Withdrawn by President', ['Withdrawn', 'bad']],
-    ['Returned to the President under Rule', ['Returned', 'bad']],
-    ['Rejected', ['Rejected', 'bad']],
-    ['Cloture failed', ['Rejected', 'bad']],
-    ['Reported favorably', ['On calendar', 'passed']],
-    ['Placed on Executive Calendar', ['On calendar', 'passed']],
-    ['Discharged from committee', ['On calendar', 'passed']],
-    ['Referred to committee', ['In committee', 'neutral']],
-    ['', ['In committee', 'neutral']],
-  ])('%s', (text, out) => {
-    expect(nominationStatus({ latestAction: { text } })).toEqual(out);
-  });
-  test('missing action', () => {
-    expect(nominationStatus({})).toEqual(['In committee', 'neutral']);
-    expect(nominationStatus({ latestAction: null })).toEqual(['In committee', 'neutral']);
-    expect(nominationStatus({ latestAction: {} })).toEqual(['In committee', 'neutral']);
   });
 });
 
@@ -92,21 +87,6 @@ describe('statuses', () => {
   test('meetingStatusTag', () => {
     expect(meetingStatusTag('Cancelled')).toEqual({ label: 'Cancelled', tone: 'bad' });
     expect(meetingStatusTag()).toEqual({ label: '', tone: 'neutral' });
-  });
-  test.each([
-    ['Amendment SA 12 not agreed to', ['Rejected', 'bad']],
-    ['Motion tabled', ['Rejected', 'bad']],
-    ['Amendment agreed to by voice vote', ['Adopted', 'law']],
-    ['Amendment adopted', ['Adopted', 'law']],
-    ['Submitted', null],
-  ])('amendmentOutcome(%s)', (text, out) => {
-    expect(amendmentOutcome(text)).toEqual(out);
-  });
-  test('amendmentOutcome default', () => {
-    expect(amendmentOutcome()).toBeNull();
-  });
-  test.each([['Passed', 'law'], ['Agreed to', 'law'], ['Failed', 'bad'], ['Tie', 'neutral'], ['', 'neutral'], [undefined, 'neutral']])('voteResultTone(%s)', (r, t) => {
-    expect(voteResultTone(r)).toBe(t);
   });
 });
 

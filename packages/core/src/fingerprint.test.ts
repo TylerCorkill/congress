@@ -2,7 +2,7 @@ import { describe, expect, test } from '@jest/globals';
 import type { SponsoredItem } from '@congress/api/types';
 import {
   NO_AREA, PASSED, REACH, STATE_GRID, areaCounts, areaName, areaOf, billChamber, congressBuckets, cut, itemOf, monthBuckets, reachOf, reachRows,
-  stateName, type FPBill, type FPItem, type FPMember, type Fingerprint,
+  stateName, memberListFilling, type FPBill, type FPItem, type FPMember, type Fingerprint,
 } from './fingerprint';
 import { STATES } from './format';
 
@@ -61,6 +61,7 @@ describe('stages', () => {
   test('constants', () => {
     expect(REACH.map((r) => r[0])).toEqual(['Law', 'To President', 'Passed', 'Committee', 'Introduced', 'Stopped']);
     expect(PASSED.has('Passed')).toBe(true);
+    expect(REACH.map((r) => r[2])).toEqual(['var(--text)', 'var(--mark)', 'var(--mark)', 'var(--mark)', 'var(--mark)', 'var(--mark)']);
   });
 });
 
@@ -128,4 +129,17 @@ test('state grid covers every state and territory in STATES', () => {
 test('stateName falls back to the code', () => {
   expect(stateName('OR')).toBe('Oregon');
   expect(stateName('ZZ')).toBe('ZZ');
+});
+
+describe('memberListFilling', () => {
+  const at = Date.UTC(2027, 0, 10);
+  const of = (congress: number, members: number, now = at) => memberListFilling({ congress, members: Array.from({ length: members }), areas: [], bills: [] } as unknown as Fingerprint, now);
+  test('only the current Congress, in its first two months, with seats not yet listed', () => {
+    expect(of(120, 12)).toBe(true);
+    expect(of(120, 529)).toBe(true);
+    expect(of(120, 530)).toBe(false);
+    expect(of(119, 12)).toBe(false);
+    expect(of(120, 12, Date.UTC(2027, 2, 3))).toBe(false);
+    expect(memberListFilling({ congress: 93, members: [], areas: [], bills: [] })).toBe(false);
+  });
 });

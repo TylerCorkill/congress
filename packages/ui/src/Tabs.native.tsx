@@ -1,13 +1,13 @@
 import { Children, createContext, isValidElement, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, View, type LayoutRectangle, type ScrollViewInstance, type StyleProp, type ViewStyle } from 'react-native';
-import type { TabCommonProps, TabKey, TabListCommonProps, TabPanelCommonProps, TabsCommonProps } from './Tabs.types';
+import { Pressable, ScrollView, Text as RNText, View, type LayoutRectangle, type ScrollViewInstance, type StyleProp, type ViewStyle } from 'react-native';
+import { countOf, type TabCommonProps, type TabKey, type TabListCommonProps, type TabPanelCommonProps, type TabsCommonProps } from './Tabs.types';
 import { label, textOf } from './native/label';
-import { Text, useFocusRing } from './native/Text';
+import { useFocusRing } from './native/Text';
 import { maxScale, num, useTheme } from './native/theme';
 
 // Native tabs with the web's API (Tabs.tsx): a horizontally scrolling strip of tabs
 // (role tablist / tab, selected state) that keeps the selected tab in view, and only the
-// selected TabPanel rendered. The strip's bottom line is a border on the strip itself and
+// selected TabPanel rendered. Scrolling doesn't animate. The strip's bottom line is a border on the strip itself and
 // the selected tab's underline sits inside the tab, so nothing overflows vertically (#18).
 //
 //   <Tabs selectedKey={tab} onSelectionChange={setTab}>
@@ -59,22 +59,39 @@ export function TabList({ 'aria-label': ariaLabel, children, style }: TabListPro
   const scroller = useRef<ScrollViewInstance>(null);
   const layouts = useRef(new Map<TabKey, LayoutRectangle>());
   const width = useRef(0);
-  // Keep the selected tab in view (it may be past the edge on a phone).
-  useEffect(() => {
+  // Keep the selected tab in view (it may be past the edge on a phone). On mount the tabs
+  // and the strip haven't laid out yet, and counts can widen labels later, so this runs again
+  // as layouts arrive, until the reader scrolls the strip; a new selection starts it again.
+  const byHand = useRef(false);
+  const reveal = () => {
     const r = selected == null ? undefined : layouts.current.get(selected);
-    if (r && scroller.current) scroller.current.scrollTo({ x: Math.max(0, r.x + r.width / 2 - width.current / 2), animated: true });
+    if (r && width.current && !byHand.current) scroller.current?.scrollTo({ x: Math.max(0, r.x + r.width / 2 - width.current / 2), animated: false });
+  };
+  useEffect(() => {
+    byHand.current = false;
+    reveal();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new selection starts it again
   }, [selected]);
+  const onTabLayout = (id: TabKey, r: LayoutRectangle) => {
+    layouts.current.set(id, r);
+    if (id === selected) reveal();
+  };
   return (
-    <StripContext value={{ onTabLayout: (id, r) => layouts.current.set(id, r) }}>
+    <StripContext value={{ onTabLayout }}>
       <ScrollView
         ref={scroller}
         horizontal
         showsHorizontalScrollIndicator={false}
         accessibilityRole="tablist"
         accessibilityLabel={ariaLabel}
-        onLayout={(e) => (width.current = e.nativeEvent.layout.width)}
-        style={[{ flexGrow: 0, borderBottomWidth: 1, borderBottomColor: t.colors.border }, style]}
-        contentContainerStyle={{ paddingHorizontal: 8, gap: 2 }}
+        onLayout={(e) => {
+          width.current = e.nativeEvent.layout.width;
+          reveal();
+        }}
+        onContentSizeChange={reveal}
+        onScrollBeginDrag={() => (byHand.current = true)}
+        style={[{ flexGrow: 0, borderBottomWidth: 1, borderBottomColor: t.colors.borderStrong }, style]}
+        contentContainerStyle={{ paddingHorizontal: 8, gap: 24 }}
       >
         {children}
       </ScrollView>
@@ -90,39 +107,47 @@ export function Tab({ id, count, children }: TabProps) {
   const on = selected === id;
   const off = disabled.has(id);
   const name = textOf(children);
+  const suffix = count == null ? null : `, ${countOf(count)}`;
+  const text = [num, { color: off ? t.colors.muted : t.colors.text }];
   return (
     <Pressable
       accessibilityRole="tab"
       accessibilityState={{ selected: on, disabled: off }}
       testID={`tab-${id}`}
       disabled={off}
-      accessibilityLabel={name ? (count != null ? `${name}, ${textOf(count)}` : name) : undefined}
+      accessibilityLabel={name ? name + (suffix ?? '') : undefined}
       onPress={() => select(id)}
       onLayout={(e) => onTabLayout(id, e.nativeEvent.layout)}
       {...focus.handlers}
-      style={({ pressed }) => [
+      style={[
         {
-          flexDirection: 'row',
           alignItems: 'center',
-          gap: 6,
-          minHeight: 46,
-          paddingHorizontal: 14,
+          justifyContent: 'center',
+          minHeight: 50,
           paddingTop: 12,
-          paddingBottom: 10,
-          borderBottomWidth: 2,
+          paddingBottom: 9,
+          borderBottomWidth: 3,
           borderBottomColor: on ? t.colors.accent : 'transparent',
-          opacity: off ? 0.5 : pressed && !on ? 0.7 : 1,
         },
-        focus.ring && { ...focus.ring, outlineOffset: -2 },
+        focus.ring && { ...focus.ring, outlineOffset: -3 },
       ]}
     >
-      {label(children, [t.text('control', { weight: on ? 600 : 400 }), { color: on ? t.colors.text : t.colors.muted }], maxScale.control)}
-      {count != null && (
-        <View style={{ borderRadius: 999, backgroundColor: t.colors.surface2, paddingHorizontal: 8 }}>
-          <Text token="small" tone="muted" style={num} maxFontSizeMultiplier={maxScale.control}>
-            {count}
-          </Text>
-        </View>
+      {({ pressed }) => (
+        <>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            {label([children, suffix], [t.text(on ? 'bodyStrong' : 'body'), ...text, pressed && !on && { textDecorationLine: 'underline' }], maxScale.control)}
+          </View>
+          {/* A hidden bold copy holds the width, so tabs don't move when the selection does. */}
+          <RNText
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            maxFontSizeMultiplier={maxScale.control}
+            numberOfLines={1}
+            style={[t.text('bodyStrong'), num, { height: 0, opacity: 0 }]}
+          >
+            {name + (suffix ?? '')}
+          </RNText>
+        </>
       )}
     </Pressable>
   );

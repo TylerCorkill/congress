@@ -1,0 +1,43 @@
+# Votes list (House only) → a House roll call → a member from it → Back to the roll call.
+appId: io.github.tylercorkill.congress
+name: A House vote to one of its members
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- runFlow:
+    file: subflows/open-link.yaml
+    env:
+      LINK: congress://votes?chamber=house
+# The list is below the map, the charts and the filters. vote-row is a row's title link.
+- scrollUntilVisible:
+    element:
+      id: vote-row
+    direction: DOWN
+    timeout: 60000
+    centerElement: true
+- tapOn:
+    id: vote-row
+    index: 0
+- runFlow: subflows/at-detail.yaml
+- extendedWaitUntil:
+    visible:
+      id: house-vote-screen
+    timeout: 60000
+# The members are below the totals, the seat chart and the two frames.
+- scrollUntilVisible:
+    element:
+      id: member-row
+    direction: DOWN
+    timeout: 60000
+    centerElement: true
+- tapOn:
+    id: member-row
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: member-screen
+    timeout: 60000
+- runFlow: subflows/back.yaml
+- assertVisible:
+    id: member-row
+    index: 0

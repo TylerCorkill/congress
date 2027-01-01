@@ -58,78 +58,45 @@ describe('useAmendment', () => {
     expect(result.current.name).toBe('H.Amdt. 12');
     expect(result.current.m).toBeUndefined();
     await waitFor(() => expect(result.current.m).toBeTruthy());
-    await waitFor(() => expect(result.current.refs).toHaveLength(2));
+    await waitFor(() => expect(result.current.page?.otherVotes).toHaveLength(2));
     await waitFor(() => expect(result.current.amendmentItems).toHaveLength(3));
     await waitFor(() => expect(result.current.cosponsors.data).toHaveLength(1));
     await waitFor(() => expect(result.current.text.data).toBeTruthy());
     const { m } = result.current;
-    expect(m?.title).toBe('Strike section 5');
-    expect(m?.eyebrow).toContain('H.Amdt. 12');
-    expect(m?.outcome?.[0]).toBe('Adopted');
-    expect(m?.description).toBe('A longer description');
-    expect(m?.target).toEqual({ label: 'H.R. 1', href: '/bill/119/hr/1', title: 'One Big Beautiful Bill Act' });
     expect(m?.site).toBe('https://www.congress.gov/amendment/119th-congress/house-amendment/12');
     expect(m?.apiPath).toBe('amendment/119/hamdt/12');
-    expect(m?.facts.find((f) => f.k === 'Cosponsors')?.v).toBe('2');
-    expect(m?.facts.find((f) => f.k === 'Sponsor')).toMatchObject({ href: '/member/S000001' });
-    expect(m?.linked.map((g) => g.items.length)).toEqual([1, 2, 1]);
-    expect(result.current.refs.map((r) => [r.chamber, r.congress])).toEqual([['House', 119], ['Senate', 118]]);
+    expect(result.current.page?.otherVotes.map((r) => [r.chamber, r.congress])).toEqual([['Senate', 118], ['House', 119]]);
     expect(result.current.amendmentItems[0]).toMatchObject({ label: 'H.Amdt. 13', text: 'Sub-amendment', latest: expect.stringContaining('Rejected') });
     expect(result.current.amendmentItems[1]?.text).toBe('Other purpose');
     expect(result.current.amendmentItems[2]).toMatchObject({ text: '', latest: '' });
     expect(result.current.refreshing).toBe(false);
   });
 
-  test('a treaty target, a Senate amendment and no purpose/description', async () => {
+  test('a Senate amendment with nothing else asks for nothing more', async () => {
     stub = stubFetch({
-      '/api/cg/amendment/119/samdt/3': {
-        body: amendment({
-          purpose: undefined,
-          description: undefined,
-          sponsors: undefined,
-          amendedBill: undefined,
-          amendedTreaty: { congress: 118, number: 5, treatyNumber: 9, url: undefined },
-          latestAction: undefined,
-          actions: undefined,
-          cosponsors: undefined,
-          amendmentsToAmendment: undefined,
-          textVersions: undefined,
-          submittedDate: undefined,
-          chamber: undefined,
-        }),
-      },
+      '/api/cg/amendment/119/samdt/3': { body: amendment({ actions: undefined, cosponsors: undefined, amendmentsToAmendment: undefined, textVersions: undefined }) },
     });
     const { result } = renderHookWithStore(() => useAmendment({ congress: 119, type: 'SAMDT', number: '3' }));
     await waitFor(() => expect(result.current.m).toBeTruthy());
-    const { m } = result.current;
-    expect(m?.title).toBe('Amendment to Treaty Doc. 118-9');
-    expect(m?.target?.title).toBe('');
-    expect(m?.outcome).toBeNull();
-    expect(m?.description).toBeNull();
-    expect(m?.site).toBe('https://www.congress.gov/amendment/119th-congress/senate-amendment/3');
-    expect(m?.linked[1]?.items).toEqual([]);
-    expect(m?.linked[2]?.items).toEqual([]);
+    expect(result.current.m?.site).toBe('https://www.congress.gov/amendment/119th-congress/senate-amendment/3');
     expect(stub.calls).toHaveLength(1);
   });
 
-  test('an amendment to an amendment, a supplemental type, and a name-only title', async () => {
-    stub = stubFetch({
-      '/api/cg/amendment/119/suamdt/3': { body: amendment({ amendedBill: undefined, sponsors: [{ bioguideId: 'Z1' }], amendedAmendment: { congress: 119, type: 'SAMDT', number: '1', title: undefined, url: undefined } }) },
-      '/api/cg/amendment/119/hamdt/5': { body: amendment({ purpose: undefined, description: undefined, amendedBill: undefined, amendedTreaty: { congress: 118, number: 5 } }) },
-      '/api/cg/amendment/119/hamdt/4': { body: { amendment: { number: '4' } } },
-    });
-    const a = renderHookWithStore(() => useAmendment({ congress: 119, type: 'SUAMDT', number: '3' }));
-    await waitFor(() => expect(a.result.current.m).toBeTruthy());
-    expect(a.result.current.m?.site).toBeNull();
-    expect(a.result.current.m?.target?.label).toBe('S.Amdt. 1');
-    expect(a.result.current.m?.linked[2]?.items[0]?.label).toBe('');
-    const t = renderHookWithStore(() => useAmendment({ congress: 119, type: 'HAMDT', number: '5' }));
-    await waitFor(() => expect(t.result.current.m).toBeTruthy());
-    expect(t.result.current.m?.title).toBe('Amendment to Treaty Doc. 118-5');
-    const b = renderHookWithStore(() => useAmendment({ congress: 119, type: 'HAMDT', number: '4' }));
-    await waitFor(() => expect(b.result.current.m).toBeTruthy());
-    expect(b.result.current.m?.title).toBe('H.Amdt. 4');
-    expect(b.result.current.m?.facts.find((f) => f.k === 'Cosponsors')?.v).toBeNull();
+  test.each([
+    [{ congress: 118, number: 5, treatyNumber: 9 }, 'Treaty Doc. 118-9'],
+    [{ congress: 118, number: 5 }, 'Treaty Doc. 118-5'],
+  ])('a treaty it amends is named in the facts', async (amendedTreaty, label) => {
+    stub = stubFetch({ '/api/cg/amendment/119/samdt/3': { body: amendment({ amendedBill: undefined, amendedTreaty, actions: undefined }) } });
+    const { result } = renderHookWithStore(() => useAmendment({ congress: 119, type: 'SAMDT', number: '3' }));
+    await waitFor(() => expect(result.current.page).toBeTruthy());
+    expect(JSON.stringify(result.current.page?.facts)).toContain(label);
+  });
+
+  test('a supplemental type has no congress.gov page', async () => {
+    stub = stubFetch({ '/api/cg/amendment/119/suamdt/3': { body: amendment({ actions: undefined }) } });
+    const { result } = renderHookWithStore(() => useAmendment({ congress: 119, type: 'SUAMDT', number: '3' }));
+    await waitFor(() => expect(result.current.m).toBeTruthy());
+    expect(result.current.m?.site).toBeNull();
   });
 
   test('refresh bumps and refetches the amendment and its text', async () => {

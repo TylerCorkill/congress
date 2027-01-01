@@ -1,4 +1,5 @@
 import type { Track, TrackArgs } from '@congress/core/analytics';
+import { untypedTitle } from '@congress/core/pageTitles';
 
 // The web's side of @congress/core/analytics: Umami. components/Analytics.tsx loads its
 // script and tells the tracker how that went.
@@ -68,12 +69,20 @@ export function createTracker(): Tracker {
   };
 }
 
+function withoutTyped(payload: unknown) {
+  if (typeof payload !== 'object' || payload === null || !('title' in payload) || typeof payload.title !== 'string') return payload;
+  const title = untypedTitle(payload.title);
+  return title === payload.title ? payload : { ...payload, title };
+}
+
 // The script counts a view 0.3 s after each address change, so two quick changes (a search
 // that opens a record) count the last address twice. This drops a view of the address last
-// sent. Named events, and anything unexpected, pass through.
+// sent. Named events, and anything unexpected, pass through. The payload carries the page's
+// title, and a search page's has the words searched for: those are taken out of everything.
 export function createViewFilter(): BeforeSend {
   let last: string | undefined;
-  return (type, payload) => {
+  return (type, sent) => {
+    const payload = withoutTyped(sent);
     if (type !== 'event' || typeof payload !== 'object' || payload === null || 'name' in payload) return payload;
     if (!('url' in payload) || typeof payload.url !== 'string') return payload;
     if (payload.url === last) return false;

@@ -5,7 +5,6 @@ import {
   partyBars,
   progressScene,
   progressTable,
-  supportLegend,
   supportScene,
   supportTable,
   voteLegend,
@@ -16,7 +15,9 @@ import {
   type VoteChartRow,
 } from '@congress/core/charts/bill';
 import type { PartyKey } from '@congress/core/format';
+import { useLargeText } from '@congress/ui/native';
 import { useTheme } from '~/theme';
+import { useChartFontScale } from './draw';
 import { ChartBox, Legend, useChartWidth } from './frame';
 
 // The bill page's charts on native, with the web's props (apps/web/components/charts/
@@ -30,20 +31,18 @@ export const AmendmentLegend = () => <Legend items={AMENDMENT_LEGEND} />;
 
 export function ProgressChart({ rows, actions, amendments }: ProgressProps) {
   const [w, onLayout] = useChartWidth();
-  const scene = useMemo(() => (w ? progressScene({ rows, actions, amendments }, w) : null), [rows, actions, amendments, w]);
-  return <ChartBox scene={scene} onLayout={onLayout} table={() => progressTable({ rows, actions, amendments })} />;
+  const textScale = useChartFontScale();
+  const scene = useMemo(() => (w ? progressScene({ rows, actions, amendments }, w, textScale) : null), [rows, actions, amendments, w, textScale]);
+  return <ChartBox scene={scene} onLayout={onLayout} onPage table={() => progressTable({ rows, actions, amendments })} />;
 }
 
 export function SupportChart({ events, start, end }: SupportProps) {
   const [w, onLayout] = useChartWidth();
-  const scene = useMemo(() => (w ? supportScene({ events, start, end }, w) : null), [events, start, end, w]);
+  const textScale = useChartFontScale();
+  const scene = useMemo(() => (w ? supportScene({ events, start, end }, w, textScale) : null), [events, start, end, w, textScale]);
   if (!events.length) return null;
-  return (
-    <>
-      <Legend items={supportLegend({ events, start, end })} />
-      <ChartBox scene={scene} onLayout={onLayout} table={() => supportTable({ events, start, end })} />
-    </>
-  );
+  // No legend: the chart names each line at its end.
+  return <ChartBox scene={scene} onLayout={onLayout} onPage table={() => supportTable({ events, start, end })} />;
 }
 
 export function VoteChart({ votes, onSelect }: { votes: VoteChartRow[]; onSelect: (i: number) => void }) {
@@ -52,7 +51,7 @@ export function VoteChart({ votes, onSelect }: { votes: VoteChartRow[]; onSelect
   return (
     <>
       <Legend items={voteLegend({ votes })} />
-      <ChartBox scene={scene} onLayout={onLayout} onPick={onSelect} table={() => voteTable({ votes })} />
+      <ChartBox scene={scene} onLayout={onLayout} onPage onPick={onSelect} table={() => voteTable({ votes })} />
     </>
   );
 }
@@ -60,23 +59,44 @@ export function VoteChart({ votes, onSelect }: { votes: VoteChartRow[]; onSelect
 /** "Support by party": one stacked bar of supporters by party, then a bar per party (the web's PartyBars in views/bill/charts.tsx). */
 export function PartyBars({ counts, total }: { counts: Partial<Record<PartyKey, number>>; total: number }) {
   const t = useTheme();
+  // With large text the names and counts take a line of their own, above the bar.
+  const large = useLargeText();
   const { label, rows } = partyBars(counts, total);
+  const text = [t.text('small'), { color: t.colors.text }];
   return (
     <View style={{ gap: 10 }}>
-      <View accessible accessibilityRole="image" accessibilityLabel={label} style={{ flexDirection: 'row', height: 14, borderRadius: t.radii.tag, overflow: 'hidden', backgroundColor: t.colors.surface2 }}>
+      <View accessible accessibilityRole="image" accessibilityLabel={label} style={{ flexDirection: 'row', height: 14, gap: 2, overflow: 'hidden' }}>
         {rows.map((r) => (
-          <View key={r.party} style={{ width: `${r.share * 100}%`, backgroundColor: t.colors[PARTY_BG[r.party]] }} />
+          <View key={r.party} style={{ flexBasis: 0, flexGrow: r.share, backgroundColor: t.colors[PARTY_BG[r.party]] }} />
         ))}
       </View>
-      {rows.map((r) => (
-        <View key={r.party} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }} accessible accessibilityLabel={`${r.name}: ${r.n}`}>
-          <Text style={[t.text('small'), { color: t.colors.text, width: 110 }]}>{r.name}</Text>
-          <View style={{ flex: 1, height: 10, borderRadius: 2, backgroundColor: t.colors.surface2 }}>
-            <View style={{ width: `${r.of * 100}%`, height: '100%', borderRadius: 2, backgroundColor: t.colors[PARTY_BG[r.party]] }} />
+      {rows.map((r) => {
+        const bar = (
+          <View style={{ flex: large ? undefined : 1, flexDirection: 'row', height: 10 }}>
+            <View style={{ width: `${r.of * 100}%`, backgroundColor: t.colors[PARTY_BG[r.party]] }} />
           </View>
-          <Text style={[t.text('small'), { color: t.colors.muted, width: 40, textAlign: 'right', fontVariant: ['tabular-nums'] }]}>{r.n}</Text>
-        </View>
-      ))}
+        );
+        const n = <Text style={[t.text('small'), { color: t.colors.muted, minWidth: 40, textAlign: 'right', fontVariant: ['tabular-nums'] }]}>{r.n.toLocaleString('en-US')}</Text>;
+        return (
+          <View key={r.party} style={large ? { gap: 4 } : { flexDirection: 'row', alignItems: 'center', gap: 10 }} accessible accessibilityLabel={`${r.name}: ${r.n}`}>
+            {large ? (
+              <>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 10 }}>
+                  <Text style={text}>{r.name}</Text>
+                  {n}
+                </View>
+                {bar}
+              </>
+            ) : (
+              <>
+                <Text style={[text, { width: 110 }]}>{r.name}</Text>
+                {bar}
+                {n}
+              </>
+            )}
+          </View>
+        );
+      })}
     </View>
   );
 }

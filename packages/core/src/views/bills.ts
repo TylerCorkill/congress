@@ -1,14 +1,16 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { congressApi, useGetBillsByCongressAndBillTypeQuery, useGetBillsByCongressQuery, useGetLawsByCongressQuery } from '@congress/api/generated';
 import type { BillDetail, BillListItem } from '@congress/api/types';
-import { useTrack, type FilterName } from '../analytics';
-import type { SponsorLike } from '../bills';
-import { usePooledDetails } from '../fetching';
+import { useTrack, useTrackText, type FilterName } from '../analytics';
+import { billCountLine, billListRow, billRowMeta, countingSupportersText, withStatus, type BillLike, type SponsorLike } from '../bills';
+import { useNow, usePooledDetails } from '../fetching';
+import { useFrontPage } from './frontPage';
 import { type BillChamber, currentCongress, fmtDate, isBillChamber, isBillType, label, ordinal, PAGE_SIZE, TYPE_LABEL, TYPE_NAME, typeInChamber } from '../format';
 import type { BillsParams } from '../routeParams';
 import { useNavigator } from '../nav';
+import { notYet, type NotYet } from '../newCongress';
 import { withParams } from '../routes';
 import { useAppDispatch, useDemoKey } from '../store';
 import type { Chip } from '../ui';
@@ -23,8 +25,8 @@ export { BILL_LIMITS, type BillsParams } from '../routeParams';
 // the most recently updated page and reorder it on the client.
 const actionDate = (b: BillListItem) => b.latestAction?.actionDate || '';
 export const billKey = (b: BillListItem) => `${b.congress}-${String(b.type).toLowerCase()}-${b.number}`;
-/** What a bill's detail adds to its list row: supporters (sponsor + cosponsors) and the sponsor. */
-export type BillRowDetail = { supporters: number; sponsor?: SponsorLike };
+/** What a bill's detail adds to its list row: supporters (sponsor + cosponsors), the sponsor and any law numbers. */
+export type BillRowDetail = { supporters: number; sponsor?: SponsorLike; laws?: unknown[] };
 type Details = Map<string, BillRowDetail | null>;
 const supportersOf = (d: Details, b: BillListItem) => d.get(billKey(b))?.supporters;
 
@@ -83,7 +85,7 @@ export function congressGovList(congress: number, type: string) {
 const toDateTime = (d: string) => (d ? `${d}T00:00:00Z` : undefined);
 
 function detailOf(bill?: BillDetail): BillRowDetail {
-  return { supporters: (bill?.sponsors?.length ? 1 : 0) + (bill?.cosponsors?.count ?? 0), sponsor: bill?.sponsors?.[0] };
+  return { supporters: (bill?.sponsors?.length ? 1 : 0) + (bill?.cosponsors?.count ?? 0), sponsor: bill?.sponsors?.[0], laws: bill?.laws };
 }
 
 export type BillsBody = 'loading' | 'error' | 'counting' | 'empty' | 'list';
@@ -97,17 +99,18 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   // "Filter this page": matches the loaded page only.
   const [q, setText] = useState('');
   const track = useTrack();
+  const trackText = useTrackText('bills');
   // Each control sends `filter` before the address changes; choosing what it shows doesn't.
   const filtered = (name: FilterName, changed: boolean) => {
     if (changed) track('filter', { list: 'bills', name });
   };
-  // `text` once while the list is open, when the box first gets something in it.
-  const typed = useRef(false);
   const setQ = (s: string) => {
-    filtered('text', !!s && !typed.current);
-    if (s) typed.current = true;
+    trackText(s);
     setText(s);
   };
+
+  // What Congress just did, above the unfiltered first page only (it loads nothing elsewhere).
+  const frontPage = useFrontPage({ congress, chamber, type, sort, offset, from, to, limit });
 
   // The current filters as URL params (defaults left out).
   const params = { congress: congress === currentCongress() ? '' : congress, chamber, type, sort: sort === 'updated' ? '' : sort, from, to, limit: limit === PAGE_SIZE ? '' : limit };
@@ -128,10 +131,16 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   const byType = useGetBillsByCongressAndBillTypeQuery({ ...page, ...dates, billType: isBillType(type) ? type : 'hr' }, { skip: !isBillType(type) });
   const all = useGetBillsByCongressQuery({ ...page, ...dates }, { skip: type === 'law' || isBillType(type) });
   const query = type === 'law' ? laws : isBillType(type) ? byType : all;
-  const bills = useMemo(() => (query.data?.bills || []) as BillListItem[], [query.data]);
-  const total = query.data?.pagination?.count ?? bills.length;
-  // While the next page or filter loads, the previous rows stay (dimmed).
-  const stale = query.isFetching && !query.currentData;
+  // Which list this is: paging and sorting stay within one. A query's own `data` can be
+  // another list's (each hook keeps its last answer), so keep the answer with its list.
+  const list = [congress, type, type === 'law' ? '' : from, type === 'law' ? '' : to].join('|');
+  const [held, setHeld] = useState({ list, data: query.currentData });
+  if (query.currentData && (held.data !== query.currentData || held.list !== list)) setHeld({ list, data: query.currentData });
+  const data = query.currentData ?? (held.list === list ? held.data : undefined);
+  const bills = useMemo(() => ((data?.bills || []) as (BillListItem & BillLike)[]).map(withStatus), [data]);
+  const total = data?.pagination?.count ?? bills.length;
+  // While the next page or sort of this list loads, the previous rows stay (dimmed).
+  const stale = query.isFetching && !query.currentData && !!data;
 
   // List items carry neither sponsor nor counts: look each bill up (6 at a time, cached
   // by the proxy) for its sponsor and supporters (sponsor + cosponsors). Skipped on the DEMO_KEY.
@@ -151,10 +160,31 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   );
 
   const needle = q.trim().toLowerCase();
-  const ordered = cfg.compare ? [...bills].sort((a, b) => cfg.compare!(a, b, details)) : bills;
+  // Other lists give no `laws`: a row that became law says so once its detail is in.
+  const known = bills.map((b) => {
+    const laws = details.get(billKey(b))?.laws;
+    return laws?.length ? withStatus({ ...b, laws }) : b;
+  });
+  const ordered = cfg.compare ? [...known].sort((a, b) => cfg.compare!(a, b, details)) : known;
   const shown = needle
-    ? ordered.filter((b) => `${label(b.type, b.number)} ${b.title} ${b.latestAction?.text} ${details.get(billKey(b))?.sponsor?.fullName ?? ''}`.toLowerCase().includes(needle))
+    ? ordered.filter((b) => {
+        const d = details.get(billKey(b));
+        // the sponsor both as the row shows the name and as the API writes it
+        const words = [label(b.type, b.number), b.title, b.latestAction?.text, b.status?.text, d?.sponsor?.fullName, d ? billRowMeta({ ...d, supporters: 0 }) : ''];
+        return words.join(' ').toLowerCase().includes(needle);
+      })
     : ordered;
+  const now = useNow();
+  // What each row of the list says, in order.
+  const rows = shown.map((b) => {
+    const d = details.get(billKey(b));
+    return {
+      ...billListRow(b, now),
+      /** The sponsor and supporters are still coming. */
+      loading: enrich && d === undefined,
+      meta: (d && billRowMeta(d)) || undefined,
+    };
+  });
   const counted = bills.filter((b) => details.has(billKey(b))).length;
 
   // Active filters, each a chip that drops it.
@@ -166,12 +196,17 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
   if (type) chips.push({ label: type === 'law' ? 'Became law' : `${TYPE_NAME[type] ?? type} (${TYPE_LABEL[type] ?? type})`, href: hrefWith({ type: '', chamber: '' }) });
   if (from && type !== 'law') chips.push({ label: `Updated since ${fmtDate(from)}`, href: hrefWith({ from: '' }) });
   if (to && type !== 'law') chips.push({ label: `Updated until ${fmtDate(to)}`, href: hrefWith({ to: '' }) });
-  // This list's own URL.
-  const url = withParams('/', { ...params, offset: offset || '' });
-  const clearHref = chips.length || sort !== 'updated' ? withParams('/', { congress: params.congress }) : undefined;
+  // How many of the settings under the web's "More filters" aren't their default. A chamber's
+  // own first type is its default, and the laws list takes no dates.
+  const defaultType = isBillChamber(chamber) ? typeInChamber('', chamber) : '';
+  const noDates = type === 'law';
+  const moreCount = [type !== defaultType, !noDates && !!from, !noDates && !!to, sort !== 'updated', limit !== PAGE_SIZE, congress !== currentCongress()].filter(Boolean).length;
+  // The plain list for this Congress, when there is anything to reset (the page filter too).
+  const changed = chamber || type || from || to || sort !== 'updated' || limit !== PAGE_SIZE || needle;
+  const resetHref = changed ? withParams('/', { congress: params.congress }) : undefined;
 
   const body: BillsBody =
-    query.isFetching && !query.data
+    query.isFetching && !data
       ? 'loading'
       : query.error
         ? 'error'
@@ -180,6 +215,16 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
           : !shown.length
             ? 'empty'
             : 'list';
+  // Nothing in this Congress, whatever the page filter says: perhaps it has only just begun.
+  const before = body === 'empty' && !needle && !total ? notYet(type === 'law' ? 'laws' : 'bills', congress, (c) => hrefWith({ congress: c, from: '', to: '' })) : null;
+  const nothingYet: NotYet | null = before && (from || to || (type && type !== 'law')) ? { ...before, words: 'No bills match these filters.' } : before;
+  // The count line holds its last words while the previous rows are still showing.
+  const line =
+    body === 'list' || body === 'empty'
+      ? billCountLine({ loaded: bills.length, total, offset, law: type === 'law', matches: needle ? shown.length : undefined })
+      : '';
+  const [settled, setSettled] = useState(line);
+  if (!stale && settled !== line) setSettled(line);
 
   return {
     congress,
@@ -188,10 +233,10 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
     from,
     to,
     sort,
-    sortConfig: cfg,
     offset,
     limit,
     demoKey,
+    frontPage,
     /** congress.gov's page for this list. */
     siteHref: congressGovList(congress, type),
     q,
@@ -201,15 +246,17 @@ export function useBillsView({ congress, chamber, type, sort: sortParam, offset,
     bills,
     total,
     stale,
-    enrich,
     details,
     shown,
-    counted,
+    rows,
+    countLine: stale ? settled : line,
+    countingText: countingSupportersText(counted, bills.length),
     chips,
-    url,
-    clearHref,
+    moreCount,
+    resetHref,
     body,
-    hrefWith,
+    /** An empty list of the current Congress: what to say and the way to the one before. */
+    notYet: nothingYet,
     pageHref,
     go,
     setChamber,

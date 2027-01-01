@@ -1,206 +1,264 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import userEvent from '@testing-library/user-event';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { renderHookWithStore, renderWithStore, screen, within } from '@congress/test-utils/render';
-import { currentCongress } from '@congress/core/format';
-import { Masthead, Seal, useCongressParam } from './Masthead';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { act, renderWithStore, screen, within } from '@congress/test-utils/render';
+import { SECTIONS } from '@congress/core/sections';
+import { Masthead, MastheadFallback } from './Masthead';
 
 const at = (path: string, query = '') => {
   jest.mocked(usePathname).mockReturnValue(path);
   jest.mocked(useSearchParams).mockReturnValue(new URLSearchParams(query) as ReturnType<typeof useSearchParams>);
 };
-const useTestRouter = () => useRouter() as unknown as { push: jest.Mock };
-
 afterEach(() => {
   at('/');
-  useTestRouter().push.mockClear();
 });
 
-async function pickCongress(user: ReturnType<typeof userEvent.setup>, label: RegExp) {
-  const trigger = screen.getAllByRole('button', { name: /Congress/ })[0];
-  await user.click(trigger);
-  await user.click(await screen.findByRole('option', { name: label }));
-}
-
-describe('Seal / useCongressParam', () => {
-  test('the seal is decorative', () => {
-    const { container } = renderWithStore(<Seal className="size-9" />);
-    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
-    expect(container.querySelector('svg')).toHaveClass('size-9');
-  });
-
-  test('useCongressParam reads ?congress= or falls back to the current Congress', () => {
-    at('/', 'congress=118');
-    expect(renderHookWithStore(() => useCongressParam()).result.current).toBe(118);
-    at('/');
-    expect(renderHookWithStore(() => useCongressParam()).result.current).toBe(currentCongress());
-  });
-});
+const header = () => screen.getByRole('banner');
+const searchLink = () => within(header()).getByRole('link', { name: 'Search' });
+const current = () => [...header().querySelectorAll('[aria-current]')].map((e) => e.textContent);
+const onMasthead = ['focus-visible:outline-on-masthead', 'focus-visible:-outline-offset-3', 'focus-visible:outline-3'];
 
 describe('Masthead', () => {
-  test('links the sections and marks the current one', () => {
-    at('/votes');
-    renderWithStore(<Masthead />);
-    const nav = screen.getAllByRole('navigation', { name: 'Sections' })[0];
-    expect(within(nav).getAllByRole('link')).toHaveLength(6);
-    expect(within(nav).getByRole('link', { name: 'Votes' })).toHaveAttribute('aria-current', 'page');
-    expect(within(nav).getByRole('link', { name: 'Bills' })).not.toHaveAttribute('aria-current');
-  });
-
-  test('the search form carries the Congress along', () => {
-    at('/members', 'congress=118');
-    renderWithStore(<Masthead />);
-    const form = screen.getByRole('search');
-    expect(form).toHaveAttribute('action', '/search');
-    expect(form.querySelector('input[name=congress]')).toHaveValue('118');
-  });
-
-  test('without ?congress= there is no hidden congress field; /search has no masthead search box', () => {
-    at('/members');
-    const { rerender } = renderWithStore(<Masthead />);
-    expect(screen.getByRole('search').querySelector('input[name=congress]')).toBeNull();
-    at('/search');
-    rerender(<Masthead />);
+  test('the wordmark links home; there is no search box, picker, icon or demo pill', () => {
+    renderWithStore(<Masthead />, { config: { demoKey: true } });
+    expect(screen.getByRole('link', { name: 'Congress' })).toHaveAttribute('href', '/');
     expect(screen.queryByRole('search')).toBeNull();
-  });
-
-  test('shows a Demo pill with the demo key only', () => {
-    const { unmount } = renderWithStore(<Masthead />, { config: { demoKey: true } });
-    expect(screen.getByText('Demo')).toBeInTheDocument();
-    unmount();
-    renderWithStore(<Masthead />);
+    expect(screen.queryByRole('button', { name: /Congress/ })).toBeNull();
     expect(screen.queryByText('Demo')).toBeNull();
+    expect(header().querySelector('svg, img')).toBeNull();
   });
 
-  test('picking a Congress on a by-Congress list keeps the tab and drops paging', async () => {
-    at('/', 'offset=20&chamber=house');
+  test('seven items in order: the sections, then Search', () => {
+    renderWithStore(<Masthead />);
+    const items = within(header()).getAllByRole('link').slice(1);
+    expect(items.map((l) => l.textContent)).toEqual([...SECTIONS.map((s) => s.name), 'Search']);
+    expect(items.map((l) => l.getAttribute('href'))).toEqual([...SECTIONS.map((s) => s.tabs[0].href), '/search']);
+    expect(within(screen.getByRole('navigation', { name: 'Sections' })).getAllByRole('link')).toEqual(items.slice(0, 6));
+  });
+
+  test.each([
+    ['/', ['Bills']],
+    ['/bill/119/hr/1', ['Bills']],
+    ['/members', ['Members']],
+    ['/member/P000197', ['Members']],
+    ['/votes', ['Votes']],
+    ['/vote/senate/119/1/5', ['Votes']],
+    ['/browse/committees', ['Committees']],
+    ['/committee/senate/ssju00', ['Committees']],
+    ['/browse/nominations', ['Senate']],
+    ['/nomination/119/1272-5', ['Senate']],
+    ['/browse/daily-record', ['Record']],
+    ['/crsreport/R47000', ['Record']],
+    ['/search', ['Search']],
+    ['/browse', []],
+  ])('%s marks %j, and nothing else', (path, marked) => {
+    at(path);
+    renderWithStore(<Masthead />);
+    expect(current()).toEqual(marked);
+    for (const link of header().querySelectorAll('[aria-current]')) expect(link).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('Search keeps ?congress= when the address has it', () => {
+    at('/members', 'congress=118&state=OR');
+    const { rerender } = renderWithStore(<Masthead />);
+    expect(searchLink()).toHaveAttribute('href', '/search?congress=118');
+    at('/members');
+    rerender(<Masthead />);
+    expect(searchLink()).toHaveAttribute('href', '/search');
+  });
+
+  // jsdom has no layout: these check the classes that place the phone row.
+  test('under 700px the row is Menu, wordmark and Search, and the sections are hidden', () => {
+    renderWithStore(<Masthead />);
+    const menu = screen.getByRole('button', { name: 'Menu' });
+    expect(menu).toHaveClass('col-start-1', 'row-start-1', 'tablet:hidden');
+    expect(screen.getByRole('link', { name: 'Congress' })).toHaveClass('col-start-2', 'row-start-1');
+    expect(searchLink()).toHaveClass('col-start-3', 'row-start-1');
+    expect(screen.getByRole('navigation', { name: 'Sections' })).toHaveClass('max-tablet:hidden');
+  });
+
+  test('links and Menu are padded to 44px, with an inset on-masthead ring', () => {
+    renderWithStore(<Masthead />);
+    for (const el of [...within(header()).getAllByRole('link'), screen.getByRole('button', { name: 'Menu' })]) expect(el).toHaveClass(...onMasthead);
+    for (const link of within(header()).getAllByRole('link').slice(1)) expect(link).toHaveClass('py-3', 'text-small');
+    expect(screen.getByRole('button', { name: 'Menu' })).toHaveClass('py-3', 'text-small');
+  });
+
+  test('the fallback is hidden from readers and has the same boxes as the masthead', () => {
+    const { container } = renderWithStore(<Masthead />);
+    const real = container.querySelector('header > div')!;
+    const fallback = renderWithStore(<MastheadFallback />).container.firstElementChild!;
+    expect(fallback).toHaveAttribute('aria-hidden', 'true');
+    expect(fallback).toHaveClass('bg-masthead');
+    expect(fallback.firstElementChild).toHaveAttribute('class', real.getAttribute('class'));
+    expect(fallback.querySelector('a, button')).toBeNull();
+    const [mark, line, search] = fallback.firstElementChild!.children;
+    expect(mark).toHaveClass(...screen.getByRole('link', { name: 'Congress' }).className.split(' ').filter((c) => !c.includes('outline')), 'invisible');
+    expect(line).toHaveAttribute('class', real.querySelector('.border-double')!.getAttribute('class'));
+    expect(search).toHaveClass(...searchLink().className.split(' ').filter((c) => !c.includes('outline')), 'invisible');
+  });
+
+});
+
+describe('phone menu', () => {
+  const button = () => screen.getByRole('button', { name: /^(Menu|Close)$/ });
+  const menu = () => screen.queryByRole('navigation', { name: 'Menu' });
+  const menuLink = (name: string) => within(menu()!).getByRole('link', { name });
+  async function open() {
+    const user = userEvent.setup();
+    const view = renderWithStore(<Masthead />);
+    await user.click(button());
+    return { user, ...view };
+  }
+
+  test('the button opens and closes it, changes its word, and controls it', async () => {
     const user = userEvent.setup();
     renderWithStore(<Masthead />);
-    await pickCongress(user, /118th/);
-    expect(useTestRouter().push).toHaveBeenCalledWith('/?chamber=house&congress=118');
+    const toggle = button();
+    const controlled = () => document.getElementById(toggle.getAttribute('aria-controls')!)!;
+    expect(toggle).toHaveTextContent('Menu');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(controlled()).not.toBeVisible();
+    expect(menu()).toBeNull();
+    await user.click(toggle);
+    expect(toggle).toHaveTextContent('Close');
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(menu()).toBe(controlled());
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(menu()).toBeNull();
   });
 
-  test('picking the current Congress clears the param', async () => {
-    at('/', 'congress=118');
+  test.each(['{Enter}', ' '])('the key %j opens and closes it', async (key) => {
     const user = userEvent.setup();
     renderWithStore(<Masthead />);
-    await pickCongress(user, new RegExp(`^${currentCongress()}`));
-    expect(useTestRouter().push).toHaveBeenCalledWith('/');
+    button().focus();
+    await user.keyboard(key);
+    expect(button()).toHaveAttribute('aria-expanded', 'true');
+    await user.keyboard(key);
+    expect(button()).toHaveAttribute('aria-expanded', 'false');
   });
 
-  test('picking a Congress on /search stays on /search', async () => {
-    at('/search', 'q=hr+1');
+  test('the six sections, then All collections, under the rule, with inset rings', async () => {
+    await open();
+    const links = within(menu()!).getAllByRole('link');
+    expect(links.map((l) => l.textContent)).toEqual([...SECTIONS.map((s) => s.name), 'All collections']);
+    expect(links.map((l) => l.getAttribute('href'))).toEqual([...SECTIONS.map((s) => s.tabs[0].href), '/browse']);
+    for (const link of links) {
+      expect(link).toHaveClass(...onMasthead, 'py-3', 'block');
+      expect(link.parentElement).toHaveClass('border-t', 'border-band');
+    }
+    expect(menu()).toHaveClass('row-start-3', 'tablet:hidden');
+    expect(menu()!.querySelector('svg, img')).toBeNull();
+  });
+
+  test.each([
+    ['/votes', ['Votes']],
+    ['/bill/119/hr/1', ['Bills']],
+    ['/browse/treaties', ['Senate']],
+    ['/browse', ['All collections']],
+    ['/search', []],
+  ])('on %s it marks %j in bold', async (path, marked) => {
+    at(path);
+    await open();
+    const current = within(menu()!)
+      .getAllByRole('link')
+      .filter((l) => l.getAttribute('aria-current') === 'page');
+    expect(current.map((l) => l.textContent)).toEqual(marked);
+    for (const link of current) expect(link).toHaveClass('aria-[current]:font-bold');
+  });
+
+  test('Escape closes it and returns focus to the button, also from past the menu', async () => {
     const user = userEvent.setup();
-    renderWithStore(<Masthead />);
-    await pickCongress(user, /117th/);
-    expect(useTestRouter().push).toHaveBeenCalledWith('/search?q=hr+1&congress=117');
+    renderWithStore(
+      <>
+        <Masthead />
+        <button type="button">After</button>
+      </>,
+    );
+    await user.click(button());
+    await user.tab();
+    await user.keyboard('{Escape}');
+    expect(menu()).toBeNull();
+    expect(button()).toHaveFocus();
+    await user.click(button());
+    const after = screen.getByRole('button', { name: 'After' });
+    // Nothing traps focus: tabbing runs out of the menu, which stays open.
+    for (let i = 0; i < 30 && document.activeElement !== after; i++) await user.tab();
+    expect(after).toHaveFocus();
+    expect(menu()).not.toBeNull();
+    await user.keyboard('a');
+    expect(menu()).not.toBeNull();
+    await user.keyboard('{Escape}');
+    expect(menu()).toBeNull();
+    expect(button()).toHaveFocus();
   });
 
-  test('picking a Congress elsewhere goes to the first by-Congress list of the section', async () => {
-    at('/bill/119/hr/1');
+  test('a click outside it leaves it open', async () => {
     const user = userEvent.setup();
-    const first = renderWithStore(<Masthead />);
-    await pickCongress(user, /117th/);
-    expect(useTestRouter().push).toHaveBeenCalledWith(expect.stringContaining('congress=117'));
-    useTestRouter().push.mockClear();
-    first.unmount();
-    at('/nowhere');
-    renderWithStore(<Masthead />);
-    await pickCongress(user, /116th/);
-    expect(useTestRouter().push).toHaveBeenCalledWith(expect.stringContaining('congress=116'));
+    renderWithStore(
+      <>
+        <Masthead />
+        <p>page</p>
+      </>,
+    );
+    await user.click(button());
+    await user.click(screen.getByText('page'));
+    expect(menu()).not.toBeNull();
   });
 
-  describe('filter events from the Congress picker', () => {
-    const current = currentCongress();
-    const earlier = new RegExp(`^${current - 2}(st|nd|rd|th)`);
-    const sent = (list: string) => [['filter', { list, name: 'congress' }]];
-
-    test.each([
-      ['/', '', 'bills'],
-      ['/members', '', 'members'],
-      ['/votes', '', 'votes'],
-      ['/votes', 'chamber=house', 'votes'],
-      ['/votes', 'chamber=senate', 'votes'],
-      ['/browse/nominations', '', 'nominations'],
-      ['/search', 'q=hr+1', 'search'],
-      [`/bill/${current - 2}/hr/1`, '', 'bills'],
-      ['/committee/house/hsju00', '', 'committees'],
-      [`/fingerprint/${current}`, '', 'members'],
-      ['/browse', '', 'bills'],
-    ])('on %s?%s the list is %s', async (path, query, list) => {
-      at(path, query);
-      const user = userEvent.setup();
-      const { track } = renderWithStore(<Masthead />);
-      await pickCongress(user, earlier);
-      expect(track.mock.calls).toEqual(sent(list));
-      expect(track.mock.invocationCallOrder[0]!).toBeLessThan(useTestRouter().push.mock.invocationCallOrder[0]!);
-    });
-
-    test('the phone menu picker sends it too', async () => {
-      at('/members');
-      const user = userEvent.setup();
-      const { track } = renderWithStore(<Masthead />);
-      await user.click(screen.getByRole('button', { name: 'Open menu' }));
-      const dialog = await screen.findByRole('dialog', { name: 'Menu' });
-      await user.click(within(dialog).getByRole('button', { name: /Congress/ }));
-      await user.click(await screen.findByRole('option', { name: earlier }));
-      expect(track.mock.calls).toEqual(sent('members'));
-    });
-
-    test('picking the Congress already shown sends nothing', async () => {
-      at('/bill/117/hr/1');
-      const user = userEvent.setup();
-      const { track } = renderWithStore(<Masthead />);
-      await pickCongress(user, new RegExp(`^${current}(st|nd|rd|th)`));
-      expect(track).not.toHaveBeenCalled();
-      expect(useTestRouter().push).not.toHaveBeenCalled();
-    });
+  test.each([
+    ['a menu link', () => menuLink('Members')],
+    ['the link to the current page', () => menuLink('Votes')],
+    ['All collections', () => menuLink('All collections')],
+    ['the wordmark', () => screen.getByRole('link', { name: 'Congress' })],
+    ['Search', () => searchLink()],
+  ])('%s closes it', async (_, link) => {
+    at('/votes');
+    const { user } = await open();
+    await user.click(link());
+    expect(menu()).toBeNull();
   });
 
-  describe('phone menu', () => {
-    test('opens with the current section expanded, links close it, Escape closes it', async () => {
-      at('/votes');
-      const user = userEvent.setup();
-      renderWithStore(<Masthead />);
-      await user.click(screen.getByRole('button', { name: 'Open menu' }));
-      const dialog = await screen.findByRole('dialog', { name: 'Menu' });
-      expect(within(dialog).getByRole('button', { name: 'Votes lists' })).toHaveAttribute('aria-expanded', 'true');
-      expect(within(dialog).getByRole('link', { name: 'All collections' })).toHaveAttribute('href', '/browse');
-      await user.click(within(dialog).getByRole('link', { name: 'All collections' }));
-      expect(screen.queryByRole('dialog')).toBeNull();
+  test.each([
+    ['page', '/members', ''],
+    ['address', '/', 'chamber=house'],
+  ])('a change of %s closes it, and coming back does not reopen it', async (_, path, query) => {
+    const { rerender } = await open();
+    at(path, query);
+    rerender(<Masthead />);
+    expect(menu()).toBeNull();
+    at('/');
+    rerender(<Masthead />);
+    expect(menu()).toBeNull();
+    expect(button()).toHaveTextContent('Menu');
+  });
 
-      await user.click(screen.getByRole('button', { name: 'Open menu' }));
-      await screen.findByRole('dialog');
-      await user.keyboard('{Escape}');
-      expect(screen.queryByRole('dialog')).toBeNull();
-    });
-
-    test('expands and collapses sections; single-tab sections have no toggle', async () => {
-      at('/nowhere');
-      const user = userEvent.setup();
-      renderWithStore(<Masthead />);
-      await user.click(screen.getByRole('button', { name: 'Open menu' }));
-      const dialog = await screen.findByRole('dialog');
-      const toggle = within(dialog).getByRole('button', { name: 'Bills lists' });
-      expect(toggle).toHaveAttribute('aria-expanded', 'false');
-      await user.click(toggle);
-      expect(toggle).toHaveAttribute('aria-expanded', 'true');
-      await user.click(toggle);
-      expect(toggle).toHaveAttribute('aria-expanded', 'false');
-      expect(within(dialog).queryByRole('button', { name: 'Members lists' })).toBeNull();
-    });
-
-    test('the close and search buttons close the menu', async () => {
-      at('/votes');
-      const user = userEvent.setup();
-      renderWithStore(<Masthead />);
-      await user.click(screen.getByRole('button', { name: 'Open menu' }));
-      await user.click(await screen.findByRole('button', { name: 'Close menu' }));
-      expect(screen.queryByRole('dialog')).toBeNull();
-      await user.click(screen.getByRole('button', { name: 'Open menu' }));
-      const dialog = await screen.findByRole('dialog');
-      await user.click(within(dialog).getByRole('link', { name: 'Search' }));
-      expect(screen.queryByRole('dialog')).toBeNull();
-    });
+  test('growing to 700px closes it, and shrinking back leaves it closed', async () => {
+    let wide = false;
+    const listeners = new Set<() => void>();
+    const query = {
+      get matches() {
+        return wide;
+      },
+      addEventListener: (_: string, l: () => void) => listeners.add(l),
+      removeEventListener: (_: string, l: () => void) => listeners.delete(l),
+    };
+    const matchMedia = jest.spyOn(window, 'matchMedia').mockReturnValue(query as unknown as MediaQueryList);
+    const resize = (to: boolean) => {
+      wide = to;
+      act(() => listeners.forEach((l) => l()));
+    };
+    await open();
+    expect(matchMedia).toHaveBeenCalledWith('(min-width: 43.75rem)');
+    resize(false);
+    expect(menu()).not.toBeNull();
+    resize(true);
+    expect(menu()).toBeNull();
+    expect(listeners.size).toBe(0);
+    resize(false);
+    expect(menu()).toBeNull();
+    matchMedia.mockRestore();
   });
 });

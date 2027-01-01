@@ -28,7 +28,7 @@ export function Providers({ config, analytics, children }: { config: ConfigState
   const [umami] = useState(() => (analytics ? { ...analytics, tracker: createTracker() } : undefined));
   const track = umami?.tracker.track ?? ignore;
   const [store] = useState(() => makeStore({ config }, umami?.tracker.track));
-  // @congress/ui links (LinkButton, Pagination) and the @congress/core view-models
+  // @congress/ui links (LinkButton, Pager) and the @congress/core view-models
   // navigate client-side through Next's router.
   const router = useRouter();
   const navigator = useMemo<Navigator>(() => ({ push: (href, opts) => router.push(href, opts), replace: (href, opts) => router.replace(href, opts) }), [router]);

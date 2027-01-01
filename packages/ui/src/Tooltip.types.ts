@@ -6,7 +6,7 @@ export type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right';
 
 export type TooltipCommonProps = {
   content: ReactNode;
-  /** The control it describes (a Button, ToggleButton or LinkButton). */
+  /** The control it describes (a Button or LinkButton). */
   children: ReactElement;
   placement?: TooltipPlacement;
   /** Web: hover delay in ms. Native: how long a press must last. */

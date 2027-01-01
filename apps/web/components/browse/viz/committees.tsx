@@ -1,77 +1,92 @@
 'use client';
 
-import Link from 'next/link';
 import type * as G from '@congress/api/generated';
-import type { CalMeeting } from '@congress/core/charts/browse';
-import { meetingLine, useMeetingsViz } from '@congress/core/browse/viz';
-import { CalendarHeatmap } from '../../charts/viz';
-import { Button, Tooltip } from '@congress/ui';
+import { useTrack } from '@congress/core/analytics';
+import { useMeetingsViz } from '@congress/core/browse/viz';
+import { meetingCalendarTable } from '@congress/core/charts/browse';
+import { Button, ErrorBox as ErrorMessage, MeetingCalendar, Tooltip, type ListRecord } from '@congress/ui';
+import { DataTableToggle } from '../../charts/core';
 import { Loading } from '../../ui';
-import { MeetingStatusPill } from '../common';
-import { ChartCard, KeyRequired } from '../../page';
-import { type VizProps } from './shared';
+import { KeyRequired } from '../../page';
+import { MeetingRow } from '../layouts';
+import { Held } from '../../keepFocus';
+import { ChartSection, type VizProps } from './shared';
 
-// ---------- committee meetings: calendar heatmap ----------
+// ---------- committee meetings: calendar ----------
 
 type MeetingItem = NonNullable<G.GetCommitteeMeetingsByCongressApiResponse['committeeMeetings']>[number];
 type MeetingDetail = G.GetCommitteeMeetingByCongressChamberAndEventIdApiResponse;
-function MeetingLi({ m }: { m: CalMeeting }) {
-  const l = meetingLine(m);
+
+function Meetings({ heading, records, empty }: { heading: string; records: ListRecord[]; empty?: string }) {
   return (
-    <li className="grid items-baseline gap-x-4 gap-y-0.5 border-t border-line py-2.5 text-control first:border-t-0 md:grid-cols-[150px_minmax(0,1fr)_auto]">
-      <span className="num text-small text-muted">{l.when}</span>
-      <span className="flex min-w-0 flex-col gap-0.5">
-        <Link href={l.href} className="inline-flex min-h-11 items-center md:min-h-0">
-          {l.title}
-        </Link>
-        <span className="text-small text-muted">{l.sub}</span>
-      </span>
-      <span>{l.status && <MeetingStatusPill s={l.status} />}</span>
-    </li>
+    <div className="flex flex-col gap-2">
+      <h3 className="m-0 font-serif text-panel">{heading}</h3>
+      {records.length ? (
+        <ul className="m-0 list-none border-b border-line p-0">
+          {records.map((r) => (
+            <MeetingRow key={r.key} record={r} />
+          ))}
+        </ul>
+      ) : (
+        <p className="m-0 text-muted">{empty}</p>
+      )}
+    </div>
   );
 }
 
-export function MeetingsViz({ congress, sub, details }: VizProps<MeetingItem, MeetingDetail>) {
-  const v = useMeetingsViz({ congress, sub, details });
+export function MeetingsViz({ congress, sub, items, details }: VizProps<MeetingItem, MeetingDetail>) {
+  const v = useMeetingsViz({ congress, sub, items, details });
+  const track = useTrack();
+  // Its days are buttons, not SceneSvg's marks, so this sends the chart event itself.
+  const pick = (day: Parameters<typeof v.setPicked>[0]) => {
+    track('chart', { chart: 'meeting-calendar', action: 'open' });
+    v.setPicked(day);
+  };
+  const cal = { strips: v.strips, start: v.start, weeks: v.weeks, today: v.today };
+  // No count before the first meeting arrives: "0 meetings loaded" would read as a result.
   return (
-    <ChartCard hideable title={v.title} blurb={v.blurb}>
+    <ChartSection hideable title={v.title} blurb={v.blurb} status={!v.demoKey && v.strips.length > 0 && v.count}>
       {v.demoKey ? (
         <KeyRequired />
       ) : (
-        <>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="num text-small text-muted">{v.count}</span>
-            {v.canFill && (
-              <Tooltip content={v.fillHint}>
-                <Button variant="primary" isDisabled={v.filling} onPress={v.fillIn} className="ml-auto">
-                  {v.fillLabel}
-                </Button>
-              </Tooltip>
-            )}
-          </div>
-          {v.upcoming.length > 0 && (
-            <div className="flex flex-col gap-1">
-              <h3 className="font-sans text-label tracking-caps text-muted uppercase">Coming up</h3>
-              <ul className="m-0 list-none p-0">
-                {v.upcoming.map((m) => (
-                  <MeetingLi key={m.href} m={m} />
-                ))}
-              </ul>
-            </div>
+        // the section's own gap between the button, "Coming up" and the calendar
+        // The fill button and "Try again" go once the meetings are in.
+        <Held className="gap-5">
+          {(keep) => (
+            <>
+              {v.fillError && <ErrorMessage action={<Button onPress={keep(v.fillIn)}>Try again</Button>}>{v.fillError.message}</ErrorMessage>}
+              {v.canFill && !v.fillError && (
+                <Tooltip content={v.fillHint}>
+                  <Button variant="primary" isDisabled={v.filling} onPress={keep(v.fillIn)} className="self-start">
+                    {v.fillLabel}
+                  </Button>
+                </Tooltip>
+              )}
+              {/* always there, so what appears in them is read out */}
+              <span role="status" className="sr-only">
+                {v.announce}
+              </span>
+              <span role="status" className="sr-only">
+                {v.pickedAnnounce}
+              </span>
+              {v.waiting ? (
+                <Loading msg="Waiting for meeting details…" />
+              ) : !v.strips.length ? (
+                <p className="m-0 text-muted">{v.none}</p>
+              ) : (
+                <>
+                  <Meetings heading="Coming up" records={v.upcoming} empty={v.noneUpcoming} />
+                  <div>
+                    <MeetingCalendar {...cal} selected={v.picked} onSelect={pick} />
+                    <DataTableToggle name="meeting-calendar" table={() => meetingCalendarTable(cal)} />
+                  </div>
+                  {v.picked && <Meetings heading={v.pickedTitle} records={v.pickedList} />}
+                </>
+              )}
+            </>
           )}
-          {v.strips.length ? <CalendarHeatmap strips={v.strips} start={v.start} weeks={v.weeks} today={v.today} onPick={v.setPicked} /> : <Loading msg="Waiting for meeting details…" />}
-          {v.picked && (
-            <div className="flex flex-col gap-1">
-              <h3 className="font-sans text-heading">{v.pickedTitle}</h3>
-              <ul className="m-0 list-none p-0">
-                {v.pickedList.map((m) => (
-                  <MeetingLi key={m.href} m={m} />
-                ))}
-              </ul>
-            </div>
-          )}
-        </>
+        </Held>
       )}
-    </ChartCard>
+    </ChartSection>
   );
 }

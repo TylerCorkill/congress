@@ -130,12 +130,26 @@ describe('createViewFilter', () => {
     expect(filter('event', event)).toBe(event);
   });
 
+  test.each(['Search: my secret | Congress', 'Bills matching “my secret” | Congress'])('the words searched for are taken out of the title %s', (title) => {
+    const filter = createViewFilter();
+    for (const type of ['event', 'identify']) {
+      for (const payload of [{ ...view(`/${type}`), title }, { ...view('/search'), title, name: 'search' }]) {
+        expect(filter(type, payload)).toEqual({ ...payload, title: 'Search | Congress' });
+      }
+    }
+  });
+
+  test('any other title is sent as it is', () => {
+    const page = { ...view('/bill/119/hr/1'), title: 'H.R. 1, 119th Congress | Congress' };
+    expect(createViewFilter()('event', page)).toBe(page);
+  });
+
   test('anything unexpected passes through', () => {
     const filter = createViewFilter();
     const page = view('/a');
     filter('event', page);
     expect(filter('identify', page)).toBe(page);
-    for (const odd of [undefined, null, 'text', {}, { url: 1 }]) {
+    for (const odd of [undefined, null, 'text', {}, { url: 1 }, { title: 1 }]) {
       expect(filter('event', odd)).toBe(odd);
       expect(filter('event', odd)).toBe(odd);
     }

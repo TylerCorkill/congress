@@ -3,14 +3,37 @@
 import { useMemo, useState } from 'react';
 import { getApiOrigin } from '@congress/api/base';
 import { useTrack } from '../analytics';
-import { toError, useAsync, useNow } from '../fetching';
-import { areaName, cut, FIRST_CONGRESS, PASSED, reachOf, stateName, type Fingerprint, type FPItem, type FPPending, type FPScope } from '../fingerprint';
-import { congressesSince, congressFirstYear, currentCongress, ordinal, PARTY_NAME, type PartyKey } from '../format';
+import { readJson, sleep, statusOf, useAsync, useNow } from '../fetching';
+import { areaName, cut, FIRST_CONGRESS, memberListFilling, PASSED, reachOf, stateName, type Fingerprint, type FPItem, type FPPending, type FPScope } from '../fingerprint';
+import { byPartyRows, delegationRows } from '../charts/fingerprint';
+import { congressesSince, congressFirstYear, currentCongress, displayName, label, listDate, ordinal, PAGE_SIZE, PARTY_NAME, plural, STATES, type PartyKey } from '../format';
+import { partyState } from '../memberList';
+import {
+  builtFrom,
+  CHAMBER_OPTIONS,
+  congressOption,
+  fingerprintSections,
+  fingerprintSentence,
+  fingerprintSummary,
+  fingerprintTiles,
+  fingerprintTitle,
+  independentsNote,
+  NO_BILLS,
+  outcomeCounts,
+  PARTY_ADJ,
+  PARTY_OPTIONS,
+  partyLinkLabel,
+  sectionWords,
+  STAGE_PHRASE,
+  stageBars,
+  subjectBars,
+} from '../fingerprintWords';
 import { useNavigator } from '../nav';
 import type { FingerprintParams } from '../routeParams';
-import { withParams } from '../routes';
+import { billHref, memberHref, withParams } from '../routes';
 import { loadFailed, useAppDispatch, useDemoKey } from '../store';
 import type { Crumb } from '../ui';
+import { notYet } from '../newCongress';
 
 // /fingerprint/{congress}?party=&state=&chamber=&area=&offset= (params from
 // parseFingerprintRoute): the legislative fingerprint of a whole Congress, a party, a
@@ -24,24 +47,6 @@ export type { FingerprintParams } from '../routeParams';
 // (they're keyed on it), and the payload is a few MB.
 const loaded = new Map<number, { data: Fingerprint; at: number }>();
 
-const sleep = (ms: number, signal?: AbortSignal) =>
-  new Promise<void>((resolve, reject) => {
-    const t = setTimeout(resolve, ms);
-    signal?.addEventListener('abort', () => (clearTimeout(t), reject(Object.assign(new Error('Aborted'), { name: 'AbortError' }))), { once: true });
-  });
-
-// A reply's JSON. A failure to read it keeps the reply's HTTP status, as a refusal does.
-const readJson = <T,>(res: Response) =>
-  res.json().then(
-    (body) => body as T,
-    (e: unknown) => {
-      throw Object.assign(toError(e), { status: res.status });
-    },
-  );
-
-// The status for the `load-error` event: what a failed load above put on its error.
-const statusOf = (e: unknown) => (typeof e === 'object' && e !== null && 'status' in e && typeof e.status === 'number' ? e.status : 'network');
-
 // Load a Congress's aggregate from the web app's /api/fingerprint/{c}, polling while the
 // server builds it (onProgress gets each 202). fresh asks the server to rebuild it from
 // fresh upstream data.
@@ -51,26 +56,21 @@ export async function loadFingerprint(
 ): Promise<{ data: Fingerprint; at: number }> {
   const hit = loaded.get(congress);
   if (hit && !fresh) return hit;
-  for (let first = true; ; first = false) {
-    // No cache: 'no-store' here: browsers then send Cache-Control: no-cache. The route
-    // answers no-store anyway, and rebuilds only on ?fresh=1.
-    const res = await fetch(`${getApiOrigin()}/api/fingerprint/${congress}${fresh && first ? '?fresh=1' : ''}`, { signal });
-    if (res.status === 202) {
-      onProgress?.(await readJson<FPPending>(res));
-      await sleep(2000, signal);
-      continue;
-    }
-    if (!res.ok) {
-      const body = (await res.json().catch(() => ({}))) as { error?: string };
-      throw Object.assign(new Error(body.error || `Request failed (${res.status})`), { status: res.status });
-    }
-    const out = { data: await readJson<Fingerprint>(res), at: Number(res.headers.get('X-Fetched-At')) || Date.now() };
-    loaded.set(congress, out);
-    return out;
+  // No cache: 'no-store' here: browsers then send Cache-Control: no-cache. The route
+  // answers no-store anyway, and rebuilds only on ?fresh=1.
+  const ask = (query = '') => fetch(`${getApiOrigin()}/api/fingerprint/${congress}${query}`, { signal });
+  let res = await ask(fresh ? '?fresh=1' : '');
+  while (res.status === 202) {
+    onProgress?.(await readJson<FPPending>(res));
+    await sleep(2000, signal);
+    res = await ask();
   }
+  const out = { data: await readJson<Fingerprint>(res), at: Number(res.headers.get('X-Fetched-At')) || Date.now() };
+  loaded.set(congress, out);
+  return out;
 }
 
-export const PARTY_ADJ: Record<PartyKey, string> = { D: 'Democratic', R: 'Republican', I: 'Independent' };
+export { PARTY_ADJ } from '../fingerprintWords';
 const pct = (n: number, d: number) => `${d ? Math.round((n / d) * 1000) / 10 : 0}%`;
 
 type ScopeHref = Partial<FPScope & { congress: number; area: string; offset: number }>;
@@ -83,10 +83,12 @@ export function useFingerprintView({ congress, scope, area, offset }: Fingerprin
   const now = useNow();
   const { party, state, chamber } = scope;
   const [run, setRun] = useState({ n: 0, fresh: false });
-  const [progress, setProgress] = useState<FPPending | null>(null);
+  const [heard, setHeard] = useState<{ of: number; progress: FPPending } | null>(null);
+  // Progress is a Congress's own: the view stays when the Congress is changed.
+  const progress = heard?.of === congress ? heard.progress : null;
   const q = useAsync(
     (signal) =>
-      loadFingerprint(congress, { fresh: run.fresh, signal, onProgress: setProgress }).catch((e: unknown) => {
+      loadFingerprint(congress, { fresh: run.fresh, signal, onProgress: (p) => setHeard({ of: congress, progress: p }) }).catch((e: unknown) => {
         // This load bypasses the store: report it there. Leaving it midway isn't a failure.
         if (!signal.aborted) dispatch(loadFailed({ endpoint: 'fingerprint', status: statusOf(e) }));
         throw e;
@@ -114,7 +116,7 @@ export function useFingerprintView({ congress, scope, area, offset }: Fingerprin
     const congressBills = cut(fp, { party: '', state: '', chamber }).bills;
     const items: FPItem[] = bills.map((b) => ({ area: areaName(fp, b), stage: b.stage, introduced: b.introduced, party: fp.members[b.member].party }));
     return { members, bills, congressBills, items };
-  }, [fp, scope]); // eslint-disable-line react-hooks/exhaustive-deps -- scope is fixed for this view (keyed)
+  }, [fp, scope]); // eslint-disable-line react-hooks/exhaustive-deps -- chamber is part of scope
 
   // ---------- header ----------
   const cName = `${ordinal(congress)} Congress`;
@@ -186,7 +188,57 @@ export function useFingerprintView({ congress, scope, area, offset }: Fingerprin
           const areaBills = picked
             ? bills.filter((b) => areaName(fp, b) === picked).sort((a, b) => b.introduced.localeCompare(a.introduced) || Number(b.number) - Number(a.number))
             : [];
+
+          // ---------- the page ----------
+          const current = currentCongress();
+          const filling = memberListFilling(fp);
+          const sponsorList = bills.map((b) => fp.members[b.member]!);
+          const totals = { total, congressTotal: congressBills.length, sponsors, served: new Set([...members, ...sponsorList]).size, ...outcomeCounts(items) };
+          const areaHref = (a: string) => href({ area: a, offset: 0 });
+          const partyHref = (p: PartyKey) => href({ party: p, area: '', offset: 0 });
+          const independents = byPartyRows(fp, bills).independents;
+          const counts: Record<PartyKey, number> = { D: 0, R: 0, I: 0 };
+          for (const m of sponsorList) counts[m.party]++;
+          const words = sectionWords(scope, filling);
+
           return {
+            /** The count tiles, and the sentence under them (null with no bills). */
+            tiles: fingerprintTiles(scope, totals),
+            summary: fingerprintSummary(congress, scope, totals, { items, current, filling }),
+            /** The notice for a choice with no bills. */
+            empty: total ? null : NO_BILLS,
+            subjects: subjectBars(items, areaHref, picked),
+            /** "Where they stand". */
+            stages: stageBars(items),
+            /** The chosen subject's bills: its heading, and this page's rows (RecordList's). */
+            list: picked
+              ? {
+                  title: picked,
+                  count: plural(areaBills.length, 'bill'),
+                  total: areaBills.length,
+                  rows: areaBills.slice(offset, offset + PAGE_SIZE).map((b) => {
+                    const m = fp.members[b.member]!;
+                    return {
+                      key: `${b.type}${b.number}`,
+                      number: label(b.type, b.number),
+                      title: b.title,
+                      href: billHref(congress, b.type, b.number),
+                      sponsor: { name: displayName(m.name), href: memberHref(m.bioguideId), letters: partyState(m) },
+                      status: STAGE_PHRASE[b.stage],
+                      date: listDate(b.introduced, now),
+                    };
+                  }),
+                }
+              : null,
+            /** The sections below, in order, and their words. */
+            sections: fingerprintSections(scope),
+            words,
+            /** Bills by their sponsor's party (PartySplit's counts). */
+            partyCounts: counts,
+            partyLinks: (['D', 'R'] as const).map((p) => ({ party: p, label: partyLinkLabel(p), href: partyHref(p) })),
+            independents: { text: independentsNote(independents), link: independents ? { label: partyLinkLabel('I'), href: partyHref('I') } : null },
+            /** A state's members, most bills first; null for the other choices. */
+            delegation: state ? delegationRows(fp, members, bills) : null,
             fp,
             members,
             bills,
@@ -204,7 +256,11 @@ export function useFingerprintView({ congress, scope, area, offset }: Fingerprin
         })()
       : null;
 
+  // Nothing introduced yet: no totals to give, so no zeroes and no empty charts.
+  const nothingYet = fp && !fp.bills.length ? notYet('bills or resolutions', congress, (c) => href({ congress: c, area: '', offset: 0 })) : null;
+
   return {
+    notYet: nothingYet,
     congress,
     scope,
     offset,
@@ -221,15 +277,28 @@ export function useFingerprintView({ congress, scope, area, offset }: Fingerprin
     crumbs,
     head,
     congressOptions,
+    /** The page's title and the sentence under it (the link under them is head.action). */
+    title: fingerprintTitle(congress, scope, currentCongress()),
+    sentence: fingerprintSentence(congress, scope),
+    /** Its four filters' choices; '' is every one. */
+    filters: {
+      congress: congresses.map(congressOption),
+      party: PARTY_OPTIONS,
+      state: [{ id: '', label: 'All states' }, ...Object.entries(STATES).map(([id, name]) => ({ id, label: name }))],
+      chamber: CHAMBER_OPTIONS,
+    },
+    builtFrom,
     scopeLabel: [sName, party ? PARTY_NAME[party] : '', chamberName].filter(Boolean).join(' · ') || 'Whole Congress',
     view: loadedView,
     href,
     go,
+    /** BarList's onSelect: show a subject's bills, or clear them with null. */
+    selectArea: (id: string | null) => nav.push(href({ area: id ?? '', offset: 0 }), { scroll: false }),
     /** Toggle a policy area's bill list. */
     pickArea: (k: string) => nav.push(href({ area: loadedView?.picked === k ? '' : k, offset: 0 }), { scroll: false }),
     retry: () => setRun((r) => ({ n: r.n + 1, fresh: false })),
     rebuild: () => {
-      setProgress(null);
+      setHeard(null);
       setRun((r) => ({ n: r.n + 1, fresh: true }));
     },
   };

@@ -2,6 +2,7 @@ import { describe, expect, jest, test } from '@jest/globals';
 import { Platform, StyleSheet, Text as RNText, useColorScheme } from 'react-native';
 import { fireEvent, render, screen } from '@congress/test-utils/native';
 import { ComboBox, Select } from './Select.native';
+import { FocusRingColor } from './native/ringColor';
 import { colors } from './tokens.generated';
 
 jest.mock('react-native/Libraries/Utilities/useColorScheme', () => ({ __esModule: true, default: jest.fn(() => 'light') }));
@@ -51,17 +52,14 @@ describe('Select trigger', () => {
     expect(screen.getByRole('combobox', { name: 'Element' })).toBeTruthy();
   });
 
-  test('disabled does not open and is dimmed', async () => {
+  test('disabled does not open; dashed and muted, not faded', async () => {
     await render(<Select aria-label="S" isDisabled options={options} value="or" onChange={() => {}} style={{ marginTop: 1 }} />);
     const t = screen.getByRole('combobox');
-    expect(flat(t).opacity).toBe(0.5);
+    expect(flat(t)).toMatchObject({ borderStyle: 'dashed', minHeight: 48 });
+    expect(flat(t).opacity).toBeUndefined();
+    expect(flat(screen.getByText('Oregon')).color).toBe(colors.light.muted);
     await fireEvent.press(t);
     expect(screen.queryByText('Washington')).toBeNull();
-  });
-
-  test('navy tone uses the masthead field', async () => {
-    await render(<Select aria-label="S" tone="navy" options={options} value="or" onChange={() => {}} />);
-    expect(flat(screen.getByRole('combobox')).backgroundColor).toBe(colors.light.navyField);
   });
 
   test('pressed and focused states', async () => {
@@ -69,7 +67,7 @@ describe('Select trigger', () => {
     await hold(screen.getByRole('combobox'));
     expect(flat(screen.getByRole('combobox')).opacity).toBe(0.75);
     await fireEvent(screen.getByRole('combobox'), 'focus');
-    expect(flat(screen.getByRole('combobox')).outlineWidth).toBe(2);
+    expect(flat(screen.getByRole('combobox')).outlineWidth).toBe(3);
     await fireEvent(screen.getByRole('combobox'), 'blur');
   });
 });
@@ -85,6 +83,16 @@ describe('Select sheet', () => {
     expect(screen.getByLabelText('Washington').props.accessibilityState.selected).toBe(false);
     expect(screen.getByLabelText('Idaho').props.accessibilityState.disabled).toBe(true);
     expect(screen.getByRole('header', { name: 'State' })).toBeTruthy();
+  });
+
+  test.each([
+    [30, 'at the selected row', false],
+    [4, 'at the top, so no row is left blank', true],
+  ])('a list of %d opens %s', async (n, _, firstShown) => {
+    const many = Array.from({ length: n }, (__, i) => ({ id: `${i}`, label: `Option ${i}` }));
+    await render(<Select label="Many" options={many} value={`${n - 2}`} onChange={() => {}} />);
+    await fireEvent.press(screen.getByRole('combobox'));
+    expect(screen.queryByText('Option 0') !== null).toBe(firstShown);
   });
 
   test('choosing another option reports and closes', async () => {
@@ -136,13 +144,55 @@ describe('Select sheet', () => {
     await render(<Select label="State" options={options} value="or" onChange={() => {}} />);
     await fireEvent.press(screen.getByRole('combobox'));
     await hold(screen.getByLabelText('Washington'));
-    expect(flat(screen.getByLabelText('Washington')).backgroundColor).toBe(colors.light.surface2);
+    expect(flat(screen.getByLabelText('Washington')).backgroundColor).toBe(colors.light.bg);
   });
 
   test('without a label or aria-label the sheet has an empty title', async () => {
     await render(<Select options={options} value="or" onChange={() => {}} />);
     await fireEvent.press(screen.getByRole('combobox'));
     expect(screen.getByRole('header')).toBeTruthy();
+  });
+});
+
+describe('Select sheet look', () => {
+  test('rows are 44px or more; the selected one is bold with an accent bar and no check mark', async () => {
+    await render(<Select label="State" options={options} value="or" onChange={() => {}} />);
+    await fireEvent.press(screen.getByRole('combobox'));
+    const selected = screen.getByLabelText('Oregon');
+    const other = screen.getByLabelText('Washington');
+    expect(flat(selected).minHeight).toBeGreaterThanOrEqual(44);
+    expect(flat(selected)).toMatchObject({ borderLeftWidth: 3, borderLeftColor: colors.light.accent });
+    expect(flat(other).borderLeftColor).toBe('transparent');
+    // The row holds its label and nothing else.
+    expect(selected.children).toHaveLength(1);
+    expect(flat(selected.children[0] as never).fontFamily).toBe('Karla_700Bold');
+  });
+
+  test('it opens without sliding, square, with a strong top edge and no shadow', async () => {
+    await render(<Select label="State" options={options} value="or" onChange={() => {}} />);
+    await fireEvent.press(screen.getByRole('combobox'));
+    let modal = screen.getByLabelText('Close');
+    while (modal.type !== 'Modal') modal = modal.parent!;
+    expect(modal.props.animationType).toBe('none');
+    const sheet = flat(screen.getByRole('header').parent!.parent!);
+    expect(sheet).toMatchObject({ borderTopWidth: 1, borderTopColor: colors.light.borderStrong, backgroundColor: colors.light.surface });
+    expect(sheet.borderTopLeftRadius).toBeUndefined();
+    expect(sheet.boxShadow).toBeUndefined();
+  });
+
+  test('a focused row has an inset accent outline, whatever rings the trigger', async () => {
+    await render(
+      <FocusRingColor value="#abcdef">
+        <Select label="State" options={options} value="or" onChange={() => {}} />
+      </FocusRingColor>,
+    );
+    await fireEvent(screen.getByRole('combobox'), 'focus');
+    expect(flat(screen.getByRole('combobox')).outlineColor).toBe('#abcdef');
+    await fireEvent.press(screen.getByRole('combobox'));
+    await fireEvent(screen.getByLabelText('Washington'), 'focus');
+    expect(flat(screen.getByLabelText('Washington'))).toMatchObject({ outlineWidth: 3, outlineOffset: -3, outlineColor: colors.light.accent });
+    await fireEvent(screen.getByLabelText('Washington'), 'blur');
+    expect(flat(screen.getByLabelText('Washington')).outlineWidth).toBeUndefined();
   });
 });
 
@@ -159,11 +209,11 @@ describe('Select sheet platforms and schemes', () => {
     }
   });
 
-  test('dark mode outlines the sheet', async () => {
+  test('dark mode uses the dark top edge', async () => {
     scheme.mockReturnValue('dark');
     await render(<Select label="State" options={options} value="or" onChange={() => {}} />);
     await fireEvent.press(screen.getByRole('combobox'));
-    expect(flat(screen.getByRole('header').parent!.parent!)).toMatchObject({ borderWidth: 1, borderColor: colors.dark.border });
+    expect(flat(screen.getByRole('header').parent!.parent!)).toMatchObject({ borderTopWidth: 1, borderTopColor: colors.dark.borderStrong });
     scheme.mockReturnValue('light');
   });
 });
@@ -197,7 +247,7 @@ describe('ComboBox', () => {
     await fireEvent.press(screen.getByRole('combobox'));
     expect(screen.getByLabelText('Filter State').props.placeholder).toBe('Filter');
     await fireEvent(screen.getByLabelText('Filter State'), 'focus');
-    expect(flat(screen.getByLabelText('Filter State')).outlineWidth).toBe(2);
+    expect(flat(screen.getByLabelText('Filter State')).outlineWidth).toBe(3);
     await fireEvent(screen.getByLabelText('Filter State'), 'blur');
     expect(flat(screen.getByLabelText('Filter State')).outlineWidth).toBeUndefined();
   });

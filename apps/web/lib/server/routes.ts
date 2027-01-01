@@ -6,6 +6,7 @@ import { HttpError } from './errors';
 import { FIRST_CONGRESS, fingerprintFor, hasFingerprint } from './fingerprint';
 import { int, serve } from './http';
 import { senateVote, senateVoteList } from './senate';
+import { titleSearch } from './titles';
 
 const search = (req: Request) => new URL(req.url).search;
 
@@ -39,12 +40,22 @@ export const fingerprintGET = (req: Request, congress: string, keepAlive: (p: Pr
     return fingerprintFor(c, parseQuery(search(req)).fresh === '1', keepAlive);
   });
 
+/**
+ * The bills of a Congress whose titles match ?q=, a page at a time (?offset=, ?limit= up to 50):
+ * {congress, total, closest, bills}, or 202 {building, done, total} while the Congress's list is
+ * being read (titles.ts). Only ?fresh=1 reads it again before it expires, and not within half an hour.
+ */
+export const titleSearchGET = (req: Request, congress: string, keepAlive: (p: Promise<unknown>) => void) =>
+  serve(req, async () => titleSearch(int(congress), parseQuery(search(req)), keepAlive));
+
 /** One Senate roll call, parsed from senate.gov XML. Published roll calls never change, so they're cached for 30 days. */
 export const senateVoteGET = (req: Request, p: { congress: string; session: string; roll: string }) =>
   serve(req, async (v) => {
     const [c, s, roll] = [int(p.congress), int(p.session), int(p.roll)];
-    // v2: entries before document/majority were added lack them.
-    return cached(`vote/senate/v2/${c}/${s}/${roll}`, 30 * DAY, false, () => {
+    // v3: earlier entries lack the short question and result, amendment and last names, and count
+    // Guilty and Not Guilty as not voting. v4: v3 could hold an empty roll call for one not yet
+    // taken.
+    return cached(`vote/senate/v4/${c}/${s}/${roll}`, 30 * DAY, false, () => {
       v.upstream();
       return senateVote(c, s, roll);
     });
@@ -54,7 +65,8 @@ export const senateVoteGET = (req: Request, p: { congress: string; session: stri
 export const senateVoteListGET = (req: Request, p: { congress: string; session: string }) =>
   serve(req, async (v) => {
     const [c, s] = [int(p.congress), int(p.session)];
-    return cached(`votes/senate/${c}/${s}`, HOUR, parseQuery(search(req)).fresh === '1', () => {
+    // v2: earlier entries could hold another session's votes (senate.gov's file for a new one).
+    return cached(`votes/senate/v2/${c}/${s}`, HOUR, parseQuery(search(req)).fresh === '1', () => {
       v.upstream();
       return senateVoteList(c, s);
     });

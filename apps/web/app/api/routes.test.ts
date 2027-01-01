@@ -12,6 +12,7 @@ let assetlinks: typeof import('../.well-known/assetlinks.json/route');
 let cg: typeof import('./cg/[...path]/route');
 let config: typeof import('./config/route');
 let fingerprint: typeof import('./fingerprint/[congress]/route');
+let titles: typeof import('./search/bills/[congress]/route');
 let vote: typeof import('./vote/senate/[congress]/[session]/[roll]/route');
 let votes: typeof import('./votes/senate/[congress]/[session]/route');
 beforeAll(async () => {
@@ -20,6 +21,7 @@ beforeAll(async () => {
   cg = await import('./cg/[...path]/route');
   config = await import('./config/route');
   fingerprint = await import('./fingerprint/[congress]/route');
+  titles = await import('./search/bills/[congress]/route');
   vote = await import('./vote/senate/[congress]/[session]/[roll]/route');
   votes = await import('./votes/senate/[congress]/[session]/route');
 });
@@ -50,8 +52,18 @@ describe('route handlers', () => {
     await mockAfter.mock.calls[0][0];
   });
 
+  test('title search hands its build to after()', async () => {
+    mockAfter.mockClear();
+    stubFetch(() => jsonResponse({ bills: [] }));
+    expect(titles.maxDuration).toBe(300);
+    const res = await titles.GET(req('/api/search/bills/119?q=farm'), params({ congress: '119' }));
+    expect(res.status).toBe(202);
+    expect(mockAfter).toHaveBeenCalledWith(expect.any(Promise));
+    await mockAfter.mock.calls[0][0];
+  });
+
   test('Senate vote and list', async () => {
-    const calls = stubFetch(() => new Response('<x/>'));
+    const calls = stubFetch(() => new Response('<roll_call_vote/>'));
     expect((await vote.GET(req('/'), params({ congress: '119', session: '1', roll: '5' }))).status).toBe(200);
     expect((await votes.GET(req('/'), params({ congress: '119', session: '2' }))).status).toBe(200);
     expect(calls.map((c) => c.url)).toEqual([

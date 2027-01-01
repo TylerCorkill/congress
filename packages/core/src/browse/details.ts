@@ -3,11 +3,11 @@
 import { useMemo } from 'react';
 import { allPages, useAsync } from '../fetching';
 import { clip, day, join, legLabel, ordinal, PAGE_SIZE, uniqBy } from '../format';
-import { apiHref, collectionHref, legHref, voteHref } from '../routes';
+import { apiHref, collectionHref, hasHouseVotes, legHref, voteHref } from '../routes';
 import { sectionOfCollection } from '../sections';
 import { useAppDispatch, useDemoKey, type AppDispatch } from '../store';
 import type { Crumb } from '../ui';
-import { tallyByParty, type VoteRef } from '../votes';
+import { partyTotalsOf, tallyByParty, type VoteRef } from '../votes';
 import { useRollCall } from '../views/rollCall';
 import { COLLECTIONS } from './collections';
 import { useRowDetails, type RowConfig } from './rows';
@@ -43,9 +43,10 @@ export function useAll<R extends { pagination?: { count?: number; next?: string 
   deps: unknown[],
   enabled = true,
   maxPages = 8,
+  refresh = 0,
 ) {
   const dispatch = useAppDispatch();
-  return useAsync((signal) => allPages((o, l) => fetchPage(dispatch, o, l), pick, { maxPages, signal }), deps, enabled);
+  return useAsync((signal) => allPages((o, l) => fetchPage(dispatch, o, l), pick, { maxPages, signal }), deps, enabled, refresh);
 }
 
 // One page of a congress.gov sub-list, with its rows' details. Some of these come oldest
@@ -57,12 +58,14 @@ export function useSubList<T, D>({
   oldestFirst,
   offset,
   deps,
+  refresh,
 }: {
   fetchPage: (dispatch: AppDispatch, offset: number, limit: number) => Promise<{ items: T[]; total: number }>;
   cfg: RowConfig<T, D>;
   oldestFirst?: boolean;
   offset: number;
   deps: unknown[];
+  refresh?: number;
 }) {
   const dispatch = useAppDispatch();
   const q = useAsync(async () => {
@@ -71,19 +74,12 @@ export function useSubList<T, D>({
     const limit = Math.max(0, Math.min(PAGE_SIZE, total - offset));
     const items = limit ? [...(await fetchPage(dispatch, Math.max(0, total - offset - limit), limit)).items].reverse() : [];
     return { items, total };
-  }, [...deps, offset]);
+  }, [...deps, offset], true, refresh);
   const items = useMemo(() => q.data?.items || [], [q.data]);
   const details = useRowDetails(items, cfg);
   const total = q.data?.total ?? 0;
-  return { q, items, details, total, pageSize: PAGE_SIZE, paged: total > PAGE_SIZE, pagerLabels: oldestFirst ? (['Newer', 'Older'] as [string, string]) : undefined };
+  return { q, items, details, total, pageSize: PAGE_SIZE, pagerLabels: oldestFirst ? (['Newer', 'Older'] as [string, string]) : undefined };
 }
-
-// Linked-records items for cited roll calls.
-export const voteItems = (refs: VoteRef[], what?: (v: VoteRef) => string) =>
-  refs.map((v) => ({
-    label: join(`${v.chamber === 'Senate' ? 'Record vote' : 'Roll call'} ${v.roll}`, day(v.date), what?.(v)),
-    href: voteHref(v.chamber, v.congress, v.session, v.roll),
-  }));
 
 const PARTY_ORDER = ['R', 'D', 'I'] as const;
 const PARTY_NAME = { D: 'Democrats', R: 'Republicans', I: 'Independents' };
@@ -91,12 +87,18 @@ const PARTY_NAME = { D: 'Democrats', R: 'Republicans', I: 'Independents' };
 /** One segment of a cited roll call's party bar. */
 export type RollCallSegment = { k: string; n: number; party: 'D' | 'R' | 'I' | null; faint: boolean; label: string };
 
+/** Who voted neither way, in a sentence: "1 voted present and 3 did not vote."; '' with no one. */
+export function neitherSentence(present: number, notVoting: number): string {
+  const parts = [present && `${present.toLocaleString('en-US')} voted present`, notVoting && `${notVoting.toLocaleString('en-US')} did not vote`].filter(Boolean);
+  return parts.length ? `${parts.join(' and ')}.` : '';
+}
+
 // One roll call a record cites (#4 NominationDetail "Confirmation vote"): its link, the
 // Yea/Nay totals and a bar of the votes by party (Yea by party, then present or not voting,
 // then Nay). House roll calls cost a congress.gov request; the DEMO_KEY gets just the link.
 export function useCitedRollCall(vref: VoteRef) {
   const skip = useDemoKey() && vref.chamber === 'House';
-  const { data, error, isLoading } = useRollCall(vref, skip);
+  const { data, error, isLoading, refetch } = useRollCall(vref, skip);
   const t = useMemo(() => (data ? tallyByParty(data) : null), [data]);
   const bar: RollCallSegment[] | null =
     t &&
@@ -111,12 +113,17 @@ export function useCitedRollCall(vref: VoteRef) {
     error,
     isLoading,
     tally: t,
+    /** The party table's rows. */
+    parties: data ? partyTotalsOf(data.members) : [],
+    neither: t ? neitherSentence(t.all.Present, t.all['Not Voting']) : '',
+    /** Loads it again; undefined when trying again can't help. */
+    retry: vref.chamber === 'House' && !hasHouseVotes(vref.congress) ? undefined : () => void refetch(),
     bar,
     total: data?.members.length || 1,
     href: voteHref(vref.chamber, vref.congress, vref.session, vref.roll),
     title: `${vref.chamber === 'Senate' ? 'Senate record vote' : 'House roll call'} ${vref.roll}${vref.date ? ` · ${day(vref.date)}` : ''}`,
     /** Why the tally is missing, when it couldn't load. */
-    failure: vref.chamber === 'House' && vref.congress < 115 ? 'The congress.gov API has House roll calls from the 115th Congress (2017) on.' : 'The roll call could not be loaded.',
+    failure: vref.chamber === 'House' && !hasHouseVotes(vref.congress) ? 'The congress.gov API has House roll calls from the 115th Congress (2017) on.' : 'The roll call could not be loaded.',
   };
 }
 
@@ -143,22 +150,31 @@ export const congressCrumb = (colKey: string, congress: number): Crumb => [`${or
 
 type CommitteeRef = { url?: string; name?: string; systemCode?: string; chamber?: string; referralDate?: string; activities?: { name?: string; date?: string }[] };
 export const committeeItems = (list: CommitteeRef[] = []): RecordLink[] =>
-  list.map((c) => ({
-    href: apiHref(c.url),
-    label: c.name || String(c.systemCode || '').toUpperCase(),
-    sub: join(c.chamber, c.referralDate && `referred ${day(c.referralDate)}`, ...(c.activities || []).map((a) => `${a.name} · ${day(a.date)}`)),
-  }));
+  list
+    .map((c) => ({
+      href: apiHref(c.url),
+      label: c.name || String(c.systemCode || '').toUpperCase(),
+      sub: join(c.chamber, c.referralDate && `referred ${day(c.referralDate)}`, ...(c.activities || []).map((a) => `${a.name} · ${day(a.date)}`)),
+    }))
+    // one with no name or code would be an empty row
+    .filter((c) => c.label);
+
+/** What a committee's tab says when the address is past its last record (the tab's key is the noun). */
+export const committeePast = (tab: 'bills' | 'reports' | 'nominations' | 'communications') => `There are no ${tab} on this page.`;
+
+/** A reference is only listed with its number: without one there is nothing to call it or link to. */
+export const hasNumber = (x: { number?: unknown }) => x.number != null && x.number !== '';
 
 type LegRef = { url?: string; congress?: number; type?: string; number?: string | number; title?: string };
 export const legItems = (list: LegRef[] = []): RecordLink[] =>
-  list.map((b) => ({
+  list.filter(hasNumber).map((b) => ({
     href: apiHref(b.url) || legHref(b.congress, b.type, b.number),
     label: legLabel(b.type, b.number),
     sub: join(b.title && clip(b.title, 90), b.congress && `${ordinal(b.congress)} Congress`),
   }));
 
 export const treatyItems = (list: { url?: string; congress?: number; number?: number | string; part?: string }[] = []): RecordLink[] =>
-  list.map((x) => ({ href: apiHref(x.url), label: `Treaty Doc. ${x.congress}-${x.number}${x.part || ''}` }));
+  list.filter((x) => x.congress && hasNumber(x)).map((x) => ({ href: apiHref(x.url), label: `Treaty Doc. ${x.congress}-${x.number}${x.part || ''}` }));
 
 // Text versions come as [{formats: [...]}] or flat [{type, url}].
 export type TextFormat = { url?: string; type?: string; isErrata?: string };

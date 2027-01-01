@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { screen, userEvent, within } from 'storybook/test';
 import { ComboBox, Select, type Option } from './Select';
 
 const meta = {
@@ -9,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'React Aria `Select` and `ComboBox` with a `Popover` + `ListBox`; replace the native `<select>` filters. **Keyboard (Select):** Space, Enter or ↑/↓ open it, typing jumps to a match, Enter selects, Escape closes. **Keyboard (ComboBox):** type to filter, ↓ opens, Enter selects, Escape restores. `\'\'` is a valid option id (an "All" choice).',
+          'React Aria `Select` and `ComboBox` with a `Popover` + `ListBox`. **Keyboard (Select):** Space, Enter or ↑/↓ open it, typing jumps to a match, Enter selects, Escape closes. **Keyboard (ComboBox):** type to filter, ↓ opens, Enter selects, Escape restores. `\'\'` is a valid option id (an "All" choice).',
       },
     },
   },
@@ -69,3 +70,31 @@ function ComboDemo() {
   return <ComboBox label="State" options={states} value={v} onChange={setV} placeholder="Type a state…" className="w-64" />;
 }
 export const Combo: Story = { args, render: () => <ComboDemo /> };
+export const ComboNoMatches: Story = {
+  args,
+  render: () => <ComboDemo />,
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('combobox', { name: /State/ });
+    await userEvent.click(input);
+    await userEvent.clear(input);
+    await userEvent.type(input, 'zz');
+    await screen.findByText('No matches');
+  },
+};
+export const ComboDisabled: Story = { args, render: () => <ComboBox label="State" options={states} value="OR" onChange={() => {}} isDisabled className="w-64" /> };
+
+const long: Option<string>[] = [
+  { id: 'a', label: 'All committees' },
+  { id: 'b', label: 'Committee on Commerce, Science, and Transportation: Subcommittee on Consumer Protection, Technology, and Data Privacy' },
+  { id: 'c', label: 'Committee on the Judiciary', disabled: true },
+];
+export const LongOption: Story = { args, render: () => <SelectDemo label="Committee" options={long} initial="b" /> };
+
+export const OpenList: Story = {
+  args,
+  render: () => <SelectDemo label="Committee" options={long} initial="a" />,
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: /Committee/ }));
+    await screen.findByRole('listbox');
+  },
+};

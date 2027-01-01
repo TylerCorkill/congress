@@ -26,7 +26,15 @@ describe('record hrefs', () => {
     expect(houseVoteHref(119, 1, 5)).toBe('/house-vote/119/1/5');
     expect(senateVoteHref(119, 1, 5)).toBe('/vote/senate/119/1/5');
   });
+  test('a House vote before the 115th Congress is the Clerk\u2019s page, filed by calendar year', () => {
+    expect(houseVoteHref(114, 2, 564)).toBe('https://clerk.house.gov/Votes/2016564');
+    expect(voteHref('House', 114, 1, 5)).toBe('https://clerk.house.gov/Votes/20155');
+    expect(houseVoteHref(115, 1, 5)).toBe('/house-vote/115/1/5');
+    expect(voteHref('Senate', 101, 1, 5)).toBe('/vote/senate/101/1/5');
+  });
+
   test('voteHref picks the chamber', () => {
+
     expect(voteHref('Senate', 119, 1, 5)).toBe('/vote/senate/119/1/5');
     expect(voteHref('senate', 119, 1, 5)).toBe('/vote/senate/119/1/5');
     expect(voteHref('House', 119, 1, 5)).toBe('/house-vote/119/1/5');

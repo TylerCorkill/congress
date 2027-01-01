@@ -1,108 +1,253 @@
-import { afterEach, describe, expect, jest, test } from '@jest/globals';
-import { Dimensions, StyleSheet, type ScaledSize } from 'react-native';
-import { fireEvent, renderWithStore, screen } from '@congress/test-utils/native';
-import { rollCall, voteMember } from '@congress/test-utils/fixtures/senate';
-import { MemberVotes, VoteBreakdown } from './parts';
+import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globals';
+import { AccessibilityInfo, Dimensions, Platform, StyleSheet } from 'react-native';
+import { act, fireEvent, renderWithStore, screen, within } from '@congress/test-utils/native';
+import { houseVote355Members, voteMember } from '@congress/test-utils/fixtures/senate';
+import { crossedSet, type VoteMember } from '@congress/core/votes';
+import { MemberVoteList } from './parts';
 
-afterEach(() => {
+const os = Platform.OS;
+const jestWindow = Dimensions.get('window');
+// Jest's own window is 750 wide, a tablet; most cases here are about a phone.
+const resize = (width: number, fontScale = 1) => act(() => Dimensions.set({ window: { ...jestWindow, width, fontScale } }));
+beforeEach(async () => {
+  await resize(390);
+  jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => {});
+  jest.mocked(AccessibilityInfo.announceForAccessibility).mockClear();
+});
+afterEach(async () => {
   jest.restoreAllMocks();
+  Platform.OS = os;
+  await act(() => Dimensions.set({ window: jestWindow }));
 });
 
-const wide = () => jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1024, height: 768, scale: 2, fontScale: 1 } as ScaledSize);
-const names = (list: string[]) => screen.getAllByText(new RegExp(`^(${list.join('|')})$`)).map((n) => String(n.props.children));
+const member = (name: string, party: string, state: string, vote: VoteMember['vote'], over: Partial<VoteMember> = {}) =>
+  voteMember({ name, lastName: name.split(' ').pop()!, party, state, vote, bioguideId: name, lisId: undefined, ...over });
 
-describe('MemberVotes grouping', () => {
-  const members = [
-    voteMember({ name: 'Zed', party: 'R', state: 'TX', vote: 'No', bioguideId: 'Z1' }),
-    voteMember({ name: 'Adams', party: 'R', state: 'TX', vote: 'Yes', bioguideId: 'A1' }),
-    voteMember({ name: 'Moss', party: 'D', state: 'AK', vote: 'Yes', bioguideId: 'M1' }),
-    voteMember({ name: 'Bell', party: 'D', state: 'ZZ', vote: 'Yes', bioguideId: undefined, lisId: 'S9' }),
-    voteMember({ name: 'Lone', party: 'I', state: 'ZZ', vote: 'Present', bioguideId: undefined, lisId: '' }),
-  ];
-  const all = ['Zed', 'Adams', 'Moss', 'Bell', 'Lone'];
+const small = [
+  member('Nanette Barragán', 'D', 'CA', 'Yes'),
+  member('John Cornyn', 'R', 'TX', 'Yes'),
+  member('Ted Cruz', 'R', 'TX', 'Yes'),
+  member('Rand Paul', 'R', 'KY', 'No', { bioguideId: undefined, lisId: 'S348' }),
+  member('Bernie Sanders', 'I', 'VT', 'Present'),
+  member('No Ids', 'D', 'MA', 'Not Voting', { bioguideId: undefined }),
+];
 
-  const group = async (label: string) => {
-    await fireEvent.press(screen.getByRole('combobox', { name: /Group by/ }));
-    await fireEvent.press(screen.getByText(label));
-  };
+const show = (members: VoteMember[], note?: string) => renderWithStore(<MemberVoteList members={members} note={note} />);
+// Each row is one element labelled "Name (P-ST), vote".
+const rows = () => screen.queryAllByLabelText(/\([DRI](-\w\w)?\), /);
+const names = () => rows().map((r) => String(r.props.accessibilityLabel).split(' (')[0]);
+const line = (text: string) => screen.getByText(text);
+// The Android live region around the result line.
+const region = (text: string) => {
+  let node = line(text).parent;
+  while (node && !node.props.accessibilityLiveRegion) node = node.parent;
+  return node?.props.accessibilityLiveRegion;
+};
+const search = (q: string) => fireEvent.changeText(screen.getByLabelText('Name or state'), q);
+const choose = (label: string) => fireEvent.press(screen.getByRole('radio', { name: label }));
+const groupBy = async (label: string) => {
+  await fireEvent.press(screen.getByRole('combobox', { name: 'Group by' }));
+  await fireEvent.press(screen.getByRole('button', { name: label }));
+};
+const headings = () => screen.queryAllByRole('header').map((h) => [h.props.children].flat().join(''));
+const showAll = () => fireEvent.press(screen.getByRole('button', { name: /^Show all/ }));
 
-  test('by state (the default): states in name order, a state the table does not know under its code, a state\'s members by name', async () => {
-    await renderWithStore(<MemberVotes data={rollCall({ members })} title="How senators voted" />);
-    // Alaska, Texas (Adams before Zed), then the unknown ZZ (Bell before Lone)
-    expect(names(all)).toEqual(['Moss', 'Adams', 'Zed', 'Bell', 'Lone']);
+describe('MemberVoteList', () => {
+  test('everyone by last name; a row is one element, a link only with a Bioguide ID, 44pt tall', async () => {
+    const { navigator } = await show(small, 'a note');
+    expect(names()).toEqual(['Nanette Barragán', 'John Cornyn', 'Ted Cruz', 'No Ids', 'Rand Paul', 'Bernie Sanders']);
+    expect(headings()).toEqual([]);
+    expect(screen.getByLabelText('No Ids (D-MA), Not voting')).toBeTruthy();
+    expect(screen.getByLabelText('Rand Paul (R-KY), No').props.accessible).toBe(true);
+    for (const r of rows()) expect(StyleSheet.flatten(r.props.style).minHeight).toBeGreaterThanOrEqual(44);
+    expect(screen.getAllByTestId('member-row')).toHaveLength(4);
+    await fireEvent.press(screen.getByRole('link', { name: 'Ted Cruz (R-TX), Yes' }));
+    expect(navigator.push).toHaveBeenCalledWith('/member/Ted Cruz', undefined);
+    expect(screen.queryByRole('link', { name: /Rand Paul/ })).toBeNull();
+    expect(line('Showing 6 of 6 members')).toBeTruthy();
+    expect(screen.getByText('a note')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Show all/ })).toBeNull();
   });
 
-  test('by party: each party is a heading; members within it by state, then name', async () => {
-    await renderWithStore(<MemberVotes data={rollCall({ members })} title="How senators voted" />);
-    await group('Group by party');
-    expect(screen.getByLabelText('Democrats')).toBeTruthy();
-    expect(screen.getByLabelText('Republicans')).toBeTruthy();
-    expect(screen.getByLabelText('Independents')).toBeTruthy();
-    // Democrats, Independents, Republicans
-    expect(names(all)).toEqual(['Moss', 'Bell', 'Lone', 'Adams', 'Zed']);
+  test('each vote choice; Present only when someone voted present', async () => {
+    await show(small);
+    expect(screen.getByRole('radio', { name: 'All 6' })).toBeChecked();
+    for (const [choice, expected] of [
+      ['Yes, 3', ['Nanette Barragán', 'John Cornyn', 'Ted Cruz']],
+      ['No, 1', ['Rand Paul']],
+      ['Not voting, 1', ['No Ids']],
+      ['Present, 1', ['Bernie Sanders']],
+      ['Crossed party, 1', [...crossedSet(small)].map((m) => m.name)],
+    ] as const) {
+      await choose(choice);
+      expect(names()).toEqual(expected);
+    }
+    expect(line('1 member matches')).toBeTruthy();
+    await show(small.slice(0, 3));
+    expect(screen.queryByRole('radio', { name: /^Present/ })).toBeNull();
+    expect(screen.getByRole('radio', { name: 'No, 0' })).toBeTruthy();
   });
 
-  test('by vote: Yea before Nay before Present; the same vote by state', async () => {
-    await renderWithStore(<MemberVotes data={rollCall({ members })} title="How senators voted" />);
-    await group('Group by vote');
-    expect(screen.getByLabelText('Yea')).toBeTruthy();
-    expect(screen.getByLabelText('Nay')).toBeTruthy();
-    expect(screen.getByLabelText('Present')).toBeTruthy();
-    // Yea: AK, TX, ZZ; then Nay; then Present
-    expect(names(all)).toEqual(['Moss', 'Adams', 'Bell', 'Zed', 'Lone']);
+  test('with an empty search every choice lists as many as it counts', async () => {
+    await show(houseVote355Members());
+    const labels = ['All 431', 'Yes, 376', 'No, 43', 'Not voting, 12', 'Crossed party, 43'];
+    for (const label of [...labels.slice(1), labels[0]]) {
+      await choose(label);
+      // under 21 matches there is no button
+      if (screen.queryByRole('button', { name: /^Show all/ })) await showAll();
+      expect(rows()).toHaveLength(Number(label.split(' ').pop()));
+    }
+  }, 30000);
+
+  test('a state and its code find the same members; accents are ignored; no match says what to do', async () => {
+    await show(small);
+    await search('Texas');
+    const texas = names();
+    expect(line('2 members match')).toBeTruthy();
+    await search('TX');
+    expect(names()).toEqual(texas);
+    await search('Barragan');
+    expect(names()).toEqual(['Nanette Barragán']);
+    // the counts are for the whole vote
+    expect(screen.getByRole('radio', { name: 'All 6' })).toBeTruthy();
+    await search('zzz');
+    expect(rows()).toHaveLength(0);
+    expect(line('No members match. Try a last name or a state.')).toBeTruthy();
   });
 
-  test('on a tablet each member takes under half the width', async () => {
-    wide();
-    await renderWithStore(<MemberVotes data={rollCall({ members })} title="How senators voted" />);
-    let node = screen.getByText('Moss').parent;
-    while (node && StyleSheet.flatten(node.props.style)?.width === undefined) node = node.parent;
-    expect(StyleSheet.flatten(node!.props.style).width).toBe('47%');
+  test('grouping by state, party and vote', async () => {
+    await show(small);
+    expect(headings()).toEqual([]);
+    await groupBy('State');
+    expect(headings()).toEqual(['California, 1', 'Kentucky, 1', 'Massachusetts, 1', 'Texas, 2', 'Vermont, 1']);
+    await groupBy('Party');
+    expect(headings()).toEqual(['Republicans, 3', 'Democrats, 2', 'Independents, 1']);
+    await groupBy('Vote');
+    expect(headings()).toEqual(['Yes, 3', 'No, 1', 'Present, 1', 'Not voting, 1']);
+  });
+
+  test('the first 20 across groups, then "Show all"; a filter, search or grouping goes back to 20', async () => {
+    await show(houseVote355Members());
+    const expectFirst = () => expect(rows()).toHaveLength(20);
+    expectFirst();
+    expect(line('Showing 20 of 431 members')).toBeTruthy();
+    await showAll();
+    expect(rows()).toHaveLength(431);
+    expect(screen.queryByRole('button', { name: /^Show all/ })).toBeNull();
+    await choose('Yes, 376');
+    expectFirst();
+    expect(line('Showing 20 of 376 members who match')).toBeTruthy();
+    await showAll();
+    await search('texas');
+    expectFirst();
+    await showAll();
+    await groupBy('Party');
+    expectFirst();
+    // the heading counts its whole group
+    expect(headings()).toHaveLength(1);
+    expect(headings()[0]).toMatch(/^Democrats, 1\d\d$/);
+  }, 30000);
+
+  test('a Speaker election shows names, has no vote choice and groups by candidate', async () => {
+    const cast = (name: string, c: string) => member(name, 'R', 'TX', 'Not Voting', { cast: c });
+    await show([cast('A Adams', 'Jeffries'), cast('B Bacon', 'Johnson'), cast('C Baird', 'Johnson')]);
+    expect(screen.queryByRole('radio')).toBeNull();
+    expect(screen.queryByText(/Crossed party/)).toBeNull();
+    expect(screen.getByLabelText('A Adams (R-TX), Jeffries')).toBeTruthy();
+    await groupBy('Vote');
+    expect(headings()).toEqual(['Johnson, 2', 'Jeffries, 1']);
+  });
+
+  test('the result line is a live region, and VoiceOver hears it only when it changes', async () => {
+    Platform.OS = 'ios';
+    await show(small);
+    const announce = jest.mocked(AccessibilityInfo.announceForAccessibility);
+    expect(region('Showing 6 of 6 members')).toBe('polite');
+    expect(announce).not.toHaveBeenCalled();
+    await choose('Yes, 3');
+    expect(announce.mock.calls).toEqual([['3 members match']]);
+    await groupBy('State');
+    expect(announce).toHaveBeenCalledTimes(1);
+    await search('zzz');
+    expect(announce).toHaveBeenLastCalledWith('No members match. Try a last name or a state.');
+  });
+
+  test('on Android the live region does the announcing', async () => {
+    Platform.OS = 'android';
+    await show(small);
+    await choose('Yes, 3');
+    expect(region('3 members match')).toBe('polite');
+    expect(AccessibilityInfo.announceForAccessibility).not.toHaveBeenCalled();
   });
 });
 
-describe('VoteBreakdown', () => {
-  const members = [
-    voteMember({ name: 'Adams', party: 'R', state: 'TX', vote: 'Yes', bioguideId: 'A1' }),
-    voteMember({ name: 'Bell', party: 'D', state: 'ZZ', vote: 'Yes', bioguideId: undefined, lisId: undefined }),
-    voteMember({ name: 'Cole', party: 'D', state: 'OR', vote: 'Yes', bioguideId: undefined, lisId: 'S5' }),
-    voteMember({ name: 'Dunn', party: 'D', state: 'OR', vote: 'No', bioguideId: 'D1' }),
-    voteMember({ name: 'Abel', party: 'D', state: 'OR', vote: 'Yes', bioguideId: 'B1' }),
-  ];
+describe('MemberVoteList on a tablet and with large text', () => {
+  const columns = () => screen.getAllByTestId('member-column');
+  // The names in each column, top to bottom.
+  const byColumn = () =>
+    columns().map((c) => within(c).queryAllByLabelText(/\), /).map((r) => String(r.props.accessibilityLabel).split(' (')[0]));
 
-  test('members with a Bioguide ID link to their page; the others are plain rows with the same label', async () => {
-    const { navigator } = await renderWithStore(<VoteBreakdown data={rollCall({ members })} />);
-    await fireEvent.press(screen.getByLabelText(/^Adams, /));
-    expect(navigator.push).toHaveBeenCalledWith('/member/A1', undefined);
-    expect(screen.getAllByTestId('member-row')).toHaveLength(2);
-    expect(screen.getByLabelText('Bell, D, ZZ: Yes')).toBeTruthy();
-    // a state the table does not know is shown as its code
-    expect(screen.getByText('ZZ')).toBeTruthy();
+  test.each([
+    [390, 1, 20],
+    [700, 2, 40],
+    [820, 2, 40],
+    [1100, 3, 60],
+    [1180, 3, 60],
+  ])('at %ipx: %i columns, the first %i', async (width, count, first) => {
+    await resize(width);
+    await show(houseVote355Members());
+    expect(columns()).toHaveLength(count);
+    expect(rows()).toHaveLength(first);
+    expect(line(`Showing ${first} of 431 members`)).toBeTruthy();
   });
 
-  test('the search matches a state by its full name, and shows nothing for a miss', async () => {
-    await renderWithStore(<VoteBreakdown data={rollCall({ members })} />);
-    await fireEvent.changeText(screen.getByLabelText('Find a member or state'), 'oregon');
-    // two senators of one state: by name
-    expect(names(['Abel', 'Cole'])).toEqual(['Abel', 'Cole']);
-    expect(screen.queryByText('Adams')).toBeNull();
-    await fireEvent.changeText(screen.getByLabelText('Find a member or state'), 'ZZ');
-    expect(screen.getByText('Bell')).toBeTruthy();
-    expect(screen.queryByText('Cole')).toBeNull();
+  test('an uneven number reads down the columns by last name, earlier ones longer, and rebalances', async () => {
+    await resize(820);
+    await show(small.slice(0, 5));
+    expect(byColumn()).toEqual([
+      ['Nanette Barragán', 'John Cornyn', 'Ted Cruz'],
+      ['Rand Paul', 'Bernie Sanders'],
+    ]);
+    await resize(1180);
+    expect(byColumn()).toEqual([['Nanette Barragán', 'John Cornyn'], ['Ted Cruz', 'Rand Paul'], ['Bernie Sanders']]);
   });
 
-  test('on a tablet the rows sit in two columns', async () => {
-    wide();
-    await renderWithStore(<VoteBreakdown data={rollCall({ members })} summary={false} />);
-    let node = screen.getByText('Adams').parent;
-    while (node && StyleSheet.flatten(node.props.style)?.width === undefined) node = node.parent;
-    expect(StyleSheet.flatten(node!.props.style).width).toBe('47%');
+  test('each group has its own columns', async () => {
+    await resize(820);
+    await show(small);
+    await groupBy('Party');
+    expect(columns()).toHaveLength(6);
   });
 
-  test('the summary links to the source when the roll call has one', async () => {
-    await renderWithStore(<VoteBreakdown data={rollCall({ members, source: 'https://www.senate.gov/vote.xml' })} />);
-    expect(screen.getByText(/^Source/)).toBeTruthy();
-    await renderWithStore(<VoteBreakdown data={rollCall({ members, source: '' })} />);
-    expect(screen.queryByText(/^Source/)).toBeNull();
+  test.each([
+    [390, 1, undefined],
+    [820, 1, 'row'],
+    [820, 2, undefined],
+  ])('at %ipx, text scale %d, the controls share a row only with room for it', async (width, scale, direction) => {
+    await resize(width, scale);
+    await renderWithStore(<MemberVoteList members={houseVote355Members()} />);
+    expect(StyleSheet.flatten(screen.getByTestId('member-controls').props.style).flexDirection).toBe(direction);
+  });
+
+  test('a rotation keeps the search text, the choice and the grouping', async () => {
+    await resize(820);
+    await show(small);
+    await choose('Yes, 3');
+    await groupBy('State');
+    await search('tx');
+    for (const width of [1180, 390, 820]) {
+      await resize(width);
+      expect(screen.getByLabelText('Name or state').props.value).toBe('tx');
+      expect(screen.getByRole('radio', { name: 'Yes, 3' })).toBeChecked();
+      expect(headings()).toEqual(['Texas, 2']);
+      expect(names()).toEqual(['John Cornyn', 'Ted Cruz']);
+    }
+  });
+
+  test('large text: one column at any width, the vote under the name', async () => {
+    await resize(1180, 2);
+    await show(small);
+    expect(columns()).toHaveLength(1);
+    for (const label of ['Ted Cruz (R-TX), Yes', 'Rand Paul (R-KY), No']) expect(StyleSheet.flatten(screen.getByLabelText(label).props.style).flexDirection).toBe('column');
   });
 });

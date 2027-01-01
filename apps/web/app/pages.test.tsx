@@ -1,6 +1,7 @@
 // Every app/**/page.tsx: parse the route, render the matching view with the parsed props
 // (the views are mocked to inert components), or call notFound() for an invalid route.
 import { describe, expect, test, jest } from '@jest/globals';
+import { holdDate } from '@congress/test-utils/clock';
 import type { ComponentType, ReactElement } from 'react';
 
 function stubViews(names: string[]) {
@@ -57,6 +58,54 @@ function load(file: string): Page {
 }
 const call = (page: Page, params?: unknown, search?: unknown) => (page as (p: unknown) => Promise<ReactElement>)({ params: Promise.resolve(params), searchParams: Promise.resolve(search ?? {}) });
 
+// What each case's tab says, from its address alone.
+const TITLES: Record<string, string> = {
+  'amendment/[congress]/[type]/[number]': 'S.Amdt. 5, 119th Congress',
+  'bill/[congress]/[type]/[number]': 'H.R. 1, 119th Congress',
+  'bound-congressional-record/[year]/[month]/[day]': 'Bound Congressional Record, May 6, 2024',
+  'committee-meeting/[congress]/[chamber]/[id]': 'House meeting 1234, 119th Congress',
+  'committee-print/[congress]/[chamber]/[jacket]': 'House print 1234, 119th Congress',
+  'committee-report/[congress]/[type]/[number]': 'H. Rept. 119-5',
+  'committee/[chamber]/[code]': 'Senate committee ssju00',
+  'crsreport/[id]': 'CRS report R1234',
+  'daily-congressional-record/[volume]/[issue]': 'Daily Congressional Record, volume 170, issue 12',
+  'fingerprint/[congress]': 'What Democrats work on, 119th Congress',
+  'hearing/[congress]/[chamber]/[jacket]': 'House hearing 1234, 119th Congress',
+  'house-communication/[congress]/[type]/[number]': 'House communication EC 5, 119th Congress',
+  'senate-communication/[congress]/[type]/[number]': 'Senate communication EC 5, 119th Congress',
+  'house-requirement/[number]': 'House reporting requirement 8070',
+  'house-vote/[congress]/[session]/[roll]': 'House vote 5, 119th Congress, 1st session',
+  'member/[id]': 'Member A000360',
+  'nomination/[congress]/[id]': 'Nomination PN1272-5, 119th Congress',
+  'treaty/[congress]/[number]/[[...suffix]]': 'Treaty Doc. 118-5a',
+  'vote/senate/[congress]/[session]/[roll]': 'Senate vote 5, 119th Congress, 1st session',
+  'browse/[key]': 'Nominations',
+  page: 'Bills',
+  'members/page': 'Members',
+  'votes/page': 'Votes',
+  'search/page': 'Search: hr 1',
+  'browse/page': 'All collections',
+};
+
+type Meta = { metadata?: { title: string }; generateMetadata?: (p: unknown) => Promise<{ title: string }> };
+const titleOf = async (file: string, params?: unknown, search?: unknown) => {
+  const path = file === 'page' || file.endsWith('/page') ? file : `${file}/page`;
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const m = require(`./${path}`) as Meta;
+  return m.metadata?.title ?? (await m.generateMetadata!({ params: Promise.resolve(params), searchParams: Promise.resolve(search ?? {}) })).title;
+};
+
+describe('page titles', () => {
+  test.each(cases)('$file is named in the tab', async ({ file, params, search }) => {
+    holdDate();
+    await expect(titleOf(file, params, search)).resolves.toBe(`${TITLES[file]} | Congress`);
+  });
+
+  test.each(cases.filter((c) => c.bad))('$file: a route that does not exist says so', async ({ file, bad }) => {
+    await expect(titleOf(file, bad)).resolves.toBe('Page not found | Congress');
+  });
+});
+
 describe('pages', () => {
   test.each(cases)('$file renders $view', async ({ file, view, params, search }) => {
     const el = await call(load(file), params, search);
@@ -73,9 +122,21 @@ describe('pages', () => {
     expect(Object.keys((el as { props: object }).props)).not.toContain('key');
   });
 
+  test("the bill page passes ?tab= on, outside its key", async () => {
+    const at = (tab?: string) => call(load('bill/[congress]/[type]/[number]'), { congress: '119', type: 'hr', number: '1' }, tab ? { tab } : {});
+    const [plain, text, odd] = await Promise.all([at(), at('text'), at('nonsense')]);
+    expect(text.props).toMatchObject({ tab: 'text' });
+    expect(text.key).toBe(plain.key);
+    expect(odd.props).not.toHaveProperty('tab');
+  });
+
   test('the search page keys on the query', async () => {
     const el = await call(load('search/page'), undefined, { q: 'abc' });
     expect(el.key).toBe('abc');
     expect(el.props).toMatchObject({ q: 'abc' });
+  });
+
+  test('a search naming one record is redirected to it before the page is drawn', async () => {
+    await expect(call(load('search/page'), undefined, { q: '117 hr 3684' })).rejects.toThrow('NEXT_REDIRECT:/bill/117/hr/3684');
   });
 });

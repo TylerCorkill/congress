@@ -10,6 +10,10 @@
   body {
     margin: 0;
   }
+  /* The serif is loaded at 400 only, the sans at 400 and 700: no faked bold. */
+  html {
+    font-synthesis-weight: none;
+  }
   body {
     background: var(--bg);
     color: var(--text);
@@ -31,25 +35,27 @@
   h2,
   h3 {
     margin: 0;
-    font-weight: 600;
+    font-weight: 700;
   }
-  /* h1: the thing a page is about; h2: page sections; h3: card and chart titles */
+  /* h1: the thing a page is about; h2: page sections; h3: panel and chart titles */
   h1,
   h2 {
     font-family: var(--font-serif);
+    font-weight: 400;
   }
   h1 {
-    font-size: var(--text-display);
-    line-height: var(--text-display--line-height);
-    letter-spacing: var(--text-display--letter-spacing);
+    font-size: var(--text-display-sm);
+    line-height: var(--text-display-sm--line-height);
+    letter-spacing: var(--text-display-sm--letter-spacing);
   }
   h2 {
-    font-size: var(--text-title);
-    line-height: var(--text-title--line-height);
+    font-size: var(--text-panel);
+    line-height: var(--text-panel--line-height);
+    letter-spacing: var(--text-panel--letter-spacing);
   }
   h3 {
-    font-size: var(--text-heading);
-    line-height: var(--text-heading--line-height);
+    font-size: var(--text-body-strong);
+    line-height: var(--text-body-strong--line-height);
   }
   code {
     font-family: var(--font-mono);
@@ -59,93 +65,43 @@
      themselves, so these rules skip them. */
   button:not([data-rac]) {
     font: inherit;
-    font-size: var(--text-control);
-    font-weight: 500;
+    font-size: var(--text-small);
+    font-weight: 400;
     cursor: pointer;
     border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--text);
     padding: 7px 14px;
-    border-radius: var(--radius-control);
     display: inline-flex;
     align-items: center;
     gap: 6px;
     white-space: nowrap;
   }
   button:not([data-rac]):hover {
-    background: var(--surface-2);
+    background: var(--bg);
   }
   button:not([data-rac]):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 1px;
+  }
+  /* A link with no ring of its own gets the system's; --focus-ring is set on dark bands.
+     Utilities (the masthead, footer and rows) win over this layer. */
+  a:focus-visible {
+    outline: 3px solid var(--focus-ring, var(--accent));
+    outline-offset: 3px;
   }
 }
 
 /* ---------- reused primitives ---------- */
 @layer components {
 
-  /* bill / record list rows */
-  .bill-item {
-    display: grid;
-    grid-template-columns: 96px 1fr auto;
-    gap: 4px 16px;
-    padding: 14px 16px;
-    border-top: 1px solid var(--border);
-    align-items: start;
-  }
-  .bill-item:first-child {
-    border-top: none;
-  }
-  .bill-item:hover {
-    background: var(--surface-2);
-  }
-  .bill-item.doc-item {
-    grid-template-columns: 150px 1fr auto;
-  }
-  .bill-num {
-    font-weight: 700;
-    font-variant-numeric: tabular-nums lining-nums;
-    color: var(--accent);
-  }
-  .bill-title {
-    font-weight: 500;
-    color: var(--text);
-    display: block;
+  /* Bars and swatches are backgrounds, which forced colors would paint over: keep them. */
+  .legend i,
+  .bar-track,
+  table i {
+    forced-color-adjust: none;
   }
 
-  .person {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    font-size: var(--text-body);
-    color: var(--text);
-  }
-  a.person:hover {
-    text-decoration: none;
-    border-color: var(--accent);
-  }
-  .people {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 8px;
-  }
-
-  /* party breakdown bar + legends */
-  .breakdown {
-    display: flex;
-    height: 12px;
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--surface-2);
-    margin: 8px 0 6px;
-  }
-  .breakdown span {
-    display: block;
-    height: 100%;
-  }
   .legend {
     display: flex;
     gap: 16px;
@@ -157,7 +113,6 @@
     display: inline-block;
     width: 10px;
     height: 10px;
-    border-radius: 3px;
     margin-right: 6px;
     vertical-align: -1px;
   }
@@ -168,37 +123,31 @@
     border-radius: 50%;
   }
 
-  /* roll-call tally */
-  .tally {
-    width: 100%;
-    border-collapse: collapse;
-    font-variant-numeric: tabular-nums lining-nums;
-    margin: 4px 0 14px;
+  /* roll-call seat chart: the legend is centred under the half circle, its swatches sized
+     like the seats */
+  .seat-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
   }
-  .tally th,
-  .tally td {
-    text-align: right;
-    padding: 6px 10px;
-    border-bottom: 1px solid var(--border);
+  .seat-chart .chart {
+    margin-top: 0;
   }
-  .tally th:first-child,
-  .tally td:first-child {
-    text-align: left;
+  .seat-chart .chart-legend {
+    justify-content: center;
+    gap: 8px 20px;
+    margin-top: 0;
+    color: var(--text);
   }
-  .tally th {
-    color: var(--muted);
-    font-weight: 600;
-    font-size: var(--text-label);
-    line-height: var(--text-label--line-height);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-caps);
+  .seat-chart .chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-  .tally tr:last-child td {
-    border-bottom: none;
-    font-weight: 700;
-  }
-  .tally.plain tr:last-child td {
-    font-weight: inherit;
+  .seat-chart .chart-legend i {
+    width: 14px;
+    height: 14px;
+    margin: 0;
   }
 
   .summary {
@@ -237,25 +186,23 @@
     padding: 4px 8px;
     margin-left: -8px;
     color: var(--accent);
-    font-weight: 500;
+    font-weight: 400;
   }
   button.bar-label:hover {
-    background: var(--surface-2);
+    background: var(--bg);
   }
   button.bar-label.active {
-    background: var(--accent-soft);
+    background: var(--scale-2);
   }
   .bar-track {
     display: block;
     height: 12px;
-    background: var(--surface-2);
-    border-radius: 6px;
+    background: var(--bg);
     overflow: hidden;
   }
   .bar-fill {
     display: block;
     height: 100%;
-    border-radius: 6px;
   }
 
   /* hand-written SVG charts */
@@ -267,8 +214,8 @@
   .chart svg {
     display: block;
     overflow: visible;
-    font-size: var(--text-caption);
-    font-weight: 500;
+    font-size: var(--text-chart);
+    font-weight: 400;
     font-variant-numeric: tabular-nums lining-nums;
     touch-action: pan-y;
   }
@@ -293,8 +240,8 @@
   }
   .chart .lbl {
     fill: var(--text);
-    font-size: var(--text-label);
-    font-weight: 600;
+    font-size: var(--text-chart);
+    font-weight: 700;
   }
   .chart .lbl.off {
     fill: var(--muted);
@@ -310,6 +257,10 @@
   .chart .dot {
     stroke: var(--surface);
     stroke-width: 2;
+  }
+  /* a chart on the page background */
+  .on-page .chart .dot {
+    stroke: var(--bg);
   }
   .chart .tickmark {
     stroke: var(--muted);
@@ -348,8 +299,6 @@
     background: var(--surface);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-pop);
     padding: 8px 10px;
     font-size: var(--text-small);
     line-height: var(--text-small--line-height);
@@ -383,13 +332,6 @@
   }
 
   @media (width < 48rem) {
-    .bill-item,
-    .bill-item.doc-item {
-      grid-template-columns: 1fr auto;
-    }
-    .bill-item .bill-num {
-      grid-column: 1 / -1;
-    }
     .bar-rows {
       grid-template-columns: minmax(0, 1fr) minmax(60px, 35%) max-content;
     }

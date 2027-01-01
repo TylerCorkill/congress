@@ -42,9 +42,9 @@ export function parseBillsParams(sp: SearchParams): BillsParams {
 export type MemberChamber = '' | 'house' | 'senate';
 export type MemberParty = '' | 'D' | 'R' | 'I';
 export type MemberStatus = '' | 'current' | 'former' | 'all';
-export type MembersParams = { state: string; chamber: MemberChamber; party: MemberParty; status: MemberStatus; congress: number; offset: number };
+export type MembersParams = { state: string; chamber: MemberChamber; party: MemberParty; status: MemberStatus; q: string; congress: number; offset: number };
 
-// /members?state=&chamber=house|senate&party=D|R|I&current=true|false|all&congress=&offset=
+// /members?state=&chamber=house|senate&party=D|R|I&current=true|false|all&q=&congress=&offset=
 export function parseMembersParams(sp: SearchParams): MembersParams {
   const state = str(sp, 'state').toUpperCase();
   const chamber = str(sp, 'chamber');
@@ -55,6 +55,7 @@ export function parseMembersParams(sp: SearchParams): MembersParams {
     chamber: chamber === 'house' || chamber === 'senate' ? chamber : '',
     party: (['D', 'R', 'I'].includes(party) ? party : '') as MemberParty,
     status: current === 'true' ? 'current' : current === 'false' ? 'former' : current === 'all' ? 'all' : '',
+    q: str(sp, 'q').trim(),
     congress: Math.min(num(sp, 'congress', currentCongress()), currentCongress()),
     offset: num(sp, 'offset'),
   };
@@ -78,7 +79,7 @@ export function parseVotesParams(sp: SearchParams): VotesParams & { key: string 
   return { ...props, offset: num(sp, 'offset'), key: JSON.stringify(props) };
 }
 
-// The Congress a page shows (?congress=, which the masthead picker writes), else the
+// The Congress a page shows (?congress=, which the list's Congress picker writes), else the
 // current one.
 export function parseCongressParam(value: string | null | undefined): number {
   const c = Number(value);
@@ -86,8 +87,13 @@ export function parseCongressParam(value: string | null | undefined): number {
 }
 
 // /search?q=&congress=: "go to a record" (the API has no full-text search). congress is the
-// Congress unqualified numbers are read in.
-export const parseSearchParams = (sp: SearchParams) => ({ q: str(sp, 'q').slice(0, 300), congress: parseCongressParam(str(sp, 'congress')) });
+// Congress unqualified numbers are read in. &show=titles&offset= is the full list of the bills
+// whose titles match (useTitleMatches).
+export const parseSearchParams = (sp: SearchParams): { q: string; congress: number; show?: 'titles'; offset?: number } => ({
+  q: str(sp, 'q').slice(0, 300),
+  congress: parseCongressParam(str(sp, 'congress')),
+  ...(str(sp, 'show') === 'titles' ? { show: 'titles' as const, offset: num(sp, 'offset') } : {}),
+});
 
 export type FingerprintParams = { congress: number; scope: FPScope; area: string; offset: number };
 
@@ -112,18 +118,27 @@ export function parseCollectionRoute(p: PathParams, sp: SearchParams): { colKey:
   const colKey = p1(p, 'key');
   if (!isCollectionKey(colKey)) return null;
   const params = Object.fromEntries(Object.keys(sp).map((k) => [k, str(sp, k)]));
+  // ?offset= goes to congress.gov: a whole number of records, or nothing.
+  const offset = num(sp, 'offset');
+  if (offset) params.offset = String(offset);
+  else delete params.offset;
   return { colKey, params, key: `${colKey}?${new URLSearchParams(params)}` };
 }
 
 // ---------- records ----------
 
-export type BillParams = { congress: number; type: BillType; number: number };
-export function parseBillRoute(p: PathParams): (BillParams & { key: string }) | null {
+export const BILL_TABS = ['actions', 'cosponsors', 'votes', 'amendments', 'summaries', 'text', 'related'] as const;
+export type BillTab = (typeof BILL_TABS)[number];
+/** tab: left out when the address has none or an unknown one; each view has its own default. */
+export type BillParams = { congress: number; type: BillType; number: number; tab?: BillTab };
+// /bill/{congress}/{type}/{number}?tab=. The key leaves the tab out: changing it keeps the page.
+export function parseBillRoute(p: PathParams, sp: SearchParams = {}): (BillParams & { key: string }) | null {
   const congress = Number(p1(p, 'congress'));
   const number = Number(p1(p, 'number'));
   const type = p1(p, 'type').toLowerCase();
   if (!Number.isInteger(congress) || !Number.isInteger(number) || !isBillType(type)) return null;
-  return { congress, type, number, key: `${congress}-${type}-${number}` };
+  const tab = BILL_TABS.find((t) => t === str(sp, 'tab'));
+  return { congress, type, number, ...(tab ? { tab } : {}), key: `${congress}-${type}-${number}` };
 }
 
 export type MemberTab = 'sponsored' | 'cosponsored';
@@ -195,9 +210,13 @@ export function parseCommitteePrintRoute(p: PathParams) {
   return { congress: Number(c), chamber, jacket: Number(j), key: `${c}-${chamber}-${j}` };
 }
 
+// The API serves a meeting of no one chamber at committee-meeting/{c}/nochamber/{id}.
+export type MeetingChamber = CommitteeChamber | 'nochamber';
+
 export function parseCommitteeMeetingRoute(p: PathParams) {
   const [c, id] = [p1(p, 'congress'), p1(p, 'id')];
-  const chamber = committeeChamber(p1(p, 'chamber'));
+  const raw = p1(p, 'chamber');
+  const chamber: MeetingChamber | null = raw.toLowerCase() === 'nochamber' ? 'nochamber' : committeeChamber(raw);
   if (!validId(c, id) || !chamber) return null;
   return { congress: Number(c), chamber, id, key: `${c}-${chamber}-${id}` };
 }

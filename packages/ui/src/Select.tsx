@@ -1,6 +1,6 @@
 'use client';
 
-import type { Key } from 'react';
+import type { Key, ReactNode } from 'react';
 import {
   Button,
   ComboBox as RACComboBox,
@@ -12,9 +12,9 @@ import {
   Select as RACSelect,
   SelectValue,
 } from 'react-aria-components';
-import { Check, ChevronDown } from './icons';
+import { ChevronDown } from './icons';
 import type { Option, PickerProps } from './Select.types';
-import { cx, fieldBox, fieldBoxFor, fieldLabel, fieldLabelFor, focusRing, inputFocus, listItem, popover } from './styles';
+import { cx, fieldBox, fieldLabel, focusRing, focusRingInset, inputFocus, listItem, popover } from './styles';
 
 export type { Option, PickerProps };
 
@@ -23,18 +23,13 @@ const EMPTY = '\u0000';
 const enc = (k: string | null | undefined) => (k == null ? null : k === '' ? EMPTY : k);
 const dec = (k: Key) => (k === EMPTY ? '' : String(k));
 
-function OptionList<K extends string>({ options }: { options: Option<K>[] }) {
+function OptionList<K extends string>({ options, empty }: { options: Option<K>[]; empty?: () => ReactNode }) {
   return (
     <Popover className={popover}>
-      <ListBox items={options.map((o) => ({ ...o, id: enc(o.id)! }))} className="outline-hidden">
+      <ListBox items={options.map((o) => ({ ...o, id: enc(o.id)! }))} className="outline-none" renderEmptyState={empty}>
         {(o) => (
-          <ListBoxItem id={o.id} textValue={o.label} className={listItem}>
-            {({ isSelected }) => (
-              <>
-                <span className="flex-1">{o.label}</span>
-                {isSelected && <Check />}
-              </>
-            )}
+          <ListBoxItem id={o.id} textValue={o.label} data-testid={o.testID} className={listItem}>
+            {o.label}
           </ListBoxItem>
         )}
       </ListBox>
@@ -42,11 +37,14 @@ function OptionList<K extends string>({ options }: { options: Option<K>[] }) {
   );
 }
 
+// The list's row when nothing typed matches.
+const noMatches = () => <div className="flex min-h-11 items-center px-3 py-2 text-body text-muted">No matches</div>;
+
 const disabledKeys = <K extends string>(options: Option<K>[]) => options.filter((o) => o.disabled).map((o) => enc(o.id)!);
 
 // A dropdown of fixed options (Congress, bill type, sort, state). Keyboard: Space, Enter or
 // the arrow keys open it, typing jumps to a matching option, Escape closes.
-export function Select<K extends string>({ label, options, value, onChange, placeholder, isDisabled, className, tone = 'default', 'aria-label': ariaLabel }: PickerProps<K>) {
+export function Select<K extends string>({ label, options, value, onChange, placeholder, isDisabled, className, 'aria-label': ariaLabel }: PickerProps<K>) {
   return (
     <RACSelect
       aria-label={ariaLabel}
@@ -55,12 +53,12 @@ export function Select<K extends string>({ label, options, value, onChange, plac
       disabledKeys={disabledKeys(options)}
       placeholder={placeholder}
       isDisabled={isDisabled}
-      className={cx('flex flex-col gap-1', className)}
+      className={cx('flex flex-col gap-2', className)}
     >
-      {label && <Label className={fieldLabelFor(tone)}>{label}</Label>}
-      <Button className={`${fieldBoxFor(tone)} flex cursor-pointer items-center gap-2 text-left ${focusRing}`}>
-        <SelectValue className={cx('flex-1 truncate', tone === 'navy' ? 'data-placeholder:text-on-navy-muted' : 'data-placeholder:text-muted')} />
-        <ChevronDown className={tone === 'navy' ? 'text-on-navy-muted' : 'text-muted'} />
+      {label && <Label className={fieldLabel}>{label}</Label>}
+      <Button className={`${fieldBox} flex cursor-pointer items-center gap-2 text-left ${focusRing}`}>
+        <SelectValue className="flex-1 truncate data-placeholder:text-muted" />
+        <ChevronDown className="text-muted" />
       </Button>
       <OptionList options={options} />
     </RACSelect>
@@ -68,7 +66,8 @@ export function Select<K extends string>({ label, options, value, onChange, plac
 }
 
 // A select you can type into to filter a long list (states). Keyboard: type to filter,
-// the arrow keys move through matches, Enter picks, Escape restores the selection.
+// the arrow keys move through matches, Enter picks, Escape restores the selection. The list
+// stays open and says "No matches" when nothing does.
 export function ComboBox<K extends string>({ label, options, value, onChange, placeholder, isDisabled, className, 'aria-label': ariaLabel }: PickerProps<K>) {
   return (
     <RACComboBox
@@ -78,16 +77,17 @@ export function ComboBox<K extends string>({ label, options, value, onChange, pl
       disabledKeys={disabledKeys(options)}
       isDisabled={isDisabled}
       menuTrigger="focus"
-      className={cx('flex flex-col gap-1', className)}
+      allowsEmptyCollection
+      className={cx('flex flex-col gap-2', className)}
     >
       {label && <Label className={fieldLabel}>{label}</Label>}
       <div className="relative flex">
-        <Input placeholder={placeholder} className={`${fieldBox} ${inputFocus} w-full pr-9`} />
-        <Button className={`absolute inset-y-0 right-0 flex w-9 cursor-pointer items-center justify-center rounded-r-control border-0 bg-transparent text-muted ${focusRing}`}>
+        <Input placeholder={placeholder} className={`${fieldBox} ${inputFocus} w-full pr-12`} />
+        <Button className={`absolute inset-y-0 right-0 flex w-11 cursor-pointer items-center justify-center border-0 bg-transparent text-muted data-disabled:cursor-default ${focusRingInset}`}>
           <ChevronDown />
         </Button>
       </div>
-      <OptionList options={options} />
+      <OptionList options={options} empty={noMatches} />
     </RACComboBox>
   );
 }

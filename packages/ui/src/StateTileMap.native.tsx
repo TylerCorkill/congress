@@ -1,16 +1,16 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, ScrollView, View, type StyleProp, type ViewStyle, useWindowDimensions } from 'react-native';
+import { STATE_STEPS, stateScale, tileText } from '@congress/core/charts/fingerprint';
 import { useNavigator } from '@congress/core/nav';
-import { inText, Text } from './native/Text';
-import { maxScale, useTheme } from './native/theme';
-import { STEP_RAMP, stepOf, type StateTile, type StateTileMapProps } from './StateTileMap.types';
-import { ramps } from './tokens.generated';
+import { Text, useFocusRing } from './native/Text';
+import { maxScale, useTheme, type Theme } from './native/theme';
+import type { StateTile, StateTileMapProps } from './StateTileMap.types';
 
-// Native StateTileMap (StateTileMap.tsx): the same 12 × 8 tile grid shaded on the blue
-// ramp by rank. Tiles fill the width down to MIN_TILE, then the grid keeps that size and
-// scrolls sideways. A tile with href is a link through the app's Navigator. Each tile reads
-// as its code, the number shown and the label ("OR 41. Oregon: 12 bills per member").
-export { stepOf };
+// Native StateTileMap (StateTileMap.tsx): the same 12 × 8 tile grid and legend. Tiles fill
+// the width down to MIN_TILE, then the grid keeps that size and scrolls sideways. A tile
+// with href is a link through the app's Navigator. With numbers={false} the tiles show only
+// their codes and always fit the width, however small. Each tile reads as its code, the
+// number and the label ("OR 41. Oregon: 12 bills per member").
 export type { StateTile, StateTileMapProps };
 
 const COLS = 12;
@@ -18,21 +18,27 @@ const ROWS = 8;
 const GAP = 4;
 const MIN_TILE = 44;
 const MAX_TILE = 70;
+const CHOSEN = 3;
+// a code or number too wide for its tile shrinks instead of reaching the edges
+const FIT = { numberOfLines: 1, adjustsFontSizeToFit: true } as const;
 
-const shade = (step: number) => {
-  const [bg, fg] = STEP_RAMP[step];
-  return { bg: ramps.blue[bg], fg: fg === 'white' ? ramps.white : ramps.blue[fg] };
+// 0 and no data (step -1): the page's own colour, outside the scale.
+const tone = (t: Theme, step: number) => {
+  if (step < 0) return { bg: t.colors.bg, fg: t.colors.muted };
+  const [bg, fg] = STATE_STEPS[step];
+  return { bg: t.color(bg), fg: t.color(fg) };
 };
 
-export function StateTileMap({ tiles, legend = ['Fewer', 'More'], 'aria-label': ariaLabel, style }: StateTileMapProps & { style?: StyleProp<ViewStyle> }) {
+export function StateTileMap({ tiles, unit, numbers = true, routerOptions, 'aria-label': ariaLabel, style }: StateTileMapProps & { style?: StyleProp<ViewStyle> }) {
   const t = useTheme();
   const nav = useNavigator();
   const [width, setWidth] = useState(0);
-  const sorted = tiles
-    .map((x) => x.value)
-    .filter((v): v is number => v != null)
-    .sort((a, b) => a - b);
-  const size = Math.min(MAX_TILE, Math.max(MIN_TILE, Math.floor((width - GAP * (COLS - 1)) / COLS)));
+  // tiles and the legend's swatches grow with their text, up to the chart text's cap
+  const scale = Math.min(maxScale.chart, Math.max(1, useWindowDimensions().fontScale));
+  const swatch = 14 * scale;
+  const { stepOf, legend } = stateScale(tiles);
+  const fit = Math.floor((width - GAP * (COLS - 1)) / COLS);
+  const size = Math.min(MAX_TILE, numbers ? Math.max(Math.round(MIN_TILE * scale), fit) : fit);
   const gridW = size * COLS + GAP * (COLS - 1);
   const gridH = size * ROWS + GAP * (ROWS - 1);
   return (
@@ -41,63 +47,85 @@ export function StateTileMap({ tiles, legend = ['Fewer', 'More'], 'aria-label': 
         {width > 0 && (
           <ScrollView horizontal scrollEnabled={gridW > width} showsHorizontalScrollIndicator={gridW > width}>
             <View accessibilityLabel={ariaLabel} accessibilityRole="list" style={{ width: gridW, height: gridH }}>
-              {tiles.map((tile) => {
-                const { bg, fg } = tile.value == null ? { bg: t.colors.surface2, fg: t.colors.muted } : shade(stepOf(tile.value, sorted));
-                const shown = tile.value == null ? '—' : (tile.text ?? tile.value.toLocaleString('en-US'));
-                const box: ViewStyle = {
-                  position: 'absolute',
-                  left: (tile.col - 1) * (size + GAP),
-                  top: (tile.row - 1) * (size + GAP),
-                  width: size,
-                  height: size,
-                  borderRadius: t.radii.tag,
-                  backgroundColor: bg,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  borderWidth: tile.current ? 2 : 0,
-                  borderColor: t.colors.text,
-                };
-                const name = `${tile.code} ${tile.value == null ? '' : shown}. ${tile.label}`;
-                const body = (
-                  <>
-                    <Text token="small" weight={700} style={{ color: fg, lineHeight: 16 }} maxFontSizeMultiplier={maxScale.chart}>
-                      {tile.code}
-                    </Text>
-                    <Text token="caption" weight={400} num style={{ color: fg }} maxFontSizeMultiplier={maxScale.chart}>
-                      {shown}
-                    </Text>
-                  </>
-                );
-                return tile.href ? (
-                  <Pressable
-                    key={tile.code}
-                    accessibilityRole="link"
-                    accessibilityLabel={name}
-                    accessibilityState={{ selected: !!tile.current }}
-                    onPress={() => nav.push(tile.href!)}
-                    style={({ pressed }) => [box, pressed && { borderWidth: 2, borderColor: t.colors.text }]}
-                  >
-                    {body}
-                  </Pressable>
-                ) : (
-                  <View key={tile.code} accessible accessibilityLabel={name} style={box}>
-                    {body}
-                  </View>
-                );
-              })}
+              {tiles.map((tile) => (
+                <Tile
+                  key={tile.code}
+                  tile={tile}
+                  size={size}
+                  numbers={numbers}
+                  {...tone(t, tile.value == null ? -1 : stepOf(tile.value))}
+                  onPress={tile.href ? () => nav.push(tile.href!, routerOptions) : undefined}
+                />
+              ))}
             </View>
           </ScrollView>
         )}
       </View>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        {inText(legend[0], { token: 'small', tone: 'muted' })}
-        <View style={{ flexDirection: 'row', gap: 2 }}>
-          {STEP_RAMP.map(([bg]) => (
-            <View key={bg} style={{ width: 24, height: 10, backgroundColor: ramps.blue[bg] }} />
-          ))}
-        </View>
-        {inText(legend[1], { token: 'small', tone: 'muted' })}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 20, rowGap: 8 }}>
+        {legend.map(({ step, label }) => (
+          <View key={step} accessible accessibilityLabel={label} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <View style={{ width: swatch, height: swatch, borderWidth: 1, borderColor: t.colors.mark, backgroundColor: tone(t, step).bg }} />
+            <Text token="caption" num>
+              {label}
+            </Text>
+          </View>
+        ))}
+        {unit ? (
+          <Text token="caption" tone="muted">
+            {unit}
+          </Text>
+        ) : null}
       </View>
+    </View>
+  );
+}
+
+function Tile({ tile, size, numbers, bg, fg, onPress }: { tile: StateTile; size: number; numbers: boolean; bg: string; fg: string; onPress?: () => void }) {
+  const t = useTheme();
+  const focus = useFocusRing();
+  const shown = tileText(tile);
+  const box: ViewStyle = {
+    position: 'absolute',
+    left: (tile.col - 1) * (size + GAP),
+    top: (tile.row - 1) * (size + GAP),
+    width: size,
+    height: size,
+    backgroundColor: bg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    // room between a tile's number and its edges, at any text size
+    paddingHorizontal: numbers ? 4 : 1,
+    // The chosen state: a ring inside the tile, in its text colour.
+    borderWidth: tile.current ? CHOSEN : 1,
+    borderColor: tile.current ? fg : t.colors.mark,
+  };
+  const name = `${tile.code} ${tile.value == null ? '' : shown}. ${tile.label}`;
+  const body = (
+    <>
+      <Text token="chart" weight={700} style={{ color: fg, lineHeight: 16 }} maxFontSizeMultiplier={maxScale.chart} {...FIT}>
+        {tile.code}
+      </Text>
+      {numbers ? (
+        <Text token="chart" weight={400} num style={{ color: fg }} maxFontSizeMultiplier={maxScale.chart} {...FIT}>
+          {shown}
+        </Text>
+      ) : null}
+    </>
+  );
+  return onPress ? (
+    <Pressable
+      accessibilityRole="link"
+      accessibilityLabel={name}
+      accessibilityState={{ selected: !!tile.current }}
+      onPress={onPress}
+      {...focus.handlers}
+      style={({ pressed }) => [box, pressed && !tile.current && { borderWidth: 2, borderColor: fg }, focus.ring]}
+    >
+      {body}
+    </Pressable>
+  ) : (
+    <View accessible accessibilityLabel={name} style={box}>
+      {body}
     </View>
   );
 }

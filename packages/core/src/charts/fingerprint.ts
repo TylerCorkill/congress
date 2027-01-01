@@ -1,29 +1,12 @@
-import { areaCounts, NO_AREA, STATE_GRID, stateName, type Fingerprint, type FPBill, type FPItem, type FPMember } from '../fingerprint';
-import { PARTY_NAME, type PartyKey } from '../format';
-import type { Tile } from './viz';
+import { memberListFilling, NO_AREA, STATE_GRID, stateName, type Fingerprint, type FPBill, type FPMember } from '../fingerprint';
+import { PARTY_NAME, PARTY_ONE, type PartyKey } from '../format';
 
 // The legislative fingerprint's chart data, shared by a member's page and the group pages
-// (/fingerprint/{congress}): the treemap's tiles and the panels' rows (by party, share of
+// (/fingerprint/{congress}): the panels' rows (by party, share of
 // each area, by state, delegation, comparison). The counting is in ../fingerprint.ts.
 
-export const PARTY_COLOR: Record<PartyKey, string> = { D: 'var(--c-D)', R: 'var(--c-R)', I: 'var(--c-I)' };
+export const PARTY_COLOR: Record<PartyKey, string> = { D: 'var(--dem)', R: 'var(--rep)', I: 'var(--ind)' };
 export const sharePct = (f: number) => `${Math.round(f * 100)}%`;
-const pctOf = (n: number, total: number) => `${Math.round((n / Math.max(1, total)) * 100)}%`;
-
-export function areaTiles(items: FPItem[], { split = false, scopeNote }: { split?: boolean; scopeNote: string }): Tile[] {
-  return areaCounts(items).map(([name, c]) => ({
-    key: name,
-    name,
-    n: c.n,
-    split: split ? { D: c.D, R: c.R, I: c.I } : undefined,
-    tip: [
-      { head: [{ b: name }] },
-      { text: `${c.n.toLocaleString()} bill${c.n === 1 ? '' : 's'} · ${pctOf(c.n, items.length)} of ${scopeNote}` },
-      ...(split ? [{ text: `D ${c.D.toLocaleString()} · R ${c.R.toLocaleString()}${c.I ? ` · I ${c.I.toLocaleString()}` : ''}` }] : []),
-      { hint: 'Click to list them' },
-    ],
-  }));
-}
 
 // Bill counts by policy area name, "No policy area yet" left out.
 function byArea(fp: Fingerprint, bills: FPBill[]) {
@@ -48,12 +31,6 @@ export function byPartyRows(fp: Fingerprint, bills: FPBill[]) {
   };
 }
 
-/** DivergingBars' scale: the largest count either side, and a bar's width as a fraction. */
-export const divergingScale = (rows: { left: number; right: number }[]) => {
-  const max = Math.max(1, ...rows.map((r) => Math.max(r.left, r.right)));
-  return (n: number) => (n ? Math.max(0.008, n / max) : 0);
-};
-
 /** A party: its share of each area with at least 20 bills (ShareBars rows, marked at half). */
 export function shareOfAreasRows(fp: Fingerprint, bills: FPBill[], all: FPBill[]) {
   const mine = byArea(fp, bills);
@@ -63,9 +40,6 @@ export function shareOfAreasRows(fp: Fingerprint, bills: FPBill[], all: FPBill[]
     .map(([name, n]) => ({ key: name, label: name, value: (mine.get(name) || 0) / n, mark: 0.5 }))
     .sort((a, b) => b.value - a.value);
 }
-
-/** ShareBars' position of a share on a bar that stands for `scale` (0 to 1). */
-export const shareAt = (f: number, scale = 1) => Math.min(1, Math.max(0, f) / scale);
 
 export type StateTileData = { code: string; col: number; row: number; value: number | null; text?: string; label: string; href?: string; current?: boolean };
 
@@ -79,39 +53,53 @@ export function stateTiles(fp: Fingerprint, members: FPMember[], bills: FPBill[]
     count.set(st, (count.get(st) || 0) + 1);
   }
   const who = party ? PARTY_NAME[party] : 'members';
+  const one = party ? PARTY_ONE[party] : 'member';
+  const none = memberListFilling(fp) ? `no ${who} listed yet` : `no ${who} in the delegation`;
   return Object.entries(STATE_GRID).map(([code, [col, row]]) => {
     const n = count.get(code) || 0;
     const people = served.get(code) || 0;
     const per = people ? n / people : null;
     const value = measure === 'per' ? per : people ? n : null;
-    const text = value == null ? undefined : measure === 'per' ? (per! >= 10 ? Math.round(per!).toString() : per!.toFixed(1)) : n.toLocaleString();
+    const text = value == null ? undefined : measure === 'per' ? per!.toFixed(1) : n.toLocaleString();
     const label = people
-      ? `${stateName(code)}: ${n.toLocaleString()} bill${n === 1 ? '' : 's'} from ${people} ${party ? PARTY_NAME[party] : 'member' + (people === 1 ? '' : 's')}, ${(n / people).toFixed(1)} per member`
-      : `${stateName(code)}: no ${who} in the delegation`;
+      ? `${stateName(code)}: ${n.toLocaleString()} bill${n === 1 ? '' : 's'} from ${people} ${people === 1 ? one : who}, ${(n / people).toFixed(1)} per member`
+      : `${stateName(code)}: ${none}`;
     return { code, col, row, value, text, label, href: stateHref(code) };
   });
 }
 
-/** The tile map's eight steps of the sequential blue ramp (100 → 800), and the text on each. */
-export const STATE_STEPS: [fill: string, text: string][] = [
-  ['var(--color-blue-100)', 'var(--color-blue-950)'],
-  ['var(--color-blue-200)', 'var(--color-blue-950)'],
-  ['var(--color-blue-300)', 'var(--color-blue-950)'],
-  ['var(--color-blue-400)', 'var(--color-blue-950)'],
-  ['var(--color-blue-500)', 'var(--color-blue-950)'],
-  ['var(--color-blue-600)', 'var(--color-white)'],
-  ['var(--color-blue-700)', 'var(--color-white)'],
-  ['var(--color-blue-800)', 'var(--color-white)'],
-];
+/** The tile map's five neutral steps (--scale-1 to 5), and the text on each. */
+export const STATE_STEPS: [fill: string, text: string][] = [1, 2, 3, 4, 5].map((n) => [`var(--scale-${n})`, `var(--on-scale-${n < 4 ? 'low' : 'high'})`]);
 
-// The ramp step of v by rank among all values (quantiles: about an eighth of the states
-// per step), so one outlier, such as a lone delegate, doesn't wash out the rest. The same
-// rule as stepOf in @congress/ui's StateTileMap.
-export function quantileStep(v: number, sorted: number[], steps = STATE_STEPS.length) {
-  if (sorted.length < 2) return steps - 1;
-  const below = sorted.findIndex((x) => x >= v);
-  const rank = below < 0 ? sorted.length - 1 : below;
-  return Math.min(steps - 1, Math.floor((rank / (sorted.length - 1)) * steps));
+/** Where the five groups cut, by rank among the values above 0. */
+const STATE_CUTS = [0.2, 0.45, 0.7, 0.9];
+
+/** What a tile shows: a dash for no data, 0 for none, else its text. */
+export const tileText = ({ value, text }: Pick<StateTileData, 'value' | 'text'>) => (value == null ? '—' : value === 0 ? '0' : (text ?? value.toLocaleString('en-US')));
+
+export type StateScale = {
+  /** The group (0 to 4) of a value above 0; -1 for 0, which is outside them. */
+  stepOf: (value: number) => number;
+  /** 0 (step -1) if any tile has it, then each group with states: its lowest and highest as the tiles show them. */
+  legend: { step: number; label: string }[];
+};
+
+/**
+ * Both state maps' shading and legend. Groups go by rank, so one outlier, such as a lone
+ * delegate, doesn't wash out the rest; equal values always share a group.
+ */
+export function stateScale(tiles: Pick<StateTileData, 'value' | 'text'>[]): StateScale {
+  const counted = tiles.filter((t) => (t.value ?? 0) > 0).sort((a, b) => a.value! - b.value!);
+  const cuts = STATE_CUTS.map((f) => counted[Math.floor(counted.length * f)]?.value ?? 0);
+  const stepOf = (value: number) => (value > 0 ? cuts.filter((c) => value >= c).length : -1);
+  const legend = STATE_STEPS.flatMap((_, step) => {
+    const group = counted.filter((t) => stepOf(t.value!) === step);
+    if (!group.length) return [];
+    const [low, high] = [tileText(group[0]), tileText(group[group.length - 1])];
+    return [{ step, label: low === high ? low : `${low} to ${high}` }];
+  });
+  if (tiles.some((t) => t.value === 0)) legend.unshift({ step: -1, label: '0' });
+  return { stepOf, legend };
 }
 
 /** A state's delegation: each member's bill count and top area, most first. */
@@ -124,12 +112,16 @@ export function delegationRows(fp: Fingerprint, members: FPMember[], bills: FPBi
       const list = per.get(idx.get(m.bioguideId)!) || [];
       const areas = byArea(fp, list);
       const topArea = [...areas].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
+      const place = m.chamber === 'Senate' ? ['Senate'] : ['House', m.district ? `District ${m.district}` : 'At-large'];
+      const most = topArea ? [`most in ${topArea}`] : [];
       return {
         m,
         n: list.length,
         topArea,
         tag: [m.party, m.state, m.chamber === 'House' && m.district ? m.district : null].filter(Boolean).join('-'),
-        seat: `${m.chamber === 'Senate' ? 'Senate' : m.district ? `House · District ${m.district}` : 'House · At-large'}${topArea ? ` · most in ${topArea}` : ''}`,
+        seat: [...place, ...most].join(' · '),
+        /** `seat` with commas, for the lists. */
+        line: [...place, ...most].join(', '),
       };
     })
     .sort((a, b) => b.n - a.n || a.m.name.localeCompare(b.m.name));
@@ -151,4 +143,9 @@ export function compareRows(fp: Fingerprint, bills: FPBill[], base: FPBill[]) {
 }
 
 export const compareBlurb = (who: string, against: string) =>
-  `Share of bills in each policy area (${NO_AREA.toLowerCase()} left out). A bar past the line: a bigger share of ${who}’s bills than of ${against}’s.`;
+  `Share of bills in each policy area (${NO_AREA.toLowerCase()} left out). A bar past the line: a bigger share for ${who} than for ${against}.`;
+
+/** What the line across a ShareBars bar stands for: half (a party's share of each area)... */
+export const HALF_LINE_NOTE = 'The line marks half.';
+/** ...or the group the bars are compared with. */
+export const compareLineNote = (against: string) => `The line marks the share for ${against}.`;

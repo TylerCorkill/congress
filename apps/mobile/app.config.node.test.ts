@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import type { ExpoConfig } from 'expo/config';
+import { colors } from '@congress/ui/tokens';
 
 const ENV = ['EXPO_PUBLIC_API_ORIGIN', 'EXPO_PUBLIC_WEB_ORIGIN', 'EAS_PROJECT_ID'] as const;
 const saved = Object.fromEntries(ENV.map((k) => [k, process.env[k]]));
@@ -35,6 +36,24 @@ describe('app.config', () => {
     expect(c.android?.blockedPermissions).toContain('android.permission.SYSTEM_ALERT_WINDOW');
     expect(c.runtimeVersion).toEqual({ policy: 'fingerprint' });
     expect(c.experiments?.typedRoutes).toBe(false);
+  });
+
+  test('the app icon, and the Android adaptive icon on the masthead colour', () => {
+    const c = configWith({});
+    expect(c.icon).toBe('./assets/icon.png');
+    expect(c.android?.adaptiveIcon).toEqual({ foregroundImage: './assets/adaptive-icon.png', backgroundColor: colors.light.masthead });
+  });
+
+  test('the splash: the wordmark on the masthead colour of each theme', () => {
+    expect(plugin(configWith({}), 'expo-splash-screen')).toEqual([
+      'expo-splash-screen',
+      {
+        image: './assets/splash-icon.png',
+        imageWidth: 160,
+        backgroundColor: colors.light.masthead,
+        dark: { image: './assets/splash-icon.png', backgroundColor: colors.dark.masthead },
+      },
+    ]);
   });
 
   test('no origin: cleartext allowed, no links, updates off', () => {

@@ -1,118 +1,89 @@
-import { useEffect, useRef, type ComponentRef, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
-import type { FPBill, FPMember } from '@congress/core/fingerprint';
-import { currentCongress, displayName, fmtDate, label as billLabel, PAGE_SIZE, PARTY_NAME, STATES, type PartyKey } from '@congress/core/format';
-import { billHref } from '@congress/core/routes';
+import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { AccessibilityInfo, Pressable, View } from 'react-native';
+import { toError } from '@congress/core/fetching';
+import { monthBuckets, NO_AREA } from '@congress/core/fingerprint';
+import { FAILED_TITLE, KEY_TITLE, SHOW_ALL, SHOW_FEWER, SUBJECTS_SHOWN } from '@congress/core/fingerprintWords';
+import { currentCongress, PAGE_SIZE } from '@congress/core/format';
 import { useFingerprintView, type FingerprintParams } from '@congress/core/views/fingerprint';
-import { Button, ComboBox, LinkButton, Loading, Pagination, Party, ProgressBar, SegmentedControl, Select } from '@congress/ui';
-import { Text, useTheme } from '@congress/ui/native';
-import { ErrorBox } from '~/components/common';
-import { BillStage } from '../bills';
-import { ago, Breadcrumbs, KeyRequired, LegendItems, PageHeader, Panel, PanelHead, RowLink, rowStyle, ScreenScroll, TextLink, useClock, useScrollTo } from '../kit';
-import { ByParty, Compare, Delegation, ShareOfAreas, StateMap } from './panels';
-import { FingerprintCharts } from './shared';
+import { BarList, Button, ComboBox, LinkButton, Loading, Notice, Pager, ProgressBar, RecordList, Section, Select, StatTiles, type ListRecord } from '@congress/ui';
+import { keepTags, MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
+import { MonthBars } from '~/charts';
+import { ago, KeyRequired, NothingYet, PageHeader, ScreenScroll, useClock, useKeepPlace, useOpen, useScrollTo } from '../kit';
+import { FingerprintMembers, FingerprintSections } from './sections';
 
 // /fingerprint/{congress}?party=&state=&chamber=&area=&offset=: the legislative
 // fingerprint of a whole Congress, a party, a state's delegation, or a party within a
-// state. useFingerprintView (@congress/core/views/fingerprint) drawn natively, at parity
-// with apps/web/components/fingerprint/FingerprintView.tsx.
+// state. useFingerprintView (@congress/core/views/fingerprint) drawn natively; the words,
+// totals, rows and order are its own, shared with the website.
 
 export function FingerprintScreen(props: FingerprintParams) {
   const v = useFingerprintView(props);
   return (
     <ScreenScroll title="Fingerprint" testID="fingerprint-screen">
-      <FingerprintBody v={v} area={props.area} />
+      <FingerprintBody v={v} />
     </ScreenScroll>
   );
 }
 
-function ScopeField({ label, children }: { label: string; children: ReactNode }) {
+type V = ReturnType<typeof useFingerprintView>;
+type Loaded = NonNullable<V['view']>;
+
+// The four filters: full width, two across on a tablet (one with large text).
+function Filters({ v }: { v: V }) {
+  const t = useTheme();
+  const large = useLargeText();
+  const { congress, scope, filters, go } = v;
+  const cell = (field: ReactNode) => <View style={{ width: t.step !== 'phone' && !large ? '50%' : '100%', paddingHorizontal: 8 }}>{field}</View>;
   return (
-    <View style={{ gap: 6 }}>
-      <Text token="label" tone="muted" caps hidden>
-        {label}
-      </Text>
-      {children}
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: 16, marginHorizontal: -8 }}>
+      {cell(<Select label="Congress" options={filters.congress} value={String(congress)} onChange={(c) => go({ congress: Number(c) })} />)}
+      {cell(<Select label="Party" options={filters.party} value={scope.party} onChange={(party) => go({ party: party as typeof scope.party })} />)}
+      {cell(<ComboBox label="State" options={filters.state} value={scope.state} onChange={(state) => go({ state })} />)}
+      {cell(<Select label="Chamber" options={filters.chamber} value={scope.chamber} onChange={(chamber) => go({ chamber: chamber as typeof scope.chamber })} />)}
     </View>
   );
 }
 
-function FingerprintBody({ v, area }: { v: ReturnType<typeof useFingerprintView>; area: string }) {
+function FingerprintBody({ v }: { v: V }) {
+  const { congress, scope, demo, q, progress, head, title, sentence, cName } = v;
   const t = useTheme();
-  const { congress, scope, offset, demo, now, q, progress, crumbs, head, cName, chamberName, sName, href, go } = v;
-  const { party, state, chamber } = scope;
   const clock = useClock();
   const scrollTo = useScrollTo();
+  const filtersRef = useRef<ComponentRef<typeof View>>(null);
+  const subjectsRef = useRef<ComponentRef<typeof View>>(null);
+  const sectionsRef = useRef<ComponentRef<typeof View>>(null);
   const listRef = useRef<ComponentRef<typeof View>>(null);
-  const ready = !!v.view;
+  const countRef = useRef<ComponentRef<typeof View>>(null);
+  const standingRef = useRef<ComponentRef<typeof View>>(null);
+  // A rotation goes back to the section that was on screen.
+  useKeepPlace([filtersRef, subjectsRef, sectionsRef, listRef, standingRef]);
 
-  // A deep link or a tile pick with ?area= scrolls to that area's bills once loaded.
+  // A chosen subject (a tapped bar, or a link that names one): to its bills, at once. A new
+  // page of them leaves the screen where it is.
+  const picked = v.view?.picked ?? null;
   useEffect(() => {
-    if (area && ready) {
-      const id = setTimeout(() => scrollTo(listRef), 300);
-      return () => clearTimeout(id);
-    }
-  }, [area, ready, scrollTo]);
-
-  const scopeBar = (
-    <Panel label="Scope" style={{ gap: 16 }}>
-      <Select label="Congress" options={v.congressOptions} value={String(congress)} onChange={(c) => go({ congress: Number(c) })} />
-      <View style={{ gap: 6 }}>
-        <ComboBox
-          label="State"
-          options={[{ id: '', label: 'All states' }, ...Object.entries(STATES).map(([id, label]) => ({ id, label }))]}
-          value={state}
-          onChange={(s) => go({ state: s })}
-          placeholder="All states"
-        />
-        {state ? (
-          <TextLink href={href({ state: '', area: '', offset: 0 })} token="control" weight={400}>
-            All states
-          </TextLink>
-        ) : null}
-      </View>
-      <ScopeField label="Party">
-        <SegmentedControl
-          aria-label="Party"
-          options={[
-            ['all', 'All'],
-            ['D', t.wide ? 'Democrats' : 'Dem.'],
-            ['R', t.wide ? 'Republicans' : 'Rep.'],
-            ['I', t.wide ? 'Independents' : 'Ind.'],
-          ]}
-          value={party || 'all'}
-          onChange={(p) => go({ party: p === 'all' ? '' : (p as PartyKey) })}
-        />
-      </ScopeField>
-      <ScopeField label="Chamber">
-        <SegmentedControl
-          aria-label="Chamber"
-          options={[
-            ['all', 'Both'],
-            ['house', 'House'],
-            ['senate', 'Senate'],
-          ]}
-          value={chamber || 'all'}
-          onChange={(c) => go({ chamber: c === 'all' ? '' : (c as 'house' | 'senate') })}
-        />
-      </ScopeField>
-    </Panel>
-  );
+    if (!picked) return;
+    const timer = setTimeout(() => {
+      scrollTo(listRef, false);
+      if (countRef.current) AccessibilityInfo.sendAccessibilityEvent(countRef.current, 'focus');
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [picked, scrollTo]);
 
   const top = (
     <>
-      <Breadcrumbs items={crumbs} />
       <PageHeader
-        eyebrow={head.eyebrow}
-        title={head.title}
-        blurb={head.blurb}
+        title={title}
+        blurb={sentence}
         actions={
-          <TextLink href={head.action[1]} token="control">
+          <LinkButton variant="quiet" href={head.action[1]} style={QUIET}>
             {head.action[0]}
-          </TextLink>
+          </LinkButton>
         }
       />
-      {scopeBar}
+      <View ref={filtersRef} collapsable={false}>
+        <Filters v={v} />
+      </View>
     </>
   );
 
@@ -120,28 +91,25 @@ function FingerprintBody({ v, area }: { v: ReturnType<typeof useFingerprintView>
     return (
       <>
         {top}
-        <Panel>
+        <Section title={KEY_TITLE}>
           <KeyRequired what="The legislative fingerprint of a Congress" />
-        </Panel>
+        </Section>
       </>
     );
   if (q.error)
     return (
       <>
         {top}
-        <Panel>
-          <ErrorBox error={q.error} />
-          <View style={{ alignSelf: 'flex-start' }}>
-            <Button onPress={v.retry}>Try again</Button>
-          </View>
-        </Panel>
+        <Notice urgent title={FAILED_TITLE} action={<Button onPress={v.retry}>Try again</Button>}>
+          {toError(q.error).message}
+        </Notice>
       </>
     );
   if (q.loading || !v.view)
     return (
       <>
         {top}
-        <Panel>
+        <View style={{ gap: 14 }}>
           {progress?.total ? (
             <ProgressBar
               label={`Building the ${cName}’s fingerprint from each member’s sponsored bills…`}
@@ -157,125 +125,72 @@ function FingerprintBody({ v, area }: { v: ReturnType<typeof useFingerprintView>
               The first load of a Congress reads every member’s sponsored legislation from congress.gov, which can take ten minutes; you can leave this screen and come back. After that it’s cached on the server ({congress === currentCongress() ? 'for a day' : 'for 30 days'}).
             </Text>
           ) : null}
-        </Panel>
+        </View>
       </>
     );
 
-  const { fp, members, bills, congressBills, items, total, kpis, split, picked, areaBills, partyBase } = v.view;
-  const stateHref = (s: string) => href({ state: s, area: '', offset: 0 });
+  if (v.notYet)
+    return (
+      <>
+        {top}
+        <NothingYet {...v.notYet} />
+      </>
+    );
+
+  const { total, tiles, summary, empty, subjects, stages, items, list } = v.view;
 
   return (
     <>
       {top}
-      <View accessibilityLabel="Totals" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.wide ? 16 : 12 }}>
-        {kpis.map(([n, label, sub]) => (
-          <View
-            key={label}
-            accessible
-            accessibilityLabel={`${n} ${label}, ${sub}`}
-            style={[{ flexGrow: 1, flexBasis: t.wide ? 200 : '45%', gap: 2, borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, borderRadius: t.radii.card, paddingHorizontal: t.wide ? 24 : 16, paddingVertical: t.wide ? 20 : 16 }, t.shadow.card]}
-          >
-            <Text token="displayXl" weight={700} num>
-              {n}
-            </Text>
-            <Text weight={500}>{label}</Text>
-            <Text token="small" tone="muted">
-              {sub}
-            </Text>
-          </View>
-        ))}
+      <View style={{ gap: 16 }}>
+        <StatTiles items={tiles} />
+        {summary ? <Text>{summary}</Text> : null}
       </View>
 
-      <Panel label="By policy area">
-        <PanelHead
-          title="By policy area"
-          blurb={`Tile size is the number of bills${split ? '; the strip along each tile’s foot splits it by sponsor party' : ''}. Tap a tile, then Open, to list its bills.`}
-          aside={
-            split ? (
-              <LegendItems
-                items={[
-                  { label: 'Democrats', color: 'var(--c-D)', shape: 'square' },
-                  { label: 'Republicans', color: 'var(--c-R)', shape: 'square' },
-                  { label: 'Independents', color: 'var(--c-I)', shape: 'square' },
-                ]}
-              />
-            ) : undefined
-          }
-        />
-        {total ? (
-          <FingerprintCharts items={items} congress={congress} now={now} picked={picked} split={split} height={t.wide ? 380 : 300} scopeNote="this scope’s" onPick={v.pickArea} />
+      <View ref={subjectsRef} collapsable={false}>
+        {empty ? (
+          <Text tone="muted">{empty}</Text>
         ) : (
-          <Text tone="muted">No bills or resolutions in this scope.</Text>
+          <Subjects subjects={subjects} picked={picked} onSelect={v.selectArea} />
         )}
-      </Panel>
+      </View>
 
-      {picked && (
-        <View ref={listRef} collapsable={false}>
-          <Panel padded={false} label={`${picked} bills`}>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.colors.border, paddingHorizontal: 20, paddingVertical: 14 }}>
-              <View style={{ flex: 1, gap: 2 }}>
-                <Text token="heading" accessibilityRole="header">
-                  {picked}{' '}
-                  <Text token="heading" weight={400} tone="muted" num>
-                    · {areaBills.length.toLocaleString()} bills
-                  </Text>
-                </Text>
-                <Text token="small" tone="muted">
-                  {v.scopeLabel}
+      <View ref={sectionsRef} collapsable={false}>
+        <FingerprintSections view={v.view} scope={scope} href={v.href} />
+      </View>
+
+      <View ref={listRef} collapsable={false}>
+        {list ? (
+          <Section title={list.title}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
+              <View ref={countRef} accessible style={{ flexGrow: 1, flexShrink: 1 }}>
+                <Text tone="muted" num>
+                  {list.count} · {v.scopeLabel}
                 </Text>
               </View>
-              <LinkButton href={href({ area: '', offset: 0 })} routerOptions={{ scroll: false }}>
+              <LinkButton href={v.href({ area: '', offset: 0 })} routerOptions={{ scroll: false }}>
                 Close
               </LinkButton>
             </View>
-            {areaBills.slice(offset, offset + PAGE_SIZE).map((b, i) => (
-              <AreaBill key={`${b.type}${b.number}`} b={b} first={i === 0} sponsor={fp.members[b.member]} congress={congress} />
-            ))}
-            <View style={{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border, padding: 12 }}>
-              <Pagination offset={offset} size={PAGE_SIZE} total={areaBills.length} hrefFor={(o) => href({ area: picked, offset: o })} />
-            </View>
-          </Panel>
-        </View>
-      )}
+            <RecordList records={records(list.rows)} />
+            <Pager offset={v.offset} size={PAGE_SIZE} total={list.total} hrefFor={(o) => v.href({ area: list.title, offset: o })} />
+          </Section>
+        ) : null}
+      </View>
 
-      {!party && !state && (
-        <>
-          <ByParty fp={fp} bills={bills} partyHref={(p) => href({ party: p, area: '', offset: 0 })} />
-          <StateMap fp={fp} members={members} bills={bills} party="" stateHref={stateHref} />
-        </>
-      )}
-      {party && !state && (
-        <>
-          <ShareOfAreas fp={fp} party={party} bills={bills} all={congressBills} />
-          <StateMap fp={fp} members={members} bills={bills} party={party} stateHref={stateHref} />
-        </>
-      )}
-      {state ? (
-        <View style={{ flexDirection: t.wide ? 'row' : 'column', gap: 24, alignItems: 'flex-start' }}>
-          <View style={{ flex: t.wide ? 1 : undefined, alignSelf: 'stretch' }}>
-            <Delegation fp={fp} title={party ? `${sName} ${PARTY_NAME[party]}` : 'Delegation'} members={members} bills={bills} />
-          </View>
-          <View style={{ flex: t.wide ? 1 : undefined, alignSelf: 'stretch' }}>
-            <Compare
-              fp={fp}
-              title={party ? `Compared with all ${PARTY_NAME[party]}` : `Compared with the whole ${chamberName || 'Congress'}`}
-              who={party ? `${sName} ${PARTY_NAME[party]}` : sName}
-              against={party ? `all ${PARTY_NAME[party]}` : `the whole ${chamberName || 'Congress'}`}
-              bills={bills}
-              base={partyBase}
-            />
-          </View>
-        </View>
-      ) : null}
+      <FingerprintMembers view={v.view} />
 
-      <View style={{ gap: 8 }}>
+      <View ref={standingRef} collapsable={false}>
+        {total ? <Standing stages={stages} items={items} congress={congress} now={v.now} /> : null}
+      </View>
+
+      <View style={{ gap: 8, borderTopWidth: 1, borderTopColor: t.colors.border, paddingTop: 12 }}>
         <Text token="small" tone="muted">
-          Built from each member’s sponsored legislation on congress.gov
-          {/* v8 ignore next -- the footer only draws once the aggregate is loaded, and a loaded one always has its fetch time */}
-          {v.at ? ` · updated ${ago(v.at, clock)}` : ''}. Each bill has one sponsor, whose party and state it counts under; stages are read from its latest action.
+          {/* v8 ignore next -- the line only draws once the aggregate is loaded, and a loaded one always has its fetch time */}
+          {v.builtFrom(v.at ? ago(v.at, clock) : '')}
         </Text>
         <View style={{ alignSelf: 'flex-start' }}>
-          <Button variant="quiet" onPress={v.rebuild}>
+          <Button variant="quiet" onPress={v.rebuild} style={QUIET}>
             Rebuild
           </Button>
         </View>
@@ -284,32 +199,68 @@ function FingerprintBody({ v, area }: { v: ReturnType<typeof useFingerprintView>
   );
 }
 
-function AreaBill({ b, sponsor, congress, first }: { b: FPBill; sponsor: FPMember; congress: number; first: boolean }) {
-  const t = useTheme();
-  const name = billLabel(b.type, b.number);
-  const tag = [sponsor.party, sponsor.state, sponsor.chamber === 'House' && sponsor.district ? sponsor.district : null].filter(Boolean).join('-');
+// A quiet button's padding and border: pulled left by it, its words start with the text above.
+const QUIET = { marginLeft: -9 };
+
+// A bar for each policy area; one tap lists its bills below, a second clears them.
+function Subjects({ subjects, picked, onSelect }: { subjects: Loaded['subjects']; picked: string | null; onSelect: V['selectArea'] }) {
+  const [open, setOpen] = useState(subjects.startOpen);
+  const { note } = subjects;
   return (
-    <RowLink
-      href={billHref(congress, b.type, b.number)}
-      testID="bill-row"
-      label={`${name}: ${b.title}. Introduced ${fmtDate(b.introduced)} by ${displayName(sponsor.name)}, ${tag}. ${b.stage}`}
-      style={rowStyle(t, first)}
-    >
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <Text weight={700} tone="accent" num>
+    <Section title="By subject">
+      <View style={{ gap: 4, alignItems: 'flex-start' }}>
+        <Text token="small" tone="muted">
+          {open ? note.areasOpen : note.areas}
+        </Text>
+        {note.noArea ? (
+          <Button variant="quiet" onPress={() => onSelect(picked === NO_AREA ? null : NO_AREA)} style={QUIET}>
+            {note.noArea.text}
+          </Button>
+        ) : null}
+      </View>
+      <View style={{ gap: 16, maxWidth: 720 }}>
+        <BarList label="Bills by policy area" items={open ? subjects.items : subjects.items.slice(0, SUBJECTS_SHOWN)} selected={picked} onSelect={onSelect} />
+        {subjects.more ? (
+          <View style={{ alignSelf: 'flex-start' }}>
+            <Button onPress={() => setOpen(!open)}>{open ? SHOW_FEWER : SHOW_ALL}</Button>
+          </View>
+        ) : null}
+      </View>
+    </Section>
+  );
+}
+
+// Where the bills stand and when they were introduced, both in the neutral mark colour.
+function Standing({ stages, items, congress, now }: { stages: Loaded['stages']; items: Loaded['items']; congress: number; now: number }) {
+  const months = useMemo(() => monthBuckets(items, congress, now), [items, congress, now]);
+  return (
+    <View style={{ gap: 28 }}>
+      <Section title="Where they stand">
+        <View style={{ maxWidth: 720 }}>
+          <BarList label="Where they stand" items={stages} />
+        </View>
+      </Section>
+      <Section title="Introduced per month">
+        <MonthBars months={months} />
+      </Section>
+    </View>
+  );
+}
+
+// The title opens the bill and the sponsor's name the member.
+const records = (rows: NonNullable<Loaded['list']>['rows']): ListRecord[] =>
+  rows.map(({ sponsor, ...row }) => ({ ...row, testID: 'bill-row', meta: <Sponsor {...sponsor} /> }));
+
+function Sponsor({ name, href, letters }: NonNullable<Loaded['list']>['rows'][number]['sponsor']) {
+  const open = useOpen();
+  return (
+    <Pressable accessibilityRole="link" testID="sponsor-link" onPress={() => open(href)} style={{ alignSelf: 'flex-start', minHeight: MIN_TOUCH, justifyContent: 'center' }}>
+      <Text tone="muted">
+        <Text tone="accent" style={{ textDecorationLine: 'underline' }}>
           {name}
         </Text>
-        <View style={{ marginLeft: 'auto' }}>
-          <BillStage stage={b.stage} />
-        </View>
-      </View>
-      <Text weight={500}>{b.title}</Text>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8 }}>
-        <Text token="small" tone="muted">
-          Introduced {fmtDate(b.introduced)} by {displayName(sponsor.name)}
-        </Text>
-        <Party style={{ alignSelf: 'center' }} party={sponsor.party}>{tag}</Party>
-      </View>
-    </RowLink>
+        {keepTags(` ${letters}`)}
+      </Text>
+    </Pressable>
   );
 }

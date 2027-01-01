@@ -1,6 +1,6 @@
 import { describe, expect, test } from '@jest/globals';
 import type { VoteRow } from '../votes';
-import { VOTES_PAGE, arrangeVotes, marginRows, partyLinePoints, type HouseVoteDetail, type HouseVoteItem, type PartySplit } from './votes';
+import { VOTES_PAGE, VOTES_TEXT, arrangeVotes, marginRows, partyLinePoints, type HouseVoteDetail, type HouseVoteItem, type PartySplit } from './votes';
 
 const row = (o: Partial<VoteRow>): VoteRow => ({ chamber: 'House', congress: 119, session: 1, roll: 1, date: '2025-01-01', question: '', issue: '', title: '', result: 'Passed', ...o });
 
@@ -31,7 +31,7 @@ describe('arrangeVotes', () => {
   });
 });
 
-test('marginRows keeps known tallies, oldest first', () => {
+test('marginRows keeps dated votes with known tallies, oldest first', () => {
   const rows = [
     row({ roll: 9, date: '2025-02-01', yes: 1, no: 2 }),
     row({ roll: 8, date: '2025-01-01', yes: 1 }),
@@ -39,6 +39,8 @@ test('marginRows keeps known tallies, oldest first', () => {
     row({ chamber: 'Senate', roll: 3, date: '2025-01-01', yes: 1, no: 1 }),
     row({ roll: 2, date: '2025-01-01', yes: 1, no: 1 }),
     row({ roll: 1, date: '2025-01-01', no: 1 }),
+    // no date, no place on the chart
+    row({ roll: 4, date: '', yes: 1, no: 1 }),
   ];
   expect(marginRows(rows).map((r) => [r.chamber[0], r.roll])).toEqual([['H', 2], ['H', 7], ['S', 3], ['H', 9]]);
 });
@@ -86,4 +88,10 @@ describe('partyLinePoints', () => {
     const d3 = { result: 'Passed', votePartyTotal: [{ party: { type: 'D' }, nayTotal: 3 }, { party: { type: 'R' }, yeaTotal: 4 }] } as unknown as HouseVoteDetail;
     expect(partyLinePoints(new Map([['a', d3]]), byKey, [], new Map())[0]).toMatchObject({ D: [0, 3], R: [4, 0] });
   });
+});
+
+test('shared wording', () => {
+  expect(VOTES_TEXT.failed(1)).toBe('1 vote could not be loaded.');
+  expect(VOTES_TEXT.failed(2)).toBe('2 votes could not be loaded.');
+  expect(VOTES_TEXT.mapProgress(3, 1200)).toBe('3 of 1,200 votes loaded');
 });

@@ -1,10 +1,13 @@
 import { describe, expect, jest, test } from '@jest/globals';
 import {
-  collectionCrumbs, committeeItems, congressCrumb, firstDate, legItems, opts, refetchAll, run, sectionCrumbs, sub0, textFormats, treatyItems, uniqActions,
-  voteItems,
+  collectionCrumbs, committeeItems, committeePast, congressCrumb, firstDate, legItems, opts, refetchAll, run, sectionCrumbs, sub0, textFormats, treatyItems, uniqActions,
 } from './details';
 import type { AppDispatch } from '../store';
 import { COLLECTIONS } from './collections';
+
+test('a committee tab past its last record', () => {
+  expect(committeePast('reports')).toBe('There are no reports on this page.');
+});
 
 test('constants and opts', () => {
   expect(sub0).toEqual({ subscribe: false });
@@ -58,33 +61,21 @@ describe('sectionCrumbs / congressCrumb', () => {
   });
 });
 
-describe('voteItems', () => {
-  test('labels by chamber with date and extra text', () => {
-    const refs = [
-      { chamber: 'Senate' as const, congress: 119, session: 1, roll: 5, date: '2025-02-01' },
-      { chamber: 'House' as const, congress: 119, session: 1, roll: 6 },
-    ];
-    expect(voteItems(refs)).toEqual([
-      { label: 'Record vote 5 · Feb 1, 2025', href: '/vote/senate/119/1/5' },
-      { label: 'Roll call 6', href: '/house-vote/119/1/6' },
-    ]);
-    expect(voteItems(refs, (v) => `r${v.roll}`).map((i) => i.label)).toEqual(['Record vote 5 · Feb 1, 2025 · r5', 'Roll call 6 · r6']);
-  });
-});
-
 describe('record item lists', () => {
   test('committeeItems', () => {
     expect(
       committeeItems([
         { url: 'https://api.congress.gov/v3/committee/senate/ssju00', name: 'Judiciary', chamber: 'Senate', referralDate: '2025-01-03', activities: [{ name: 'Referred to', date: '2025-01-03' }] },
         { systemCode: 'hsag00' },
+        // nothing to call it: no row
+        { chamber: 'House' },
       ]),
     ).toEqual([
       { href: '/committee/senate/ssju00', label: 'Judiciary', sub: 'Senate · referred Jan 3, 2025 · Referred to · Jan 3, 2025' },
       { href: null, label: 'HSAG00', sub: '' },
     ]);
     expect(committeeItems()).toEqual([]);
-    expect(committeeItems([{}])[0].label).toBe('');
+    expect(committeeItems([{}])).toEqual([]);
   });
   test('legItems', () => {
     expect(

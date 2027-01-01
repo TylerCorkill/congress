@@ -1,7 +1,7 @@
 // Senate roll calls aren't in the congress.gov API; senate.gov publishes them only as XML.
 // The few tags we need are parsed with regexes (no XML library) into the shapes of RollCall
 // and SenateVoteList (@congress/core/votes; keep them in step).
-import type { RollCall, SenateVoteList } from '@congress/core/votes';
+import type { RollCall, SenateVoteList, VoteMember } from '@congress/core/votes';
 import { FETCH_TIMEOUT, causeOf } from './congress';
 import { HttpError } from './errors';
 
@@ -20,12 +20,18 @@ export function xmlText(block: string, tag: string): string {
   return m ? decode(m[1].trim()) : '';
 }
 
-/** normalizeVote in @congress/core/votes: Yea/Aye -> Yes, Nay/No -> No. */
-export function normalizeVote(v: string): string {
-  if (/^(yea|aye)$/i.test(v)) return 'Yes';
-  if (/^(nay|no)$/i.test(v)) return 'No';
+/** normalizeVote in @congress/core/votes: Yea/Aye/Guilty -> Yes, Nay/No/Not Guilty -> No. */
+export function normalizeVote(v: string): VoteMember['vote'] {
+  if (/^(yes|yea|aye|guilty)$/i.test(v)) return 'Yes';
+  if (/^(no|nay|not guilty)$/i.test(v)) return 'No';
   if (/present/i.test(v)) return 'Present';
   return 'Not Voting';
+}
+
+/** castOf in @congress/core/votes: `cast` keeps a word that is none of the known ones. */
+function castOf(word: string): Pick<VoteMember, 'vote' | 'cast'> {
+  const vote = normalizeVote(word);
+  return vote === 'Not Voting' && word && !/^not voting$/i.test(word) ? { vote, cast: word } : { vote };
 }
 
 async function fetchXML(url: string): Promise<string> {
@@ -39,24 +45,43 @@ async function fetchXML(url: string): Promise<string> {
   return res.text();
 }
 
+// senate.gov can answer for a session that hasn't begun with another one's file, so read
+// which one the XML says it is. A file that doesn't say is taken at its word.
+const another = (xml: string, congress: number, session: number) =>
+  ([['congress', congress], ['session', session]] as const).some(([tag, asked]) => {
+    const said = xmlText(xml, tag);
+    return !!said && Number(said) !== asked;
+  });
+
 const squash = (s: string) => s.trim().replace(/\s+/g, ' ');
 
 export async function senateVote(congress: number, session: number, roll: number): Promise<RollCall> {
   const url = `${SENATE_BASE}/legislative/LIS/roll_call_votes/vote${congress}${session}/vote_${congress}_${session}_${String(roll).padStart(5, '0')}.xml`;
   const xml = await fetchXML(url);
-  const members = [...xml.matchAll(/<member>([\s\S]*?)<\/member>/g)].map(([, b]) => ({
-    lisId: xmlText(b, 'lis_member_id'),
-    name: `${xmlText(b, 'first_name')} ${xmlText(b, 'last_name')}`.trim(),
-    party: xmlText(b, 'party'),
-    state: xmlText(b, 'state'),
-    vote: normalizeVote(xmlText(b, 'vote_cast')),
-  }));
-  // The measure voted on ("H.R. 3684", "PN1272-5"), its title and the majority required ("1/2",
-  // "3/5") are left out when the XML has none.
+  // A roll call that doesn't exist redirects to an HTML page with status 200.
+  if (!xml.includes('<roll_call_vote') || another(xml, congress, session)) throw new HttpError(404, `No Senate roll call ${roll} in session ${session} of Congress ${congress} on www.senate.gov`);
+  const members = [...xml.matchAll(/<member>([\s\S]*?)<\/member>/g)].map(([, b]) => {
+    const lastName = xmlText(b, 'last_name');
+    return {
+      lisId: xmlText(b, 'lis_member_id'),
+      name: `${xmlText(b, 'first_name')} ${lastName}`.trim(),
+      ...(lastName ? { lastName } : {}),
+      party: xmlText(b, 'party'),
+      state: xmlText(b, 'state'),
+      ...castOf(xmlText(b, 'vote_cast')),
+    };
+  });
+  // The measure voted on ("H.R. 3684", "PN1272-5"), its title, the majority required ("1/2",
+  // "3/5"), the short question and result, and an amendment with what it amends are left out when
+  // the XML has none.
   const optional = {
     document: squash(xmlText(xml, 'document_name')),
     documentTitle: xmlText(xml, 'document_title'),
     majority: xmlText(xml, 'majority_requirement'),
+    questionShort: squash(xmlText(xml, 'question')),
+    resultShort: squash(xmlText(xml, 'vote_result')),
+    amendment: squash(xmlText(xml, 'amendment_number')),
+    amendmentTo: squash(xmlText(xml, 'amendment_to_document_number')),
   };
   return {
     chamber: 'Senate',
@@ -81,12 +106,16 @@ const numberOr0 = (s: string) => {
   return Number.isFinite(n) ? n : 0;
 };
 
-/** The Senate's per-session vote menu: one entry per roll call with its tally. vote_date is "20-Nov"; the year comes from congress_year. */
+/**
+ * The Senate's per-session vote menu: one entry per roll call with its tally. vote_date is
+ * "20-Nov"; the year comes from congress_year. Empty when there is no menu for the session.
+ */
 export async function senateVoteList(congress: number, session: number): Promise<SenateVoteList> {
   const url = `${SENATE_BASE}/legislative/LIS/roll_call_lists/vote_menu_${congress}_${session}.xml`;
   const xml = await fetchXML(url);
   const year = xmlText(xml, 'congress_year');
-  const votes = [...xml.matchAll(/<vote>([\s\S]*?)<\/vote>/g)].map(([, b]) => {
+  const entries = another(xml, congress, session) ? [] : [...xml.matchAll(/<vote>([\s\S]*?)<\/vote>/g)];
+  const votes = entries.map(([, b]) => {
     const [day, mon] = xmlText(b, 'vote_date').split('-');
     const month = mon && Object.hasOwn(MONTHS, mon) ? MONTHS[mon] : 0;
     return {

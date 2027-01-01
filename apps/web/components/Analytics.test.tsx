@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { createEvent, fireEvent, render, screen } from '@congress/test-utils/render';
 import { TrackProvider, type Track } from '@congress/core/analytics';
 import { Analytics } from './Analytics';
-import { OpenOn } from './page';
+import { LinkButton } from '@congress/ui';
 
 const tracker = () => ({ ready: jest.fn(), failed: jest.fn() });
 const draw = (t = tracker()) => render(<Analytics websiteId="site-id" scriptUrl="https://stats.example/c.js" tracker={t} />);
@@ -52,7 +52,9 @@ describe('outbound clicks', () => {
     const view = render(
       <TrackProvider track={track}>
         <Analytics websiteId="site-id" scriptUrl="https://stats.example/c.js" tracker={tracker()} />
-        <OpenOn url="https://www.congress.gov/bill/119th-congress/house-bill/1" />
+        <LinkButton href="https://www.congress.gov/bill/119th-congress/house-bill/1" target="_blank" rel="noopener">
+          Open on congress.gov
+        </LinkButton>
         <a href={URL_WITH_SEARCH} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}>
           <span>search congress.gov</span>
         </a>

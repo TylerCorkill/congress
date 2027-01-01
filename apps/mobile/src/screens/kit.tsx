@@ -1,25 +1,54 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ComponentRef, type ReactNode, type RefObject } from 'react';
-import { Linking, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Text as RNText, View, type StyleProp, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, TextInput, View, type StyleProp, type ViewStyle, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { citationSegments } from '@congress/core/citations';
+import { toError } from '@congress/core/fetching';
 import { useNavigator } from '@congress/core/nav';
 import { congressesSince, congressFirstYear, currentCongress, ordinal } from '@congress/core/format';
 import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt, useLastFetched, useRateLimit } from '@congress/core/store';
-import type { Chip, Crumb, LinkedGroup } from '@congress/core/ui';
-import { Button, Select } from '@congress/ui';
-import { MIN_TOUCH, Screen, Text, useTheme, type TextProps } from '@congress/ui/native';
+import type { Chip } from '@congress/core/ui';
+import { Button, LinkButton, Notice, PageTitle, Select } from '@congress/ui';
+import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useFocusRing, maxScale } from '@congress/ui/native';
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
-import { hideChartTip } from '~/charts';
+import { ChartToggle, hideChartTip } from '~/charts';
 import { openExternal } from '~/components/common';
+import { measureTop, useSideInsets } from '~/insets';
 import { ShareButton, useCurrentHref } from '~/share';
+import { Part, type PartState } from './refreshFailed';
 
 // The native counterparts of the web's page primitives (apps/web/components/page.tsx) and
 // shell pieces (components/shell/Chrome.tsx: the demo / rate-limit banner, the footer's
 // "Fetched N ago"), for the Bills, Members, Votes, Search and fingerprint screens. Styled
 // from the tokens through useTheme(); every piece takes plain data from @congress/core.
+
+// ---------- a Congress that has only just begun ----------
+
+// An empty list of the current Congress (core newCongress): the words, then the way to the
+// one before.
+export function PreviousLink({ to }: { to: { label: string; href: string } }) {
+  return (
+    <View style={{ flexDirection: 'row' }}>
+      <LinkButton variant="quiet" href={to.href} routerOptions={{ scroll: false }}>
+        {to.label}
+      </LinkButton>
+    </View>
+  );
+}
+export function NothingYet({ words, previous }: { words: string; previous: { label: string; href: string } }) {
+  return (
+    // Both against the left edge, like the list they stand in for.
+    <View style={{ gap: 8, paddingVertical: 32, alignItems: 'flex-start' }}>
+      <Text tone="muted">{words}</Text>
+      {/* The quiet button's own padding taken back, so its words line up. */}
+      <View style={{ marginLeft: -8 }}>
+        <PreviousLink to={previous} />
+      </View>
+    </View>
+  );
+}
 
 // ---------- time ----------
 
@@ -54,11 +83,14 @@ export function useOpen() {
   };
 }
 
-/** A link inside running text: accent, medium weight. external adds ↗︎ and opens the browser. */
-export function TextLink({ href, children, token, weight = 500, external = false, testID }: { href: string; children: ReactNode; token?: TypeToken; weight?: TextProps['weight']; external?: boolean; testID?: string }) {
+/** A link inside running text: accent, underlined. external adds ↗︎ and opens the browser. */
+// A link on a line of its own is a control, so it is 44 tall; one inside a sentence isn't.
+const ALONE = { alignSelf: 'flex-start', minHeight: MIN_TOUCH, paddingVertical: 10 } as const;
+
+export function TextLink({ href, children, token, weight, external = false, alone = false, testID }: { href: string; children: ReactNode; token?: TypeToken; weight?: TextProps['weight']; external?: boolean; alone?: boolean; testID?: string }) {
   const open = useOpen();
   return (
-    <Text token={token} weight={weight} tone="accent" accessibilityRole="link" onPress={() => open(href)} testID={testID}>
+    <Text token={token} weight={weight} tone="accent" accessibilityRole="link" onPress={() => open(href)} testID={testID} style={[{ textDecorationLine: 'underline' }, alone && ALONE]}>
       {children}
       {external ? ' ↗︎' : ''}
     </Text>
@@ -66,13 +98,13 @@ export function TextLink({ href, children, token, weight = 500, external = false
 }
 
 /** Action text with its citations (bills, amendments, roll calls) as in-app links. */
-export function CitedText({ text, congress, date, token = 'control', tone = 'text' }: { text?: string | null; congress: number; date?: string | null; token?: TypeToken; tone?: ColorToken }) {
+export function CitedText({ text, congress, date, token = 'small', tone = 'text', family }: { text?: string | null; congress: number; date?: string | null; token?: TypeToken; tone?: ColorToken; family?: TextProps['family'] }) {
   const open = useOpen();
   return (
-    <Text token={token} tone={tone}>
+    <Text token={token} tone={tone} family={family}>
       {citationSegments(text, congress, date).map((s, i) =>
         s.href ? (
-          <Text key={i} token={token} weight={500} tone="accent" accessibilityRole="link" onPress={() => open(s.href)}>
+          <Text key={i} token={token} family={family} tone="accent" accessibilityRole="link" onPress={() => open(s.href)} style={{ textDecorationLine: 'underline' }}>
             {s.text}
           </Text>
         ) : (
@@ -98,95 +130,28 @@ export function RowLink({ href, label, testID, children, style, onPress }: { hre
       testID={testID}
       disabled={!press}
       onPress={press}
-      style={({ pressed }) => [{ backgroundColor: pressed ? t.colors.surface2 : undefined, minHeight: MIN_TOUCH }, style]}
+      style={({ pressed }) => [{ backgroundColor: pressed ? t.colors.bg : undefined, minHeight: MIN_TOUCH }, style]}
     >
       {children}
     </Pressable>
   );
 }
 
-/** Rows in a card: dividers between, the standard inset. */
-export const rowStyle = (t: ReturnType<typeof useTheme>, first: boolean): ViewStyle => ({
-  borderTopWidth: first ? 0 : StyleSheet.hairlineWidth,
-  borderTopColor: t.colors.border,
-  paddingHorizontal: t.wide ? 24 : 20,
-  paddingVertical: 12,
-  gap: 4,
-});
-
 // ---------- headers ----------
 
-// The gold caps line over a title: "119th Congress", "H.R. 3684 · 117th Congress".
-export const Eyebrow = ({ children }: { children: ReactNode }) => (
-  <Text token="label" tone="gold" caps>
+// The line over a title: "119th Congress", "H.R. 3684 · 117th Congress".
+const Eyebrow = ({ children }: { children: ReactNode }) => (
+  <Text token="small" tone="muted" weight={700}>
     {children}
   </Text>
 );
 
-export function PageHeader({ eyebrow, title, blurb, actions }: { eyebrow?: ReactNode; title: string; blurb?: ReactNode; actions?: ReactNode }) {
+export function PageHeader({ eyebrow, title, blurb, actions }: { eyebrow?: ReactNode; title: string; blurb?: string; actions?: ReactNode }) {
   return (
     <View style={{ gap: 6 }}>
       {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-      <Text token="display" family="serif" accessibilityRole="header">
-        {title}
-      </Text>
-      {blurb ? <Text tone="muted">{blurb}</Text> : null}
+      <PageTitle title={title} intro={blurb} />
       {actions ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12, marginTop: 6 }}>{actions}</View> : null}
-    </View>
-  );
-}
-
-// "Bills / 117th Congress / H.R. 3684": the last item is the current page.
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
-  const open = useOpen();
-  return (
-    <View accessibilityRole="toolbar" accessibilityLabel="Breadcrumb" style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 2 }}>
-      {items.map(([text, href], i) => {
-        const last = i === items.length - 1;
-        return (
-          <View key={i} style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
-            {i > 0 && (
-              <Text token="control" tone="muted" hidden>
-                /
-              </Text>
-            )}
-            {href && !last ? (
-              <Pressable accessibilityRole="link" onPress={() => open(href)} hitSlop={10}>
-                <Text token="control" tone="accent">
-                  {text}
-                </Text>
-              </Pressable>
-            ) : (
-              <Text token="control" tone={last ? 'text' : 'muted'}>
-                {text}
-              </Text>
-            )}
-          </View>
-        );
-      })}
-    </View>
-  );
-}
-
-// A detail page's header: eyebrow (+ status pill), serif title, a sub line, actions.
-export function DetailHeader({ eyebrow, status, title, sub, actions, lead, size = 'lg' }: { eyebrow?: ReactNode; status?: ReactNode; title: string; sub?: ReactNode; actions?: ReactNode; lead?: ReactNode; size?: 'lg' | 'md' }) {
-  const t = useTheme();
-  return (
-    <View style={{ flexDirection: t.wide ? 'row' : 'column', gap: t.wide ? 32 : 16, alignItems: 'flex-start' }}>
-      {lead}
-      <View style={{ flex: t.wide ? 1 : undefined, gap: 10, alignSelf: 'stretch' }}>
-        {eyebrow || status ? (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
-            {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-            {status}
-          </View>
-        ) : null}
-        <Text token={size === 'md' && !t.wide ? 'title' : 'display'} family="serif" accessibilityRole="header">
-          {title}
-        </Text>
-        {sub ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16, rowGap: 6 }}>{sub}</View> : null}
-        {actions ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>{actions}</View> : null}
-      </View>
     </View>
   );
 }
@@ -201,116 +166,6 @@ export function OpenOn({ url, label = 'Open on congress.gov' }: { url?: string |
   );
 }
 
-// ---------- layout ----------
-
-// Main column and a rail on tablets; stacked on phones (rail after main), like the web.
-export function DetailLayout({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
-  const t = useTheme();
-  if (!t.wide)
-    return (
-      <View style={{ gap: 24 }}>
-        {children}
-        {aside}
-      </View>
-    );
-  return (
-    <View style={{ flexDirection: 'row', gap: 24, alignItems: 'flex-start' }}>
-      <View style={{ flex: 1, minWidth: 0, gap: 24 }}>{children}</View>
-      {aside ? <View style={{ width: 320, gap: 16 }}>{aside}</View> : null}
-    </View>
-  );
-}
-
-// A card. padded: the standard 20 (24 on tablets) inset.
-export function Panel({ children, padded = true, style, label }: { children: ReactNode; padded?: boolean; style?: StyleProp<ViewStyle>; label?: string }) {
-  const t = useTheme();
-  return (
-    <View
-      accessibilityLabel={label}
-      style={[
-        { backgroundColor: t.colors.surface, borderColor: t.colors.border, borderWidth: StyleSheet.hairlineWidth, borderRadius: t.radii.card, overflow: 'hidden' },
-        t.shadow.card,
-        padded && { padding: t.wide ? 24 : 20, gap: 14 },
-        style,
-      ]}
-    >
-      {children}
-    </View>
-  );
-}
-
-// A card's title row: heading, a muted blurb, and extras.
-export function PanelHead({ title, blurb, aside, level = 2 }: { title: ReactNode; blurb?: ReactNode; aside?: ReactNode; level?: 2 | 3 }) {
-  return (
-    <View style={{ gap: 6 }}>
-      <Text token={level === 2 ? 'heading' : 'control'} weight={level === 3 ? 600 : undefined} accessibilityRole="header">
-        {title}
-      </Text>
-      {blurb ? (
-        <Text token="small" tone="muted">
-          {blurb}
-        </Text>
-      ) : null}
-      {aside ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>{aside}</View> : null}
-    </View>
-  );
-}
-
-// The caps label strip at the top of a rail card ("LINKED RECORDS").
-export function CapsHead({ children }: { children: ReactNode }) {
-  const t = useTheme();
-  return (
-    <View style={{ backgroundColor: t.colors.surface2, paddingHorizontal: 20, paddingVertical: 14 }}>
-      <Text token="label" tone="muted" caps accessibilityRole="header">
-        {children}
-      </Text>
-    </View>
-  );
-}
-
-export function AsideCard({ title, children }: { title: ReactNode; children: ReactNode }) {
-  return (
-    <Panel padded={false}>
-      <CapsHead>{title}</CapsHead>
-      <View style={{ paddingHorizontal: 20, paddingVertical: 12, gap: 6 }}>{children}</View>
-    </Panel>
-  );
-}
-
-// "Linked records": other records this one cites, grouped by section; empty groups drop.
-export function LinkedRecords({ groups, title = 'Linked records' }: { groups: LinkedGroup[]; title?: string }) {
-  const t = useTheme();
-  const open = useOpen();
-  const shown = groups.map((g) => ({ ...g, items: g.items.filter((i) => i.label) })).filter((g) => g.items.length);
-  if (!shown.length) return null;
-  return (
-    <Panel padded={false}>
-      <CapsHead>{title}</CapsHead>
-      {shown.map((g) => (
-        <View key={g.section} style={{ borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.colors.border, paddingHorizontal: 20, paddingVertical: 12, gap: 6 }}>
-          <Text token="label" tone="gold">
-            {g.section}
-          </Text>
-          {g.items.map((it, i) =>
-            it.href ? (
-              <Pressable key={i} accessibilityRole="link" accessibilityHint={it.external ? 'Opens in the browser' : undefined} onPress={() => open(it.href!)} style={{ minHeight: 28, justifyContent: 'center' }}>
-                <Text token="control" tone="accent">
-                  {it.label}
-                  {it.external ? ' ↗︎' : ''}
-                </Text>
-              </Pressable>
-            ) : (
-              <Text key={i} token="control" tone="muted">
-                {it.label}
-              </Text>
-            ),
-          )}
-        </View>
-      ))}
-    </Panel>
-  );
-}
-
 const ttlText = (s: number) => (s >= 86400 ? `${Math.round(s / 86400)} day${s >= 172800 ? 's' : ''}` : s >= 3600 ? `${Math.round(s / 3600)} h` : `${Math.round(s / 60)} min`);
 
 // "Source": the API path a page shows and when it was fetched upstream.
@@ -318,72 +173,83 @@ export function SourceCard({ apiPath, senate = false }: { apiPath: string; senat
   const f = useFetchedAt(apiPath);
   const now = useClock();
   return (
-    <Panel style={{ gap: 6 }}>
-      <Text token="label" tone="muted" caps>
+    <View style={{ gap: 6 }}>
+      <Text token="small" tone="muted" weight={700}>
         Source
       </Text>
       <Text token="small" tone="muted" selectable>
         {senate ? `senate.gov roll-call XML · /api/${apiPath}` : `api.congress.gov/v3/${apiPath}`}
       </Text>
       {f ? (
-        <Text token="control" tone="muted">
+        <Text token="small" tone="muted">
           Fetched {ago(f.at, now)}
           {f.ttl ? ` · cached ${ttlText(f.ttl)}` : ''}
         </Text>
       ) : null}
-    </Panel>
+    </View>
   );
 }
 
 // ---------- filters ----------
 
-// "Filtered by [119th Congress ×] [House bills ×]": each chip drops its filter.
-export function FilterChips({ chips, aside }: { chips: Chip[]; aside?: ReactNode }) {
-  const t = useTheme();
-  const nav = useNavigator();
-  if (!chips.length && !aside) return null;
+// "Filtered by [119th Congress Remove] [House bills Remove]": each chip drops its filter.
+export function FilterChips({ chips }: { chips: Chip[] }) {
+  if (!chips.length) return null;
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
       {chips.length > 0 && (
-        <Text token="control" tone="muted">
+        <Text token="small" tone="muted">
           Filtered by
         </Text>
       )}
       {chips.map((c) => (
-        <Pressable
-          key={c.label}
-          accessibilityRole="button"
-          accessibilityLabel={`Remove filter ${c.label}`}
-          onPress={() => nav.push(c.href, { scroll: false })}
-          hitSlop={6}
-          style={({ pressed }) => ({
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: 6,
-            borderWidth: 1,
-            borderColor: t.colors.borderStrong,
-            backgroundColor: pressed ? t.colors.surface2 : t.colors.surface,
-            borderRadius: 999,
-            paddingLeft: 10,
-            paddingRight: 8,
-            paddingVertical: 5,
-          })}
-        >
-          <Text token="small">{c.label}</Text>
-          <Text token="small" tone="muted" hidden>
-            ✕
-          </Text>
-        </Pressable>
+        <FilterChip key={c.label} chip={c} />
       ))}
-      {aside ? <View style={{ marginLeft: 'auto' }}>{aside}</View> : null}
     </View>
+  );
+}
+
+function FilterChip({ chip }: { chip: Chip }) {
+  const t = useTheme();
+  const nav = useNavigator();
+  const focus = useFocusRing();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Remove filter ${chip.label}`}
+      onPress={() => nav.push(chip.href, { scroll: false })}
+      {...focus.handlers}
+      style={({ pressed }) => [
+        {
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 8,
+          minHeight: MIN_TOUCH,
+          maxWidth: '100%',
+          paddingHorizontal: 12,
+          paddingVertical: 6,
+          borderWidth: 1,
+          borderColor: t.colors.borderStrong,
+          backgroundColor: pressed ? t.colors.bg : t.colors.surface,
+        },
+        focus.ring,
+      ]}
+    >
+      <Text token="small" style={{ flexShrink: 1 }}>
+        {chip.label}
+      </Text>
+      <Text token="small" tone="accent" style={{ textDecorationLine: 'underline' }}>
+        Remove
+      </Text>
+    </Pressable>
   );
 }
 
 export function FilterGroup({ legend, children }: { legend: string; children: ReactNode }) {
   return (
     <View style={{ gap: 8 }} accessibilityLabel={legend}>
-      <Text token="label" tone="muted" caps accessibilityRole="header">
+      {/* the fields' own label: the same style and growth as "Congress" above it */}
+      <Text token="bodyStrong" accessibilityRole="header" maxFontSizeMultiplier={maxScale.control}>
         {legend}
       </Text>
       {children}
@@ -391,11 +257,13 @@ export function FilterGroup({ legend, children }: { legend: string; children: Re
   );
 }
 
-// The filter rail card (tablets) or the sheet's body (phones), with "Clear filters".
+// The filter column (tablets) or the sheet's body (phones), with "Clear filters".
 export function FilterPanel({ children, clearHref, onClear }: { children: ReactNode; clearHref?: string; onClear?: () => void }) {
+  const t = useTheme();
   const nav = useNavigator();
+  const focus = useFocusRing();
   return (
-    <Panel style={{ gap: 22 }}>
+    <View style={{ backgroundColor: t.colors.surface, borderWidth: 1, borderColor: t.colors.borderStrong, padding: t.wide ? 24 : 16, gap: 20 }}>
       {children}
       {clearHref ? (
         <Pressable
@@ -404,48 +272,86 @@ export function FilterPanel({ children, clearHref, onClear }: { children: ReactN
             onClear?.();
             nav.push(clearHref, { scroll: false });
           }}
-          style={{ minHeight: MIN_TOUCH, justifyContent: 'center', alignSelf: 'flex-start' }}
+          {...focus.handlers}
+          style={[{ minHeight: MIN_TOUCH, justifyContent: 'center', alignSelf: 'flex-start' }, focus.ring]}
         >
-          <Text token="control" tone="accent">
+          <Text token="bodyStrong" tone="accent" style={{ textDecorationLine: 'underline' }}>
             Clear filters
           </Text>
         </Pressable>
       ) : null}
-    </Panel>
+    </View>
   );
 }
 
-/** "Filters (2)": opens the phone filter sheet. */
-export function FiltersButton({ count, onPress }: { count: number; onPress: () => void }) {
+/** "Filters (2)": opens the phone filter sheet. Give the sheet the same ref as `returnTo`. */
+export function FiltersButton({ count, onPress, ref }: { count: number; onPress: () => void; ref?: RefObject<ComponentRef<typeof View> | null> }) {
   return (
-    <Button onPress={onPress} testID="filters-button" aria-label={count ? `Filters, ${count} active` : 'Filters'}>
-      {count ? `Filters · ${count}` : 'Filters'}
+    <Button ref={ref} onPress={onPress} testID="filters-button" aria-label={count ? `Filters, ${count} active` : 'Filters'}>
+      {count ? `Filters (${count})` : 'Filters'}
     </Button>
   );
 }
 
-// The phone's filter sheet: a bottom sheet over the screen with a Done button.
-export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+function focusOn(target?: RefObject<ComponentRef<typeof View> | null>) {
+  if (target?.current) AccessibilityInfo.sendAccessibilityEvent(target.current, 'focus');
+}
+
+// The phone's filter sheet, drawn like the library's Select sheet: square, against the
+// bottom, no motion, with a Done button. Screen reader focus goes to its title when it
+// opens and to `returnTo` (the Filters button) when it closes.
+export function Sheet({ open, onClose, title, returnTo, children }: { open: boolean; onClose: () => void; title: string; returnTo?: RefObject<ComponentRef<typeof View> | null>; children: ReactNode }) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
+  const sides = useSideInsets();
+  const heading = useRef<ComponentRef<typeof View>>(null);
+  // Android's Modal has no onDismiss, so the effect's cleanup runs as the sheet closes;
+  // the delay lets the screen's window take focus first.
+  useEffect(() => {
+    if (!open || Platform.OS === 'ios') return;
+    return () => void setTimeout(() => focusOn(returnTo), 100);
+  }, [open, returnTo]);
+  const scroll = useRef<ScrollViewInstance>(null);
+  // The keyboard shrinks the sheet, which can leave the focused field below its new end:
+  // bring the field and its label into view once the scroll view has its new size. A frame
+  // later, because Android lays out before it resizes the view and would stop short.
+  const showField = () => {
+    const field = TextInput.State.currentlyFocusedInput();
+    const inner = scroll.current?.getInnerViewRef();
+    if (field && inner) field.measureLayout(inner, (_x, y) => scroll.current?.scrollTo({ y: Math.max(0, y - 48), animated: false }));
+  };
   return (
-    <Modal visible={open} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable accessibilityLabel="Close" style={{ flex: 1, backgroundColor: 'rgba(10, 20, 40, 0.4)' }} onPress={onClose} />
-      <View style={{ maxHeight: '88%', backgroundColor: t.colors.bg, borderTopLeftRadius: t.radii.card * 2, borderTopRightRadius: t.radii.card * 2, paddingBottom: insets.bottom }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 12, paddingBottom: 4 }}>
-          <Text token="heading" accessibilityRole="header">
-            {title}
-          </Text>
-          <View style={{ marginLeft: 'auto' }}>
+    <Modal
+      visible={open}
+      transparent
+      animationType="none"
+      onRequestClose={onClose}
+      onShow={() => focusOn(heading)}
+      onDismiss={() => focusOn(returnTo)}
+      statusBarTranslucent
+      navigationBarTranslucent
+      testID="filter-sheet"
+    >
+      {/* Android's edge-to-edge window is not resized by the keyboard, so both platforms pad. */}
+      <KeyboardAvoidingView behavior="padding" style={{ flex: 1, justifyContent: 'flex-end' }}>
+        <Pressable accessibilityLabel="Close" accessibilityRole="button" onPress={onClose} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(11, 17, 28, 0.45)' }} />
+        <View
+          accessibilityViewIsModal
+          style={{ alignSelf: 'center', width: '100%', maxWidth: 560, maxHeight: '88%', backgroundColor: t.colors.surface, borderTopWidth: 1, borderTopColor: t.colors.borderStrong, paddingBottom: Math.max(insets.bottom, 12), ...sides }}
+        >
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingTop: 8, minHeight: 52 }}>
+            <View ref={heading} accessible accessibilityRole="header" accessibilityLabel={title} style={{ flex: 1 }}>
+              <Text token="bodyStrong">{title}</Text>
+            </View>
             <Button variant="quiet" onPress={onClose} testID="sheet-done">
               Done
             </Button>
           </View>
+          <ScrollView ref={scroll} testID="sheet-scroll" onLayout={() => requestAnimationFrame(showField)} style={{ flexShrink: 1 }} contentContainerStyle={{ padding: 16, paddingTop: 8, gap: 12 }} keyboardShouldPersistTaps="handled">
+            {children}
+          </ScrollView>
         </View>
-        <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 8, gap: 12 }} keyboardShouldPersistTaps="handled">
-          {children}
-        </ScrollView>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
@@ -467,50 +373,51 @@ export function CongressPicker({ path, congress }: { path: string; congress: num
 
 // ---------- charts and figures ----------
 
-// A chart in a card: title, blurb, legend, optional "Hide chart".
-export function ChartCard({ title, blurb, legend, hideable = false, children }: { title: ReactNode; blurb?: ReactNode; legend?: ReactNode; hideable?: boolean; children: ReactNode }) {
+// A chart on the page background: heading with "Hide chart", the sentence under it, then the
+// legend and the chart, which the button hides.
+export function ChartFigure({ title, blurb, legend, children }: { title: string; blurb: string; legend?: ReactNode; children: ReactNode }) {
   const [hidden, setHidden] = useState(false);
   return (
-    <Panel>
-      <PanelHead
-        title={title}
-        blurb={blurb}
-        aside={
-          legend || hideable ? (
-            <>
-              {!hidden && legend}
-              {hideable && (
-                <Button variant="quiet" onPress={() => setHidden((h) => !h)}>
-                  {hidden ? 'Show chart' : 'Hide chart'}
-                </Button>
-              )}
-            </>
-          ) : undefined
-        }
-      />
-      {!hidden && children}
-    </Panel>
+    <View style={{ gap: 8 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 16 }}>
+        <Text weight={700} accessibilityRole="header">
+          {title}
+        </Text>
+        <ChartToggle text={hidden ? 'Show chart' : 'Hide chart'} open={!hidden} onPress={() => setHidden((h) => !h)} />
+      </View>
+      <Text token="small" tone="muted">
+        {blurb}
+      </Text>
+      {!hidden && (
+        <>
+          {legend}
+          {children}
+        </>
+      )}
+    </View>
   );
 }
 
-// Legend swatches: dot, square, diamond or ring, colored by a CSS variable (var(--c-D)).
+// Legend swatches: dot, square, diamond or ring, colored by a CSS variable (var(--dem)).
 export function LegendItems({ items }: { items: { label: string; color: string; shape?: 'dot' | 'square' | 'diamond' | 'ring' }[] }) {
   const t = useTheme();
+  // the swatches grow with the text, up to the chart text's cap
+  const scale = Math.min(maxScale.chart, Math.max(1, useWindowDimensions().fontScale));
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 4 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       {items.map((it, i) => {
         const c = t.color(it.color);
         const shape: ViewStyle =
           it.shape === 'ring'
-            ? { borderRadius: 5, borderWidth: 2, borderColor: c }
+            ? { borderRadius: 5 * scale, borderWidth: 2, borderColor: c }
             : it.shape === 'square'
-              ? { borderRadius: 2, backgroundColor: c }
+              ? { backgroundColor: c }
               : it.shape === 'diamond'
-                ? { width: 8, height: 8, borderRadius: 1, backgroundColor: c, transform: [{ rotate: '45deg' }] }
-                : { borderRadius: 5, backgroundColor: c };
+                ? { width: 8 * scale, height: 8 * scale, backgroundColor: c, transform: [{ rotate: '45deg' }] }
+                : { borderRadius: 5 * scale, backgroundColor: c };
         return (
           <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-            <View style={[{ width: 10, height: 10 }, shape]} />
+            <View style={[{ width: 10 * scale, height: 10 * scale }, shape]} />
             <Text token="small" tone="muted">
               {it.label}
             </Text>
@@ -525,10 +432,10 @@ export function LegendItems({ items }: { items: { label: string; color: string; 
 export function KeyRequired({ what = 'This chart' }: { what?: string }) {
   const t = useTheme();
   return (
-    <View testID="key-required" style={{ borderWidth: 1, borderStyle: 'dashed', borderColor: t.colors.borderStrong, backgroundColor: t.colors.bg, borderRadius: t.radii.control, paddingHorizontal: 16, paddingVertical: 20 }}>
-      <Text token="control" tone="muted" style={{ textAlign: 'center' }}>
+    <View testID="key-required" style={{ borderWidth: 1, borderStyle: 'dashed', borderColor: t.colors.borderStrong, backgroundColor: t.colors.bg, paddingHorizontal: 16, paddingVertical: 20 }}>
+      <Text token="small" tone="muted" style={{ textAlign: 'center' }}>
         {what} needs a congress.gov API key: the demo key allows about 10 requests an hour.{' '}
-        <Text token="control" tone="accent" accessibilityRole="link" onPress={() => openExternal('https://api.congress.gov/sign-up/')}>
+        <Text token="small" tone="accent" accessibilityRole="link" onPress={() => openExternal('https://api.congress.gov/sign-up/')}>
           Get a free key
         </Text>
       </Text>
@@ -539,76 +446,24 @@ export function NeedsKey({ what, children }: { what?: string; children: ReactNod
   return useDemoKey() ? <KeyRequired what={what} /> : <>{children}</>;
 }
 
-// Big numbers in tiles (roll-call totals). A tile with href is a link.
-export function StatTiles({ tiles }: { tiles: { n: ReactNode; label: string; tone?: 'yes' | 'no' | 'muted' | 'ink'; href?: string }[] }) {
-  const t = useTheme();
-  const open = useOpen();
+// ---------- loading and failure ----------
+
+/** A request that failed, with a way to try it again when there is one. */
+export function Failed({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-      {tiles.map((x, i) => {
-        const tone: ColorToken = x.tone === 'yes' ? 'yes' : x.tone === 'no' ? 'no' : x.tone === 'muted' ? 'muted' : 'text';
-        const box: ViewStyle = { flexGrow: 1, flexBasis: t.wide ? 160 : '40%', gap: 2, borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, borderRadius: t.radii.card, paddingHorizontal: 20, paddingVertical: 16 };
-        const inner = (
-          <>
-            <Text token="figure" tone={tone} num>
-              {x.n}
-            </Text>
-            <Text token="control" tone="muted">
-              {x.label}
-            </Text>
-          </>
-        );
-        return x.href ? (
-          <Pressable key={i} accessibilityRole="link" onPress={() => open(x.href!)} style={box}>
-            {inner}
-          </Pressable>
-        ) : (
-          <View key={i} accessible style={box}>
-            {inner}
-          </View>
-        );
-      })}
-    </View>
+    <Notice urgent action={onRetry && <Button onPress={onRetry}>Try again</Button>}>
+      {toError(error).message}
+    </Notice>
   );
 }
 
-// Progress strip of dots (bill): done stages in accent, the final one in success.
-export function ProgressStrip({ steps, label = 'Progress' }: { steps: { label: string; date?: string; done: boolean; final?: boolean; halted?: boolean }[]; label?: string }) {
-  const t = useTheme();
-  const summary = `${label}: ${steps.map((s) => `${s.label}${s.done ? ' done' : s.halted ? ' halted' : ' not yet'}${s.date ? ` ${s.date}` : ''}`).join(', ')}`;
+/** A section's body while its sub-list loads or after it failed. "Try again" reads that list
+ * alone when the list can (`state.retry`), else what `onRetry` does. */
+export function PanelState({ state, onRetry, children }: { state: PartState & { retry?: () => void }; onRetry?: () => void; children: () => ReactNode }) {
   return (
-    <View
-      accessible
-      accessibilityLabel={summary}
-      style={{ flexDirection: 'row', gap: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: t.colors.border, backgroundColor: t.colors.surface, borderRadius: t.radii.card, paddingHorizontal: 8, paddingVertical: 16 }}
-    >
-      {steps.map((s, i) => {
-        const dot: ViewStyle = s.halted
-          ? { backgroundColor: t.colors.danger, borderColor: t.colors.danger }
-          : s.done
-            ? { backgroundColor: s.final ? t.colors.success : t.colors.accent, borderColor: s.final ? t.colors.success : t.colors.accent }
-            : { backgroundColor: t.colors.surface, borderColor: t.colors.borderStrong };
-        return (
-          <View key={i} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
-            <View style={[{ width: 16, height: 16, borderRadius: 8, borderWidth: 2 }, dot]} />
-            {/* RN Text: the one-word stage names shrink to fit their column instead of breaking mid-word. */}
-            <RNText
-              numberOfLines={s.label.includes(' ') ? 2 : 1}
-              adjustsFontSizeToFit
-              minimumFontScale={0.7}
-              style={[t.text('caption', { weight: s.done ? 600 : 400 }), { color: s.done ? t.colors.text : t.colors.muted, textAlign: 'center', alignSelf: 'stretch' }]}
-            >
-              {s.label}
-            </RNText>
-            {s.date ? (
-              <Text token="caption" tone="muted" num style={{ textAlign: 'center' }}>
-                {s.date}
-              </Text>
-            ) : null}
-          </View>
-        );
-      })}
-    </View>
+    <Part state={state} onRetry={state.retry ?? onRetry}>
+      {children}
+    </Part>
   );
 }
 
@@ -616,45 +471,31 @@ export function ProgressStrip({ steps, label = 'Progress' }: { steps: { label: s
 
 // On every screen in demo mode, and whenever congress.gov answers 429.
 export function DemoBanner() {
-  const t = useTheme();
   const demoKey = useDemoKey();
   const until = useRateLimit();
   const now = useClock(15_000);
   const limited = until != null && until > now;
   if (!demoKey && !limited) return null;
   const retry = limited ? new Date(until).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '';
-  const tone = limited ? 'danger' : 'warning';
   return (
-    <View
-      testID="demo-banner"
-      accessibilityRole={limited ? 'alert' : 'summary'}
-      style={{ backgroundColor: t.colors[limited ? 'dangerSoft' : 'warningSoft'], borderRadius: t.radii.card, paddingHorizontal: 14, paddingVertical: 10, gap: 4 }}
-    >
-      <Text token="control" tone={tone}>
-        {limited ? (
-          <>
-            <Text token="control" weight={700} tone={tone}>
-              Rate limit reached.
-            </Text>{' '}
-            congress.gov is refusing requests until about {retry}; screens show what is cached.
-          </>
-        ) : (
-          <>
-            <Text token="control" weight={700} tone={tone}>
-              Demo key.
-            </Text>{' '}
-            Limited to about 10 requests an hour, so counts and charts are off.
-          </>
-        )}
-        {demoKey ? (
-          <>
-            {' '}
-            <Text token="control" weight={600} tone={tone} accessibilityRole="link" onPress={() => openExternal('https://api.congress.gov/sign-up/')} style={{ textDecorationLine: 'underline' }}>
-              Get a free key
-            </Text>
-          </>
-        ) : null}
-      </Text>
+    <View testID="demo-banner">
+      <Notice
+        urgent={limited}
+        title={limited ? 'Rate limit reached.' : 'Demo key.'}
+        action={
+          demoKey && (
+            <Pressable accessibilityRole="link" onPress={() => openExternal('https://api.congress.gov/sign-up/')} style={{ minHeight: MIN_TOUCH, justifyContent: 'center' }}>
+              <Text token="small" style={{ textDecorationLine: 'underline' }}>
+                Get a free key
+              </Text>
+            </Pressable>
+          )
+        }
+      >
+        {limited
+          ? `congress.gov is refusing requests until about ${retry}; screens show what is cached.`
+          : 'Limited to about 10 requests an hour, so counts and charts are off.'}
+      </Notice>
     </View>
   );
 }
@@ -675,12 +516,101 @@ export function Footer() {
 
 // Scroll the screen to a view inside it (the web's scrollIntoView): a chart bar to its
 // roll call, a fingerprint tile to its bill list.
-type ScrollTo = (target: RefObject<ComponentRef<typeof View> | null>) => void;
+type ScrollTo = (target: RefObject<ComponentRef<typeof View> | null>, animated?: boolean) => void;
 const ScrollToContext = createContext<ScrollTo>(() => {});
 export const useScrollTo = () => useContext(ScrollToContext);
 
+/** The font scale from which the bill list and bill screen stack their rows: 1.3, less a
+ * hair, since Android reports its 1.3 setting as 1.2999999523. */
+export const STACK_FROM = 1.29;
+
+// The blocks a screen wants kept on screen when its width changes (a rotation), in reading
+// order. ScreenScroll notes which one is at the top and how far into it, and goes back there
+// once the new width has laid out. Past a block's end (content between two blocks, such as a
+// record page's frames) it notes how far along the way to the next block instead.
+type Blocks = RefObject<ComponentRef<typeof View> | null>[];
+const KeepPlaceContext = createContext<(blocks: Blocks) => void>(() => {});
+export function useKeepPlace(blocks: Blocks) {
+  const keep = useContext(KeepPlaceContext);
+  useEffect(() => keep(blocks));
+}
+
+/** How long a new width takes to lay out before its place is scrolled to. */
+export const RELAYOUT_MS = 150;
+
+function usePlace(scroll: RefObject<ScrollViewInstance | null>) {
+  const { width } = useWindowDimensions();
+  const blocks = useRef<Blocks>([]);
+  const place = useRef<{ block: Blocks[number]; next?: Blocks[number]; into: number }>(undefined);
+  // The scroll view's width when the place was noted: a scroll at another width is the
+  // relayout's own, and says nothing about where the reader was.
+  const noted = useRef<number>(undefined);
+  const moving = useRef(false);
+  const measure = useCallback(
+    (block: Blocks[number], done: (y: number, height: number) => void) => {
+      const inner = scroll.current?.getInnerViewRef();
+      if (inner) block.current?.measureLayout(inner, (_x, y, _w, h) => done(y, h || 1));
+    },
+    [scroll],
+  );
+  const onScroll = useCallback(
+    (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      const { contentOffset, layoutMeasurement } = e.nativeEvent;
+      if (moving.current || (noted.current !== undefined && layoutMeasurement.width !== noted.current)) return;
+      noted.current = layoutMeasurement.width;
+      // Above the first block (the title) the offset itself holds its place.
+      place.current = undefined;
+      const at = contentOffset.y;
+      let above: { block: Blocks[number]; y: number; height: number } | undefined;
+      let below: { block: Blocks[number]; y: number } | undefined;
+      const note = () => {
+        if (!above) return;
+        const end = above.y + above.height;
+        place.current =
+          below && at > end && below.y > end
+            ? { block: above.block, next: below.block, into: (at - end) / (below.y - end) }
+            : { block: above.block, into: (at - above.y) / above.height };
+      };
+      for (const block of blocks.current)
+        measure(block, (y, height) => {
+          if (y <= at) {
+            if (!above || y > above.y) above = { block, y, height };
+          } else if (!below || y < below.y) below = { block, y };
+          note();
+        });
+    },
+    [measure],
+  );
+  const before = useRef(width);
+  useEffect(() => {
+    if (before.current === width) return;
+    before.current = width;
+    moving.current = true;
+    const timer = setTimeout(() => {
+      moving.current = false;
+      noted.current = undefined;
+      const p = place.current;
+      if (!p) return;
+      const go = (to: number) => scroll.current?.scrollTo({ y: to, animated: false });
+      measure(p.block, (y, height) => {
+        if (!p.next) go(y + p.into * height);
+        else measure(p.next, (next) => go(y + height + p.into * (next - y - height)));
+      });
+    }, RELAYOUT_MS);
+    return () => clearTimeout(timer);
+  }, [width, measure, scroll]);
+  const keep = useCallback((next: Blocks) => void (blocks.current = next), []);
+  return { keep, onScroll };
+}
+
+// How far the fills above and below a banded screen reach: further than any overscroll.
+const OVERSCROLL = 1000;
+
 // A screen: its header title (with a Share button for the page's web URL), the banner,
 // content in a scroll view with pull to refresh (a forced refetch), and the footer.
+// `band` (a record page's RecordHero) runs edge to edge above the padded content. Then
+// the scroll view itself is masthead, so pulling down continues the header, and the
+// content (with a fill under it, for a bounce past the end) is the page background.
 export function ScreenScroll({
   title,
   children,
@@ -688,8 +618,10 @@ export function ScreenScroll({
   refreshing = false,
   share = true,
   testID,
+  band,
 }: {
   title: string;
+  band?: ReactNode;
   children: ReactNode;
   share?: boolean;
   onRefresh?: () => void;
@@ -699,28 +631,68 @@ export function ScreenScroll({
   const t = useTheme();
   const href = useCurrentHref();
   const ref = useRef<ScrollViewInstance>(null);
-  const scrollTo = useCallback<ScrollTo>((target) => {
+  // How far down the window the screen starts (under the header), for KeyboardAvoidingView.
+  const box = useRef<ComponentRef<typeof View>>(null);
+  const [top, setTop] = useState(0);
+  const scrollTo = useCallback<ScrollTo>((target, animated = true) => {
     const sv = ref.current;
     const inner = sv?.getInnerViewRef();
     if (!sv || !inner || !target.current) return;
-    target.current.measureLayout(inner, (_x, y) => sv.scrollTo({ y: Math.max(0, y - 8), animated: true }));
+    target.current.measureLayout(inner, (_x, y) => sv.scrollTo({ y: Math.max(0, y - 8), animated }));
   }, []);
+  const place = usePlace(ref);
+  const pad = { padding: t.wide ? 24 : 16, gap: 18, paddingBottom: 32 };
+  // A band stays edge to edge, so under one the insets go around its content, not the screen.
+  const sides = useSideInsets();
+  const spinner = band ? t.colors.onMasthead : t.colors.accent;
+  const content = (
+    <>
+      <DemoBanner />
+      {children}
+      <Footer />
+    </>
+  );
   return (
-    <Screen>
+    <Screen style={band ? undefined : sides}>
       <Stack.Screen options={{ title, headerRight: share ? () => <ShareButton href={href} title={title} /> : undefined }} />
       <ScrollToContext value={scrollTo}>
-      <ScrollView
-        ref={ref}
-        testID={testID}
-        contentContainerStyle={{ padding: t.wide ? 24 : 16, gap: 18, paddingBottom: 32 }}
-        onScrollBeginDrag={() => hideChartTip()}
-        keyboardShouldPersistTaps="handled"
-        refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={t.colors.accent} colors={[t.colors.accent]} /> : undefined}
-      >
-        <DemoBanner />
-        {children}
-        <Footer />
-      </ScrollView>
+      <KeepPlaceContext value={place.keep}>
+      {/* Keeps a focused field above the keyboard: the inset on iOS, padding on Android,
+          whose edge-to-edge window the keyboard covers without resizing it. */}
+      <View ref={box} testID="keyboard-box" style={{ flex: 1 }} onLayout={() => measureTop(box.current, setTop)}>
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'android' ? 'padding' : undefined} keyboardVerticalOffset={top}>
+          <ScrollView
+            ref={ref}
+            testID={testID}
+            style={band ? { backgroundColor: t.colors.masthead } : undefined}
+            contentContainerStyle={band ? { flexGrow: 1, backgroundColor: t.colors.bg } : pad}
+            onScrollBeginDrag={() => hideChartTip()}
+            onScroll={place.onScroll}
+            scrollEventThrottle={100}
+            keyboardShouldPersistTaps="handled"
+            automaticallyAdjustKeyboardInsets
+            refreshControl={
+              // Android draws the arrow on its own disc: masthead under a banded screen's.
+              onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={spinner} colors={[spinner]} progressBackgroundColor={band ? t.colors.masthead : undefined} /> : undefined
+            }
+          >
+            {band ? (
+              <>
+                <View testID="band-inset" style={[{ backgroundColor: t.colors.band }, sides]}>
+                  {band}
+                </View>
+                <View testID="content-inset" style={sides}>
+                  <View style={pad}>{content}</View>
+                </View>
+                <View testID="overscroll-fill" pointerEvents="none" style={{ position: 'absolute', top: '100%', left: 0, right: 0, height: OVERSCROLL, backgroundColor: t.colors.bg }} />
+              </>
+            ) : (
+              content
+            )}
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </View>
+      </KeepPlaceContext>
       </ScrollToContext>
     </Screen>
   );

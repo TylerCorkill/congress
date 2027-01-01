@@ -72,7 +72,7 @@ const appConfig = ({ config }: ConfigContext): ExpoConfig => ({
   },
   android: {
     package: BUNDLE_ID,
-    adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: colors.light.navy },
+    adaptiveIcon: { foregroundImage: './assets/adaptive-icon.png', backgroundColor: colors.light.masthead },
     // Expo's template permissions the app doesn't use (it reads no files and draws no
     // overlays; debug builds keep the overlay permission through their own manifest).
     // The release manifest asks only for INTERNET (and VIBRATE, a normal permission).
@@ -96,8 +96,8 @@ const appConfig = ({ config }: ConfigContext): ExpoConfig => ({
       {
         image: './assets/splash-icon.png',
         imageWidth: 160,
-        backgroundColor: colors.light.navy,
-        dark: { image: './assets/splash-icon.png', backgroundColor: colors.dark.navy },
+        backgroundColor: colors.light.masthead,
+        dark: { image: './assets/splash-icon.png', backgroundColor: colors.dark.masthead },
       },
     ],
     ['expo-build-properties', { android: { usesCleartextTraffic: cleartext } }],

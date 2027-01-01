@@ -1,7 +1,7 @@
 import { memo, useMemo, useState, type ReactElement } from 'react';
 import { Pressable, useWindowDimensions } from 'react-native';
 import Svg, { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
-import type { Palette } from '@congress/ui/tokens';
+import { type, type Palette } from '@congress/ui/tokens';
 import { tipText, type Mark, type MarkStyle, type Scene } from '@congress/core/charts/scene';
 import { FACES, useTheme } from '~/theme';
 import { resolveColor } from './colors';
@@ -10,24 +10,24 @@ import { hideChartTip, showChartTip, useChartId, useChartTip } from './tip';
 // Draws a chart Scene (@congress/core/charts/scene) with react-native-svg: the same marks
 // the web draws as <svg> (apps/web/components/charts/draw.tsx), with the web's .chart
 // class styles (app/globals.css) as CLASS_STYLES. Marks render once per scene/scheme (a
-// memoised tree, no handler per mark, so heatmaps and treemaps with hundreds of marks stay
+// memoised tree, no handler per mark, so charts with hundreds of marks stay
 // cheap); a single Pressable over the chart hit-tests a tap against the targets' shapes
 // and shows the tip (./tip.tsx).
 
 /** How much chart text follows the system font size: up to 1.35×, so labels stay in their margins. */
 export const useChartFontScale = () => Math.min(1.35, Math.max(1, useWindowDimensions().fontScale));
 
-type ClassStyle = MarkStyle & { strokeDasharray?: number[]; strokeOpacity?: number; strokeLinecap?: 'round'; strokeLinejoin?: 'round'; font?: 'caption' | 'label'; weight?: 400 | 500 | 600; none?: boolean };
+type ClassStyle = MarkStyle & { strokeDasharray?: number[]; strokeLinecap?: 'round'; strokeLinejoin?: 'round'; font?: 'chart'; weight?: 400 | 700; none?: boolean };
 
 // app/globals.css's `.chart .<class>` rules.
 const CLASS_STYLES: Record<string, ClassStyle> = {
   grid: { stroke: 'var(--border)', strokeWidth: 1 },
   'grid base': { stroke: 'var(--muted)', strokeOpacity: 0.5, strokeWidth: 1 },
   'grid mid': { stroke: 'var(--muted)', strokeOpacity: 0.6, strokeWidth: 1, strokeDasharray: [3, 3] },
-  tick: { fill: 'var(--muted)', font: 'caption', weight: 500 },
-  'tick faint': { fill: 'var(--muted)', font: 'caption', weight: 500, opacity: 0.75 },
-  lbl: { fill: 'var(--text)', font: 'label', weight: 600 },
-  'lbl off': { fill: 'var(--muted)', font: 'label', weight: 400 },
+  tick: { fill: 'var(--muted)', font: 'chart', weight: 400 },
+  'tick faint': { fill: 'var(--muted)', font: 'chart', weight: 400, opacity: 0.75 },
+  lbl: { fill: 'var(--text)', font: 'chart', weight: 700 },
+  'lbl off': { fill: 'var(--muted)', font: 'chart', weight: 400 },
   track: { stroke: 'var(--border)', strokeWidth: 1, strokeDasharray: [2, 4] },
   bar: { opacity: 0.4 },
   dot: { stroke: 'var(--surface)', strokeWidth: 2 },
@@ -41,22 +41,24 @@ const CLASS_STYLES: Record<string, ClassStyle> = {
 };
 // 'grid ' / 'lbl ' (an empty modifier) is the plain class.
 const classStyle = (cls?: string): ClassStyle => (cls ? (CLASS_STYLES[cls.trim().replace(/\s+/g, ' ')] ?? CLASS_STYLES[cls.trim().split(' ')[0]] ?? {}) : {});
-const FONT_PX = { caption: 11, label: 12 } as const;
+// The web's `.on-page .chart .dot`: on the page background a dot's ring takes its colour.
+const ON_PAGE: Record<string, ClassStyle> = { dot: { stroke: 'var(--bg)' }, seg: { stroke: 'var(--bg)' } };
+const FONT_PX = { chart: type.phone.chart.fontSize } as const;
 
-function drawMarks(marks: Mark[], palette: Palette, scale: number, keyPrefix = ''): ReactElement[] {
+function drawMarks(marks: Mark[], palette: Palette, scale: number, onPage: boolean, keyPrefix = ''): ReactElement[] {
   const out: ReactElement[] = [];
   marks.forEach((m, i) => {
     const key = keyPrefix + i;
     const c = classStyle(m.cls);
     if (c.none) return;
-    const s = { ...c, ...m.style };
+    const s = { ...c, ...(onPage && m.cls ? ON_PAGE[m.cls] : undefined), ...m.style };
     const col = (v?: string) => (v === 'none' ? 'none' : resolveColor(v, palette));
     const paint = {
       fill: col(s.fill),
       fillOpacity: s.fillOpacity,
       stroke: col(s.stroke),
       strokeWidth: s.strokeWidth,
-      strokeOpacity: c.strokeOpacity,
+      strokeOpacity: s.strokeOpacity,
       strokeDasharray: c.strokeDasharray,
       strokeLinecap: c.strokeLinecap,
       strokeLinejoin: c.strokeLinejoin,
@@ -76,7 +78,7 @@ function drawMarks(marks: Mark[], palette: Palette, scale: number, keyPrefix = '
         out.push(<Path key={key} {...paint} fill={paint.fill ?? 'none'} d={m.d} />);
         break;
       case 'text': {
-        const font = c.font ?? 'caption';
+        const font = c.font ?? 'chart';
         out.push(
           <SvgText
             key={key}
@@ -95,7 +97,7 @@ function drawMarks(marks: Mark[], palette: Palette, scale: number, keyPrefix = '
         break;
       }
       case 'g':
-        out.push(<G key={key}>{drawMarks(m.marks, palette, scale, `${key}.`)}</G>);
+        out.push(<G key={key}>{drawMarks(m.marks, palette, scale, onPage, `${key}.`)}</G>);
         break;
     }
   });
@@ -148,12 +150,12 @@ function hitTest(regions: Region[], x: number, y: number): number | null {
   return best ? best.t : null;
 }
 
-const Marks = memo(function Marks({ marks, palette, scale }: { marks: Mark[]; palette: Palette; scale: number }) {
-  return <>{drawMarks(marks, palette, scale)}</>;
+const Marks = memo(function Marks({ marks, palette, scale, onPage }: { marks: Mark[]; palette: Palette; scale: number; onPage: boolean }) {
+  return <>{drawMarks(marks, palette, scale, onPage)}</>;
 });
 
 /** A Scene as react-native-svg, with tap-to-inspect. `onPick` gets a chosen mark's pick. */
-export function SceneView<P>({ scene, onPick }: { scene: Scene<P>; onPick?: (pick: P) => void }) {
+export function SceneView<P>({ scene, onPick, onPage = false }: { scene: Scene<P>; onPick?: (pick: P) => void; onPage?: boolean }) {
   const t = useTheme();
   const scale = useChartFontScale();
   const id = useChartId();
@@ -167,6 +169,8 @@ export function SceneView<P>({ scene, onPick }: { scene: Scene<P>; onPick?: (pic
   return (
     <Pressable
       accessible={false}
+      // Android still offers a pressable view to TalkBack, with no name: the chart's words are its sibling's
+      importantForAccessibility="no-hide-descendants"
       onPress={(e) => {
         const { locationX: x, locationY: y, pageX, pageY } = e.nativeEvent;
         if (scrub && x >= scrub.x - SLOP && x <= scrub.x + scrub.width + SLOP && y >= scrub.y && y <= scrub.y + scrub.height) {
@@ -186,8 +190,8 @@ export function SceneView<P>({ scene, onPick }: { scene: Scene<P>; onPick?: (pic
       }}
     >
       <Svg width={scene.w} height={scene.h} viewBox={`0 0 ${scene.w} ${scene.h}`} accessible={false}>
-        <Marks marks={scene.marks} palette={t.colors} scale={scale} />
-        {best && <Marks marks={best.marks} palette={t.colors} scale={scale} />}
+        <Marks marks={scene.marks} palette={t.colors} scale={scale} onPage={onPage} />
+        {best && <Marks marks={best.marks} palette={t.colors} scale={scale} onPage={onPage} />}
       </Svg>
     </Pressable>
   );
