@@ -11,7 +11,6 @@ import {
   marginsTable,
   monthBarsScene,
   monthBarsTable,
-  PARTY_MAP_LEGEND,
   partyMapScene,
   partyMapTable,
   RECORD_LEGEND,
@@ -54,17 +53,16 @@ export function PartyMap({
   points,
   onSelect,
   label,
-  legend = PARTY_MAP_LEGEND,
+  legend,
 }: {
   points: PartyPoint[];
   onSelect: (i: number) => void;
   label?: string;
-  /** Legend items; null hides it (when the card shows its own). */
-  legend?: LegendItem[] | null;
+  legend: LegendItem[];
 }) {
   return (
     <>
-      {legend && <Legend items={legendOf(legend)} />}
+      <Legend items={legendOf(legend)} />
       <ChartFrame draw={(w) => <SceneSvg scene={partyMapScene({ points, label }, w)} onPick={onSelect} />} table={() => partyMapTable({ points })} />
     </>
   );

@@ -93,6 +93,19 @@ describe('AmendmentView', () => {
     expect(headings()).toEqual(['How it got here', 'At a glance']);
   });
 
+  test('no vote section comes and goes while the actions load', async () => {
+    const voice = { actionDate: '2025-07-01', text: 'Amendment SA 2849 agreed to in Senate by Voice Vote.' };
+    const r = routes({ latestAction: voice }, [voice]);
+    stub = stubFetch(r);
+    const release = stub.hold(`${S}/actions`);
+    renderWithStore(<AmendmentView congress={119} type="samdt" number="2849" />);
+    await screen.findByRole('heading', { level: 1, name: 'Amendment to H.R. 1' });
+    expect(headings()).not.toContain('The vote');
+    release();
+    await screen.findByText('At a glance');
+    expect(headings()).not.toContain('The vote');
+  });
+
   test('an amendment to an amendment, and a treaty amendment', async () => {
     const voice = { actionDate: '2025-07-01', text: 'Amendment SA 2849 agreed to in Senate by Voice Vote.' };
     const view = show(routes({ amendedAmendment: { congress: 119, type: 'SAMDT', number: '2360' }, latestAction: voice }, [voice]));

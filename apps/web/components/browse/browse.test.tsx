@@ -8,7 +8,7 @@ import { HUB } from '@congress/core/browse/collection';
 import type { RowConfig } from '@congress/core/browse/rows';
 import { CollectionView, HubView } from './BrowseViews';
 import { COLLECTION_VIZ, COLLECTIONS } from './collections';
-import { ItemList, MeetingStatusPill, MemberCards } from './common';
+import { ItemList, MemberCards } from './common';
 
 jest.mock('@congress/core/browse/collection', () => ({ ...jest.requireActual<object>('@congress/core/browse/collection'), useCollectionView: jest.fn() }));
 jest.mock('./collections', () => ({
@@ -111,7 +111,7 @@ describe('ItemList', () => {
   });
 });
 
-describe('MemberCards and MeetingStatusPill', () => {
+describe('MemberCards', () => {
   test('cards with district, join and withdrawal dates; empty list', () => {
     const { rerender } = renderWithStore(
       <MemberCards
@@ -135,8 +135,6 @@ describe('MemberCards and MeetingStatusPill', () => {
     expect(screen.queryByText(/undefined/)).toBeNull();
     rerender(<MemberCards />);
     expect(screen.queryByRole('link')).toBeNull();
-    rerender(<MeetingStatusPill s="Cancelled" />);
-    expect(screen.getByText('Cancelled')).toBeInTheDocument();
   });
 });
 

@@ -2,12 +2,12 @@
 
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
-import { Button, CountList, Empty, ErrorBox, Frame, LoadingRows, Pager, RadioGroup, RecordList, SearchField, Select, type ListRecord } from '@congress/ui';
+import { Button, CountList, Empty, ErrorBox, Frame, LoadingRows, PageTitle, Pager, RadioGroup, RecordList, SearchField, Select, type ListRecord } from '@congress/ui';
 import { BILL_LIMITS, billSortOptions, billTypeOptions, useBillsView, type BillsChamber, type BillsParams } from '@congress/core/views/bills';
 import { useCongressCounts } from '@congress/core/views/congressCounts';
 import { toError } from '@congress/core/fetching';
 import { keepOnClick, useKeptFocus, useLandFocus, type Keep } from '../keepFocus';
-import { CongressPicker, FilterChips, ListPage, MoreFilters, PageHeader } from '../page';
+import { CongressPicker, FilterChips, ListPage, MoreFilters } from '../page';
 import { PreviousLink } from '../ui';
 import { FrontLeadStory, FrontStories } from './bills/FrontPage';
 
@@ -46,7 +46,7 @@ export function BillsView(props: BillsParams) {
       {/* From 1100px the frame is top right beside the title, or beside the front page's lead,
           which takes the title's place; below, it follows it. */}
       <div className="grid grid-cols-1 items-start gap-6 desktop:grid-cols-[minmax(0,1fr)_350px] desktop:gap-16">
-        {frontPage.lead ? <FrontLeadStory lead={frontPage.lead} /> : <PageHeader title="Bills" />}
+        {frontPage.lead ? <FrontLeadStory lead={frontPage.lead} /> : <PageTitle title="Bills" />}
         {soFar && (
           <Frame title={soFar.title}>
             <CountList counts={soFar.counts} />

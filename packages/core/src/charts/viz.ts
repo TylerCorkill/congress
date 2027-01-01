@@ -13,9 +13,8 @@ import { countTicks, fmtUTC, g, line, pct, r1, rect, text, timeTicks, type Color
 
 // ---------- party-line map ----------
 
-// The caller gives a point's colour (default: the text colour) and shape: a see-through
-// 'dot' (default), an open 'ring', or a 'solid' dot with the surface around it.
-export type PartyPoint = { d: number; r: number; passed: boolean; tip: Tip; color?: Color; shape?: 'dot' | 'ring' | 'solid' };
+// The caller gives a point's shape: a see-through 'dot' (default) or an open 'ring'.
+export type PartyPoint = { d: number; r: number; passed: boolean; tip: Tip; shape?: 'dot' | 'ring' };
 export const QUADRANTS: [string, string, (p: { d: number; r: number }) => boolean][] = [
   ['consensus', 'Consensus', (p) => p.d >= 0.5 && p.r >= 0.5],
   ['rep', 'Republican party line', (p) => p.d < 0.5 && p.r >= 0.5],
@@ -23,20 +22,14 @@ export const QUADRANTS: [string, string, (p: { d: number; r: number }) => boolea
   ['against', 'Both against', (p) => p.d < 0.5 && p.r < 0.5],
 ];
 export const PARTY_MAP_LABEL = 'Each roll call by the share of Democrats and Republicans voting Yea';
-export const PARTY_MAP_LEGEND: LegendItem[] = [
-  { color: 'var(--c-pass)', text: 'Passed or agreed to' },
-  { color: 'var(--c-fail)', text: 'Failed' },
-];
-
 const DOT_STYLE = {
   dot: (c: Color): MarkStyle => ({ fill: c, fillOpacity: 0.32, stroke: c, strokeOpacity: 0.7, strokeWidth: 1 }),
   // The unpainted fill still takes the pointer.
   ring: (c: Color): MarkStyle => ({ fill: c, fillOpacity: 0, stroke: c, strokeWidth: 1.5 }),
-  solid: (c: Color): MarkStyle => ({ fill: c, fillOpacity: 0.7 }),
 };
 
 export function partyMapScene({ points, label = PARTY_MAP_LABEL }: { points: PartyPoint[]; label?: string }, w: number): Scene {
-  // Failed votes last so the rarer color stays visible.
+  // Failed votes last, drawn over the rest.
   const order = points.map((_, i) => i).sort((a, b) => Number(points[a].passed === false) - Number(points[b].passed === false));
   const narrow = w < 500;
   const CAPTION = 26; // the Democrats' axis title, above the plot
@@ -65,7 +58,7 @@ export function partyMapScene({ points, label = PARTY_MAP_LABEL }: { points: Par
   for (const i of order) {
     const p = points[i];
     const t = targets.push({ tip: p.tip, pick: i }) - 1;
-    marks.push({ kind: 'circle', cls: 'dot', r: narrow ? 3.6 : 4.5, cx: x(p.r), cy: y(p.d), target: t, style: DOT_STYLE[p.shape ?? 'dot'](p.color || 'var(--text)') });
+    marks.push({ kind: 'circle', cls: 'dot', r: narrow ? 3.6 : 4.5, cx: x(p.r), cy: y(p.d), target: t, style: DOT_STYLE[p.shape ?? 'dot']('var(--text)') });
   }
   return { w, h: H, label, marks, targets };
 }

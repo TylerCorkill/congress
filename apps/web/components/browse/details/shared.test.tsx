@@ -142,17 +142,15 @@ const cited = (over = {}) =>
   }) as unknown as ReturnType<typeof detailHooks.useCitedRollCall>;
 
 describe('RollCallsPanel', () => {
-  test('renders nothing without refs, placeholder rows while loading', () => {
-    const { container, rerender } = renderWithStore(<RollCallsPanel title="Votes" refs={[]} loading={false} />);
+  test('renders nothing without refs', () => {
+    const { container } = renderWithStore(<RollCallsPanel title="Votes" refs={[]} />);
     expect(container).toBeEmptyDOMElement();
-    rerender(<RollCallsPanel title="Votes" refs={[]} loading />);
-    expect(screen.getByRole('status')).toHaveTextContent('Loading the roll calls…');
   });
 
   test('a cited roll call shows Yes, No, their counts and the parties as text, and expands member votes', async () => {
     const user = userEvent.setup();
     useCited.mockReturnValue(cited());
-    renderWithStore(<RollCallsPanel title="Votes" refs={[ref]} loading={false} note="a note" />);
+    renderWithStore(<RollCallsPanel title="Votes" refs={[ref]} note="a note" />);
     expect(screen.getByRole('link', { name: 'Roll 7' })).toHaveAttribute('href', '/vote/senate/119/1/7');
     expect(screen.getByText('52', { selector: 'span' })).toBeInTheDocument();
     expect(screen.getByText('Yes', { selector: 'b' })).toBeInTheDocument();
@@ -164,7 +162,7 @@ describe('RollCallsPanel', () => {
     expect(screen.getByText('On the nomination')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Official roll call ↗' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'How each member voted' }));
-    expect(screen.getByRole('searchbox', { name: 'Find a member or state' })).toBeInTheDocument();
+    expect(screen.getByRole('searchbox', { name: 'Name or state' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Hide how each member voted' }));
     expect(screen.queryByRole('searchbox')).toBeNull();
   });
@@ -173,7 +171,7 @@ describe('RollCallsPanel', () => {
     useCited.mockReturnValue(
       cited({ data: rollCall({ result: '', question: 'Election of the Speaker', source: '' }), tally: { all: { Yes: 0, No: 0, Present: 0, 'Not Voting': 0 } }, parties: [], neither: '' }),
     );
-    renderWithStore(<RollCallsPanel title="Votes" refs={[{ ...ref, label: undefined }]} loading={false} />);
+    renderWithStore(<RollCallsPanel title="Votes" refs={[{ ...ref, label: undefined }]} />);
     expect(screen.getByText('Election of the Speaker')).toBeInTheDocument();
     expect(screen.queryByRole('table')).toBeNull();
     expect(screen.queryByText('Yes')).toBeNull();
@@ -183,30 +181,30 @@ describe('RollCallsPanel', () => {
   test('a quorum call keeps the party table for those present; a party that only sat out gets none', () => {
     const none = { all: { Yes: 0, No: 0, Present: 1, 'Not Voting': 0 } };
     useCited.mockReturnValue(cited({ tally: none, parties: [{ party: 'D', yes: 0, no: 0, present: 1, nv: 0 }] }));
-    const { rerender } = renderWithStore(<RollCallsPanel title="Votes" refs={[ref]} loading={false} />);
+    const { rerender } = renderWithStore(<RollCallsPanel title="Votes" refs={[ref]} />);
     expect(screen.getByRole('table')).toBeInTheDocument();
     useCited.mockReturnValue(cited({ tally: none, parties: [{ party: 'D', yes: 0, no: 0, present: 0, nv: 1 }] }));
-    rerender(<RollCallsPanel title="Votes" refs={[ref]} loading={false} />);
+    rerender(<RollCallsPanel title="Votes" refs={[ref]} />);
     expect(screen.queryByRole('table')).toBeNull();
   });
 
   test('demo key, loading, and a missing tally with its reason and a retry', async () => {
     const user = userEvent.setup();
     useCited.mockReturnValue(cited({ skip: true, tally: null, data: undefined }));
-    const { rerender } = renderWithStore(<RollCallsPanel title="Votes" refs={[{ ...ref, label: undefined }]} loading={false} />);
+    const { rerender } = renderWithStore(<RollCallsPanel title="Votes" refs={[{ ...ref, label: undefined }]} />);
     expect(screen.getByText('The tally needs a congress.gov API key.')).toBeInTheDocument();
     useCited.mockReturnValue(cited({ isLoading: true, data: undefined }));
-    rerender(<RollCallsPanel title="Votes" refs={[ref]} loading={false} />);
+    rerender(<RollCallsPanel title="Votes" refs={[ref]} />);
     expect(screen.getByText('Loading the roll call…')).toBeInTheDocument();
     useCited.mockReturnValue(cited({ data: undefined, error: 'x' }));
-    rerender(<RollCallsPanel title="Votes" refs={[ref]} loading={false} />);
+    rerender(<RollCallsPanel title="Votes" refs={[ref]} />);
     expect(screen.getByRole('alert')).toHaveTextContent('Could not load it.');
     expect(screen.getByRole('link', { name: 'Open the official roll call ↗' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Try again' }));
     expect(retry).toHaveBeenCalled();
     // No members read: the zeros are not a tally. No retry where it can't help.
     useCited.mockReturnValue(cited({ data: rollCall({ members: [] }), retry: undefined }));
-    rerender(<RollCallsPanel title="Votes" refs={[{ ...ref, url: 'javascript:x' }]} loading={false} />);
+    rerender(<RollCallsPanel title="Votes" refs={[{ ...ref, url: 'javascript:x' }]} />);
     expect(screen.getByRole('alert')).toHaveTextContent('Could not load it.');
     expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
     expect(screen.queryByRole('link', { name: /official/ })).toBeNull();

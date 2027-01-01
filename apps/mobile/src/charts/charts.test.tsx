@@ -141,13 +141,9 @@ describe('PartyBars with large text', () => {
 });
 
 describe('viz charts', () => {
-  test('PartyMap with and without a legend', async () => {
-    await measured(<PartyMap points={[]} onSelect={jest.fn()} />, 'viz table row');
-  });
-
-  test('PartyMap legend can be hidden', async () => {
-    await render(<PartyMap points={[]} onSelect={jest.fn()} legend={null} label="x" />);
-    expect(screen.getByRole('image')).toBeTruthy();
+  test('PartyMap: the caller’s legend and the table', async () => {
+    await measured(<PartyMap points={[]} onSelect={jest.fn()} legend={[{ color: 'var(--text)', text: 'Senate' }]} />, 'viz table row');
+    expect(screen.getByText('Senate', { includeHiddenElements: true })).toBeTruthy();
   });
 
   test('MarginBars', async () => {

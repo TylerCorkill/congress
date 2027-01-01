@@ -262,7 +262,7 @@ describe('recordIssues', () => {
 test('no dot or bar on /votes takes a party or yes/no colour; chambers differ by shape and by the key', () => {
   const vote = (chamber: 'House' | 'Senate') => ({ chamber, congress: 119, session: 1, roll: 1, date: '2025-01-06', question: 'q', issue: '', title: '', result: 'Passed', yes: 2, no: 1 });
   const pts = partyLinePoints([vote('House'), vote('Senate')].map((row) => ({ row, d: 1, r: 1, passed: true, href: '/x', D: [1, 0] as [number, number], R: [1, 0] as [number, number] })));
-  expect(pts.map((p) => [p.color, p.shape])).toEqual([[undefined, 'dot'], [undefined, 'ring']]);
+  expect(pts.map((p) => p.shape)).toEqual(['dot', 'ring']);
   const bars = voteMarginBars([vote('House'), vote('Senate')]);
   expect(bars.map((b) => [b.chamber, b.color])).toEqual([['House', 'var(--c-house)'], ['Senate', 'var(--c-pass)']]);
   expect(CHAMBER_MAP_LEGEND.map((l) => [l.text, l.color, l.shape])).toEqual([['House', 'var(--text)', undefined], ['Senate', 'var(--text)', 'ring']]);

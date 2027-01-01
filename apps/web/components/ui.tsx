@@ -1,7 +1,6 @@
 'use client';
 
-import Link from 'next/link';
-import { useMemo, type ReactNode } from 'react';
+import { useMemo } from 'react';
 import { sanitize } from '@/lib/sanitize';
 import { safeUrl, uniqBy } from '@congress/core/format';
 import { toError } from '@congress/core/fetching';
@@ -9,9 +8,9 @@ import { Empty, ErrorBox as ErrorMessage, LinkButton } from '@congress/ui';
 import type { Keep } from './keepFocus';
 
 // Small app-aware building blocks. The app-independent ones come from @congress/ui
-// (components, Storybook) and are re-exported here; page layout pieces (headers, rails,
-// tables, chart cards) are in ./page.tsx.
-export { Avatar, Empty, Fact, Facts, Loading, Pagination, Party, Pill, Section, Spacer, Stack } from '@congress/ui';
+// (components, Storybook); page pieces (list headers, filters, charts, SourceCard) are in
+// ./page.tsx.
+export { Empty, Loading } from '@congress/ui';
 
 // An empty list of the current Congress, which may only just have begun (core newCongress):
 // the words, then the way to the one before.
@@ -38,38 +37,6 @@ export function NothingYet({ words, previous, keep }: { words: string; previous:
 
 // A failed request (RTK Query error, thrown Error, ...), in place of the content.
 export const ErrorBox = ({ error }: { error: unknown }) => <ErrorMessage>{toError(error).message}</ErrorMessage>;
-
-// Public-domain member photos from the @unitedstates project, keyed by Bioguide ID.
-export const photoUrl = (bioguideId?: string) => (bioguideId ? `https://unitedstates.github.io/images/congress/225x275/${bioguideId}.jpg` : undefined);
-
-// A compact link card (name + sub lines), in a responsive grid.
-export function LinkCard({ href, name, sub, lead }: { href?: string | null; name: ReactNode; sub?: ReactNode | ReactNode[]; lead?: ReactNode }) {
-  const lines = ([] as ReactNode[]).concat(sub ?? []).filter(Boolean);
-  const inner = (
-    <>
-      {lead}
-      <span className="min-w-0">
-        <span className="font-medium">{name}</span>
-        {lines.map((l, i) => (
-          <span key={i}>
-            <br />
-            <span className="text-small text-muted">{l}</span>
-          </span>
-        ))}
-      </span>
-    </>
-  );
-  return href ? (
-    <Link className="person" href={href}>
-      {inner}
-    </Link>
-  ) : (
-    <div className="person">{inner}</div>
-  );
-}
-export function Grid({ children }: { children: ReactNode[] }) {
-  return children.length ? <div className="people">{children}</div> : null;
-}
 
 // External document links: [{type|format|name|label, url}].
 export function ExtLinks({ list = [] }: { list?: { url?: string; type?: string; format?: string; name?: string; label?: string }[] }) {

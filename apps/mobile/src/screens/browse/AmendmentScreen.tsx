@@ -60,8 +60,8 @@ export function AmendmentScreen({ congress, type, number }: { congress: number; 
                         <DecidingVote vref={page.vote} note={page.voteNote} />
                       </RecordSection>
                     ) : null}
-                    {/* Every other recorded vote; while the actions load, the only sign one may be coming. */}
-                    <RollCallsPanel title={page.vote ? 'Other recorded votes' : 'The vote'} refs={page.otherVotes} loading={actions.loading} />
+                    {/* Every other recorded vote. Nothing until the actions say there is one. */}
+                    <RollCallsPanel title={page.vote ? 'Other recorded votes' : 'The vote'} refs={page.otherVotes} />
                     <History title="How it got here" state={actions} history={page.history} congress={congress} onRetry={refresh} />
                     {!!m.a.cosponsors?.count && (
                       <RecordSection title="Cosponsors">
