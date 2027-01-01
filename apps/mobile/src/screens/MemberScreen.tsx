@@ -158,7 +158,7 @@ function MemberBody({ v }: { v: V }) {
                   ) : (
                     <View style={{ gap: t.spacing.unit * 3 }}>
                       {v.member!.countNote ? (
-                        <Text token="small" tone="muted">
+                        <Text token="small" tone="muted" style={{ paddingTop: 12 }}>
                           {v.member!.countNote}
                         </Text>
                       ) : null}

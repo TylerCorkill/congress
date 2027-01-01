@@ -138,7 +138,7 @@ describe('committees', () => {
   });
 });
 
-const MEETINGS = { '1': '2026-12-24T01:00:00Z', '2': undefined, '3': '2026-12-23T14:00:00Z', '4': '2026-12-17T16:00:00Z' };
+const MEETINGS = { '1': '2025-12-24T01:00:00Z', '2': undefined, '3': '2025-12-23T14:00:00Z', '4': '2025-12-17T16:00:00Z' };
 const LIST = Object.keys(MEETINGS).map((eventId) => ({ congress: C, chamber: 'House', eventId }));
 const RECORDS = Object.fromEntries(
   Object.entries(MEETINGS).map(([id, date]) => [id, { committeeMeeting: { title: `Meeting ${id}`, date, type: 'Hearing', committees: [{ name: 'House Ethics Committee' }] } }]),
@@ -175,7 +175,7 @@ describe('meetings', () => {
     release();
     await screen.findByText('Meeting 4');
     await filter('meeting 4');
-    expect(headings()).toEqual(['Committee meetings', 'Thursday, Dec 17']);
+    expect(headings()).toEqual(['Committee meetings', 'Wednesday, Dec 17, 2025']);
   });
 
   test('the demo key has no days: a plain list', async () => {

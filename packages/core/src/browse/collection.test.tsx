@@ -255,7 +255,7 @@ describe('useCollectionView', () => {
   test('meetings wait for their records, then group by day; the demo key has no groups', async () => {
     stub = stubFetch({
       [`/api/cg/committee-meeting/${C}`]: { body: { committeeMeetings: [{ congress: C, chamber: 'House', eventId: '1' }], pagination: { count: 1 } } },
-      [`/api/cg/committee-meeting/${C}/house/1`]: { body: { committeeMeeting: { date: '2026-12-23T15:00:00Z', title: 'Markup' } } },
+      [`/api/cg/committee-meeting/${C}/house/1`]: { body: { committeeMeeting: { date: '2025-12-23T15:00:00Z', title: 'Markup' } } },
     });
     const release = stub.hold(`/api/cg/committee-meeting/${C}/house/1`);
     const { result } = renderHookWithStore(() => useCollectionView('meetings', {}));
@@ -263,7 +263,7 @@ describe('useCollectionView', () => {
     expect(result.current.awaitingDetails).toBe(true);
     release();
     await waitFor(() => expect(result.current.awaitingDetails).toBe(false));
-    expect(result.current.days!.map((d) => d.heading)).toEqual(['Wednesday, Dec 23']);
+    expect(result.current.days!.map((d) => d.heading)).toEqual(['Tuesday, Dec 23, 2025']);
     expect(result.current.columns).toBeUndefined();
 
     const demo = renderHookWithStore(() => useCollectionView('meetings', {}), { config: { demoKey: true } });
