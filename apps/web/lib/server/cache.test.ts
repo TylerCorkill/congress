@@ -15,6 +15,8 @@ describe('ttlFor', () => {
     ['fingerprint/v3/120', DAY],
     ['fingerprint/v3/118', 30 * DAY],
     ['fingerprint/v3/93', 30 * DAY],
+    ['titles/v1/119', DAY],
+    ['titles/v1/118', 30 * DAY],
     ['member/A000001', DAY],
     ['member', DAY],
     ['congress/119', 7 * DAY],
