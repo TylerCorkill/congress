@@ -20,9 +20,10 @@ export const cacheDir = () =>
 
 /** How long a congress.gov response (or an aggregate built from them, keyed by its own path) stays fresh, in ms. */
 export function ttlFor(apiPath: string): number {
-  const fp = /^fingerprint\/v\d+\/(\d+)$/.exec(apiPath);
-  // A whole Congress's fingerprint (fingerprint.ts): a day while the Congress sits, 30 days once it's over.
-  if (fp) return Number(fp[1]) >= currentCongress() ? DAY : 30 * DAY;
+  const whole = /^(?:fingerprint|titles)\/v\d+\/(\d+)$/.exec(apiPath);
+  // A whole Congress's fingerprint (fingerprint.ts) or bill titles (titles.ts): a day while the
+  // Congress sits, 30 days once it's over.
+  if (whole) return Number(whole[1]) >= currentCongress() ? DAY : 30 * DAY;
   if (apiPath.startsWith('member')) return DAY;
   if (apiPath.startsWith('congress')) return 7 * DAY;
   // A published roll call or Record issue doesn't change; the charts fetch hundreds.

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { resetFingerprints } from './fingerprint';
 import { resetLimits } from './limit';
+import { resetTitles } from './titles';
 
 const ENV = [
   'CONGRESS_API_KEY', 'CONGRESS_CACHE_DIR', 'VERCEL', 'APPLE_TEAM_ID', 'ANDROID_CERT_SHA256', 'APP_BUNDLE_ID',
@@ -29,6 +30,7 @@ export function serverTest() {
     process.env.API_UPSTREAM_LIMIT_TOTAL = '0';
     resetLimits();
     resetFingerprints();
+    resetTitles();
     for (const m of ['log', 'warn', 'error'] as const) jest.spyOn(console, m).mockImplementation(() => {});
   });
   afterEach(async () => {

@@ -12,7 +12,7 @@ export { HttpError };
  */
 export type Fetched = { kind: 'fetched'; body: unknown; at: number; ttl: number };
 
-/** The fingerprint route's answer while the aggregate is being built: sent with 202. */
+/** The answer of the fingerprint and title search routes while their list is being built: sent with 202. */
 export type FingerprintPending = { building: true; done: number; total: number };
 
 const isFetched = (v: unknown): v is Fetched => typeof v === 'object' && v !== null && (v as Fetched).kind === 'fetched';

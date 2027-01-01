@@ -6,6 +6,7 @@ import { HttpError } from './errors';
 import { FIRST_CONGRESS, fingerprintFor, hasFingerprint } from './fingerprint';
 import { int, serve } from './http';
 import { senateVote, senateVoteList } from './senate';
+import { titleSearch } from './titles';
 
 const search = (req: Request) => new URL(req.url).search;
 
@@ -38,6 +39,14 @@ export const fingerprintGET = (req: Request, congress: string, keepAlive: (p: Pr
     if (!hasFingerprint(c)) throw new HttpError(404, `No fingerprint for Congress ${c}: they run from the ${FIRST_CONGRESS}rd to the current one`);
     return fingerprintFor(c, parseQuery(search(req)).fresh === '1', keepAlive);
   });
+
+/**
+ * The bills of a Congress whose titles match ?q=, a page at a time (?offset=, ?limit= up to 50):
+ * {congress, total, closest, bills}, or 202 {building, done, total} while the Congress's list is
+ * being read (titles.ts). Only ?fresh=1 reads it again.
+ */
+export const titleSearchGET = (req: Request, congress: string, keepAlive: (p: Promise<unknown>) => void) =>
+  serve(req, async () => titleSearch(int(congress), parseQuery(search(req)), keepAlive));
 
 /** One Senate roll call, parsed from senate.gov XML. Published roll calls never change, so they're cached for 30 days. */
 export const senateVoteGET = (req: Request, p: { congress: string; session: string; roll: string }) =>
