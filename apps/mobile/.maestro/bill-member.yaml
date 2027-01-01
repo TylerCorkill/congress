@@ -5,7 +5,7 @@ tags: [smoke]
 ---
 - runFlow: subflows/launch.yaml
 - tapOn: Bills
-# The first row is below the title, the counts and the filters.
+# The first row is below the front page (a quiet week has none), the counts and the filters.
 - scrollUntilVisible:
     element:
       id: bill-row
