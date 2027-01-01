@@ -16,10 +16,10 @@ export function SafeHtml({ html, family = 'sans' }: { html: string; family?: Fon
   return (
     <View style={{ maxWidth: 680 }}>
       {blocks.map((b, i) => {
-        const token = b.kind === 'h3' ? 'heading' : 'body';
+        const token = b.kind === 'h3' ? 'bodyStrong' : 'body';
         const space = b.spaced && i < blocks.length - 1 ? 13 : b.kind === 'h3' ? 4 : 0;
         const text = (
-          <Text token={token} family={family} weight={b.kind === 'h3' ? 600 : undefined} accessibilityRole={b.kind === 'p' ? undefined : 'header'} selectable style={{ flex: b.marker ? 1 : undefined }}>
+          <Text token={token} family={family} accessibilityRole={b.kind === 'p' ? undefined : 'header'} selectable style={{ flex: b.marker ? 1 : undefined }}>
             {b.runs.map((r, j) => (
               <Run key={j} r={r} token={token} family={family} />
             ))}
@@ -44,7 +44,7 @@ export function SafeHtml({ html, family = 'sans' }: { html: string; family?: Fon
   );
 }
 
-function Run({ r, token, family }: { r: HtmlRun; token: 'heading' | 'body'; family: FontFamily }) {
+function Run({ r, token, family }: { r: HtmlRun; token: 'bodyStrong' | 'body'; family: FontFamily }) {
   if ('br' in r) return '\n';
   if (!r.bold && !r.italic) return r.text;
   return (

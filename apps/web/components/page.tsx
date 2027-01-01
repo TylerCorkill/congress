@@ -78,8 +78,8 @@ export function SourceCard({ apiPath, senate = false }: { apiPath: string; senat
   const f = useFetchedAt(apiPath);
   const now = useClock();
   return (
-    <div className="flex flex-col gap-1.5 rounded-card border border-line bg-surface px-5 py-5 text-control shadow-card md:px-6">
-      <span className="text-label tracking-caps text-muted uppercase">Source</span>
+    <div className="flex flex-col gap-1.5 border border-line bg-surface px-5 py-5 text-small md:px-6">
+      <span className="text-small font-bold text-muted">Source</span>
       <code className="text-small break-all text-muted">{senate ? `senate.gov roll-call XML · /api/${apiPath}` : `api.congress.gov/v3/${apiPath}`}</code>
       {f && now != null && (
         <span className="text-muted">
@@ -152,7 +152,7 @@ export function MoreFilters({ shown, summary, count = 0, children }: { shown: Re
 export function FilterChips({ chips, clear, className, keep }: { chips: { label: string; href: string }[]; clear?: ReactNode; className?: string; keep?: Keep }) {
   if (!chips.length && !clear) return null;
   return (
-    <div className={cx('flex flex-wrap items-center gap-2 text-control', className)}>
+    <div className={cx('flex flex-wrap items-center gap-2 text-small', className)}>
       {chips.length > 0 && <span className="text-muted">Filtered by</span>}
       {chips.map((c) => (
         <Link
@@ -161,7 +161,7 @@ export function FilterChips({ chips, clear, className, keep }: { chips: { label:
           aria-label={`Remove filter ${c.label}`}
           scroll={false}
           onClick={keepOnClick(keep)}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-strong bg-surface pr-2.5 pl-3.5 text-small text-ink hover:bg-surface-2 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent"
+          className="inline-flex min-h-11 items-center gap-1.5 border border-line-strong bg-surface pr-2.5 pl-3.5 text-small text-ink hover:bg-bg hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent"
         >
           {c.label}
           <svg viewBox="0 0 14 14" aria-hidden="true" className="size-3.5 fill-none stroke-muted stroke-[1.5] [stroke-linecap:round]">
@@ -211,7 +211,7 @@ export function ChartFigure({
   );
 }
 
-// Legend swatches: dot, square or diamond, colored by a CSS variable (var(--c-D)).
+// Legend swatches: dot, square or diamond, colored by a CSS variable (var(--dem)).
 export function LegendItems({ items }: { items: { label: ReactNode; color: string; shape?: 'dot' | 'square' | 'diamond' | 'ring' }[] }) {
   return (
     <span className="flex flex-wrap gap-4 text-small text-muted">
@@ -221,8 +221,7 @@ export function LegendItems({ items }: { items: { label: ReactNode; color: strin
             aria-hidden="true"
             className={cx(
               'inline-block size-2.5',
-              it.shape === 'square' && 'rounded-[2px]',
-              it.shape === 'diamond' && 'size-2 rotate-45 rounded-[1px]',
+              it.shape === 'diamond' && 'size-2 rotate-45',
               it.shape === 'ring' && 'rounded-full border-2 bg-transparent',
               (!it.shape || it.shape === 'dot') && 'rounded-full',
             )}
@@ -238,7 +237,7 @@ export function LegendItems({ items }: { items: { label: ReactNode; color: strin
 // In demo mode, in place of a chart or count that needs per-item lookups.
 export function KeyRequired({ what = 'This chart' }: { what?: string }) {
   return (
-    <div className="rounded-control border border-dashed border-line-strong bg-bg px-4 py-6 text-center text-control text-muted">
+    <div className="border border-dashed border-line-strong bg-bg px-4 py-6 text-center text-small text-muted">
       {what} needs a congress.gov API key: the demo key allows about 10 requests an hour.{' '}
       <a href="https://api.congress.gov/sign-up/" target="_blank" rel="noopener" className="underline underline-offset-4">
         Get a free key

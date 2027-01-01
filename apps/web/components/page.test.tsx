@@ -205,7 +205,8 @@ describe('charts and figures', () => {
     );
     const marks = container.querySelectorAll<HTMLElement>('[aria-hidden=true]');
     expect(marks).toHaveLength(5);
-    expect(marks[2]).toHaveClass('rounded-[2px]');
+    expect(marks[2]).not.toHaveClass('rounded-full'); // a square mark is square
+    expect(marks[0]).toHaveClass('rounded-full');
     expect(marks[3]).toHaveClass('rotate-45');
     expect(marks[4]).toHaveStyle({ borderColor: 'gold' });
     expect(marks[0]).toHaveStyle({ background: 'red' });

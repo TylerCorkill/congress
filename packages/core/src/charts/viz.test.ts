@@ -57,7 +57,7 @@ describe('party map', () => {
     expect(lines.filter((l) => l.y1 === l.y2)).toHaveLength(5);
     expect(texts(sc.marks).filter((t) => t.endsWith('%'))).toHaveLength(10);
     const titles = flat(sc.marks).flatMap((m) => (m.kind === 'text' && m.cls === 'lbl' ? [[m.text, m.style?.fill]] : []));
-    expect(titles).toEqual([['Democrats voting yes', 'var(--c-D)'], ['Republicans voting yes', 'var(--c-R)']]);
+    expect(titles).toEqual([['Democrats voting yes', 'var(--dem)'], ['Republicans voting yes', 'var(--rep)']]);
     expect(texts(sc.marks)).not.toContain('Consensus');
   });
   test('a shorter plot and smaller dots under 500px wide', () => {
@@ -248,7 +248,7 @@ describe('month bars', () => {
     expect(texts(sc.marks)).toEqual(['Jan 2025', 'Mar 2025']);
     expect(monthBarsScene({ months: [] }, 300)).toMatchObject({ marks: [], targets: [], h: 72 });
     expect(monthBarsTable({ months }).rows).toEqual([['Jan 2025', 1], ['Feb 2025', 4], ['Mar 2025', 0]]);
-    expect(new Set(flat(sc.marks).flatMap((m) => (m.kind === 'rect' && m.rx === 1.5 ? [m.style?.fill] : [])))).toEqual(new Set(['var(--mark)']));
+    expect(new Set(flat(sc.marks).flatMap((m) => (m.kind === 'rect' && m.cls !== 'hit' ? [m.style?.fill] : [])))).toEqual(new Set(['var(--mark)']));
   });
 });
 
@@ -260,7 +260,7 @@ describe('congress bars', () => {
     expect(sc.targets.map((t) => t.pick)).toEqual([117, undefined, 119]);
     expect(sc.targets[0].tip).toEqual([{ head: [{ b: '117th Congress' }] }, { text: '3 bills introduced' }, { hint: 'Click to show this Congress' }]);
     expect(sc.targets[2].tip[1]).toEqual({ text: '1 bill introduced' });
-    expect(new Set(flat(sc.marks).flatMap((m) => (m.kind === 'rect' && m.rx === 1.5 ? [m.style?.fill] : [])))).toEqual(new Set(['var(--mark)']));
+    expect(new Set(flat(sc.marks).flatMap((m) => (m.kind === 'rect' && m.cls !== 'hit' ? [m.style?.fill] : [])))).toEqual(new Set(['var(--mark)']));
   });
   test('narrow bars label only the ends; not pickable by default', () => {
     const many = Array.from({ length: 20 }, (_, i) => ({ congress: 100 + i, n: i }));

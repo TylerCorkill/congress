@@ -94,11 +94,11 @@ function NominationMargins({ congress }: { congress: number }) {
               {v.missing && <ErrorMessage action={again}>{v.missing}</ErrorMessage>}
               {votes.length ? (
                 <>
-                  {v.summary && <p className="m-0 text-control">{v.summary}</p>}
+                  {v.summary && <p className="m-0 text-small">{v.summary}</p>}
                   <MarginsChart votes={votes} start={v.start} end={v.end} onSelect={(i) => router.push(votes[i].href)} />
                 </>
               ) : (
-                !v.missing && <p className="m-0 px-4 py-6 text-center text-control text-muted">{v.empty}</p>
+                !v.missing && <p className="m-0 px-4 py-6 text-center text-small text-muted">{v.empty}</p>
               )}
             </>
           );

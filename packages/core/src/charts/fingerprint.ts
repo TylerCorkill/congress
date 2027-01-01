@@ -5,7 +5,7 @@ import { PARTY_NAME, PARTY_ONE, type PartyKey } from '../format';
 // (/fingerprint/{congress}): the panels' rows (by party, share of
 // each area, by state, delegation, comparison). The counting is in ../fingerprint.ts.
 
-export const PARTY_COLOR: Record<PartyKey, string> = { D: 'var(--c-D)', R: 'var(--c-R)', I: 'var(--c-I)' };
+export const PARTY_COLOR: Record<PartyKey, string> = { D: 'var(--dem)', R: 'var(--rep)', I: 'var(--ind)' };
 export const sharePct = (f: number) => `${Math.round(f * 100)}%`;
 
 // Bill counts by policy area name, "No policy area yet" left out.

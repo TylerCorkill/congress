@@ -84,7 +84,7 @@ export function useOpen() {
 }
 
 /** A link inside running text: accent, underlined. external adds ↗︎ and opens the browser. */
-export function TextLink({ href, children, token, weight = 500, external = false, testID }: { href: string; children: ReactNode; token?: TypeToken; weight?: TextProps['weight']; external?: boolean; testID?: string }) {
+export function TextLink({ href, children, token, weight, external = false, testID }: { href: string; children: ReactNode; token?: TypeToken; weight?: TextProps['weight']; external?: boolean; testID?: string }) {
   const open = useOpen();
   return (
     <Text token={token} weight={weight} tone="accent" accessibilityRole="link" onPress={() => open(href)} testID={testID} style={{ textDecorationLine: 'underline' }}>
@@ -95,7 +95,7 @@ export function TextLink({ href, children, token, weight = 500, external = false
 }
 
 /** Action text with its citations (bills, amendments, roll calls) as in-app links. */
-export function CitedText({ text, congress, date, token = 'control', tone = 'text', family }: { text?: string | null; congress: number; date?: string | null; token?: TypeToken; tone?: ColorToken; family?: TextProps['family'] }) {
+export function CitedText({ text, congress, date, token = 'small', tone = 'text', family }: { text?: string | null; congress: number; date?: string | null; token?: TypeToken; tone?: ColorToken; family?: TextProps['family'] }) {
   const open = useOpen();
   return (
     <Text token={token} tone={tone} family={family}>
@@ -127,7 +127,7 @@ export function RowLink({ href, label, testID, children, style, onPress }: { hre
       testID={testID}
       disabled={!press}
       onPress={press}
-      style={({ pressed }) => [{ backgroundColor: pressed ? t.colors.surface2 : undefined, minHeight: MIN_TOUCH }, style]}
+      style={({ pressed }) => [{ backgroundColor: pressed ? t.colors.bg : undefined, minHeight: MIN_TOUCH }, style]}
     >
       {children}
     </Pressable>
@@ -136,9 +136,9 @@ export function RowLink({ href, label, testID, children, style, onPress }: { hre
 
 // ---------- headers ----------
 
-// The gold caps line over a title: "119th Congress", "H.R. 3684 · 117th Congress".
+// The line over a title: "119th Congress", "H.R. 3684 · 117th Congress".
 const Eyebrow = ({ children }: { children: ReactNode }) => (
-  <Text token="label" tone="gold" caps>
+  <Text token="small" tone="muted" weight={700}>
     {children}
   </Text>
 );
@@ -174,14 +174,14 @@ export function SourceCard({ apiPath, senate = false }: { apiPath: string; senat
   const now = useClock();
   return (
     <View style={{ gap: 6 }}>
-      <Text token="label" tone="muted" caps>
+      <Text token="small" tone="muted" weight={700}>
         Source
       </Text>
       <Text token="small" tone="muted" selectable>
         {senate ? `senate.gov roll-call XML · /api/${apiPath}` : `api.congress.gov/v3/${apiPath}`}
       </Text>
       {f ? (
-        <Text token="control" tone="muted">
+        <Text token="small" tone="muted">
           Fetched {ago(f.at, now)}
           {f.ttl ? ` · cached ${ttlText(f.ttl)}` : ''}
         </Text>
@@ -230,7 +230,7 @@ function FilterChip({ chip }: { chip: Chip }) {
           paddingVertical: 6,
           borderWidth: 1,
           borderColor: t.colors.borderStrong,
-          backgroundColor: pressed ? t.colors.surface2 : t.colors.surface,
+          backgroundColor: pressed ? t.colors.bg : t.colors.surface,
         },
         focus.ring,
       ]}
@@ -341,7 +341,7 @@ export function Sheet({ open, onClose, title, returnTo, children }: { open: bool
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingTop: 8, minHeight: 52 }}>
             <View ref={heading} accessible accessibilityRole="header" accessibilityLabel={title} style={{ flex: 1 }}>
-              <Text token="heading">{title}</Text>
+              <Text token="bodyStrong">{title}</Text>
             </View>
             <Button variant="quiet" onPress={onClose} testID="sheet-done">
               Done
@@ -398,7 +398,7 @@ export function ChartFigure({ title, blurb, legend, children }: { title: string;
   );
 }
 
-// Legend swatches: dot, square, diamond or ring, colored by a CSS variable (var(--c-D)).
+// Legend swatches: dot, square, diamond or ring, colored by a CSS variable (var(--dem)).
 export function LegendItems({ items }: { items: { label: string; color: string; shape?: 'dot' | 'square' | 'diamond' | 'ring' }[] }) {
   const t = useTheme();
   // the swatches grow with the text, up to the chart text's cap
@@ -411,9 +411,9 @@ export function LegendItems({ items }: { items: { label: string; color: string; 
           it.shape === 'ring'
             ? { borderRadius: 5 * scale, borderWidth: 2, borderColor: c }
             : it.shape === 'square'
-              ? { borderRadius: 2, backgroundColor: c }
+              ? { backgroundColor: c }
               : it.shape === 'diamond'
-                ? { width: 8 * scale, height: 8 * scale, borderRadius: 1, backgroundColor: c, transform: [{ rotate: '45deg' }] }
+                ? { width: 8 * scale, height: 8 * scale, backgroundColor: c, transform: [{ rotate: '45deg' }] }
                 : { borderRadius: 5 * scale, backgroundColor: c };
         return (
           <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
@@ -432,10 +432,10 @@ export function LegendItems({ items }: { items: { label: string; color: string; 
 export function KeyRequired({ what = 'This chart' }: { what?: string }) {
   const t = useTheme();
   return (
-    <View testID="key-required" style={{ borderWidth: 1, borderStyle: 'dashed', borderColor: t.colors.borderStrong, backgroundColor: t.colors.bg, borderRadius: t.radii.control, paddingHorizontal: 16, paddingVertical: 20 }}>
-      <Text token="control" tone="muted" style={{ textAlign: 'center' }}>
+    <View testID="key-required" style={{ borderWidth: 1, borderStyle: 'dashed', borderColor: t.colors.borderStrong, backgroundColor: t.colors.bg, paddingHorizontal: 16, paddingVertical: 20 }}>
+      <Text token="small" tone="muted" style={{ textAlign: 'center' }}>
         {what} needs a congress.gov API key: the demo key allows about 10 requests an hour.{' '}
-        <Text token="control" tone="accent" accessibilityRole="link" onPress={() => openExternal('https://api.congress.gov/sign-up/')}>
+        <Text token="small" tone="accent" accessibilityRole="link" onPress={() => openExternal('https://api.congress.gov/sign-up/')}>
           Get a free key
         </Text>
       </Text>
@@ -485,7 +485,7 @@ export function DemoBanner() {
         action={
           demoKey && (
             <Pressable accessibilityRole="link" onPress={() => openExternal('https://api.congress.gov/sign-up/')} style={{ minHeight: MIN_TOUCH, justifyContent: 'center' }}>
-              <Text token="control" style={{ textDecorationLine: 'underline' }}>
+              <Text token="small" style={{ textDecorationLine: 'underline' }}>
                 Get a free key
               </Text>
             </Pressable>

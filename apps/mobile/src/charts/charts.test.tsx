@@ -33,7 +33,7 @@ jest.mock('@congress/core/charts/bill', () => {
     progressTable: jest.fn(table),
     supportTable: jest.fn(table),
     voteTable: jest.fn(table),
-    voteLegend: jest.fn(() => [{ color: 'var(--c-R)', text: 'vote legend' }]),
+    voteLegend: jest.fn(() => [{ color: 'var(--rep)', text: 'vote legend' }]),
   };
 });
 jest.mock('@congress/core/charts/viz', () => {
@@ -169,8 +169,8 @@ describe('viz charts', () => {
 });
 
 const rows: BarRow[] = [
-  { key: 'a', label: 'Alpha', n: 1200, color: 'var(--c-D)', note: 'a note' },
-  { key: 'b', label: 'Beta', n: 0, color: 'var(--c-R)' },
+  { key: 'a', label: 'Alpha', n: 1200, color: 'var(--dem)', note: 'a note' },
+  { key: 'b', label: 'Beta', n: 0, color: 'var(--rep)' },
 ];
 
 describe('bar views', () => {

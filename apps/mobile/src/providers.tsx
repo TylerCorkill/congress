@@ -56,11 +56,11 @@ function navTheme(t: Theme): NavTheme {
   return {
     ...base,
     dark: t.scheme === 'dark',
-    colors: { primary: t.colors.accent, background: t.colors.bg, card: t.colors.surface, text: t.colors.text, border: t.colors.border, notification: t.colors.danger },
+    colors: { primary: t.colors.accent, background: t.colors.bg, card: t.colors.surface, text: t.colors.text, border: t.colors.border, notification: t.colors.text },
     fonts: {
       regular: { fontFamily: face('sans', 400).fontFamily!, fontWeight: 'normal' },
-      medium: { fontFamily: face('sans', 500).fontFamily!, fontWeight: 'normal' },
-      bold: { fontFamily: face('sans', 600).fontFamily!, fontWeight: 'normal' },
+      medium: { fontFamily: face('sans', 400).fontFamily!, fontWeight: 'normal' },
+      bold: { fontFamily: face('sans', 700).fontFamily!, fontWeight: 'normal' },
       heavy: { fontFamily: face('sans', 700).fontFamily!, fontWeight: 'normal' },
     },
   };
@@ -71,7 +71,7 @@ function Unreachable({ error, onRetry }: { error: string; onRetry: () => void })
   const sides = useSideInsets();
   return (
     <View style={{ flex: 1, justifyContent: 'center', gap: 16, paddingVertical: 24, paddingLeft: 24 + sides.paddingLeft, paddingRight: 24 + sides.paddingRight, backgroundColor: t.colors.bg }}>
-      <Text token="title" family="serif" accessibilityRole="header">
+      <Text token="panel" family="serif" accessibilityRole="header">
         Can’t reach the server
       </Text>
       <Text tone="muted">

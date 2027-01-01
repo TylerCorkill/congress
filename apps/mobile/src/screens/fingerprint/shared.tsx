@@ -18,13 +18,13 @@ export function StandingCharts({ items, congress, now, onCongress }: { items: FP
   return (
     <View style={{ flexDirection: t.wide ? 'row' : 'column', gap: 24, marginTop: 8 }}>
       <View style={{ flex: t.wide ? 1 : undefined, gap: 8, minWidth: 0 }}>
-        <Text token="control" weight={600} accessibilityRole="header">
+        <Text token="small" weight={700} accessibilityRole="header">
           Where they stand
         </Text>
         <BarRows rows={reach} max={items.length} />
       </View>
       <View style={{ flex: t.wide ? 1 : undefined, gap: 8, minWidth: 0 }}>
-        <Text token="control" weight={600} accessibilityRole="header">
+        <Text token="small" weight={700} accessibilityRole="header">
           {congress == null ? 'Introduced per Congress' : 'Introduced per month'}
         </Text>
         {congress == null ? <CongressBars rows={perCongress} onPick={onCongress} /> : <MonthBars months={months} />}
