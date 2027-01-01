@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, jest, test } from '@jest/globa
 import type { ReactNode } from 'react';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { Provider } from 'react-redux';
+import { congressApi } from '@congress/api/generated';
 import { holdDate } from '@congress/test-utils/clock';
 import { stubFetch, type FetchStub, type StubRoutes } from '@congress/test-utils/fetchStub';
 import { billsEnvelope, decemberWeekLaws } from '@congress/test-utils/fixtures/bills';
@@ -10,6 +11,7 @@ import { houseVotesEnvelope } from '@congress/test-utils/fixtures/houseVotes';
 import { decemberWeekSenateVotes, rollCall, voteMember } from '@congress/test-utils/fixtures/senate';
 import { renderHookWithStore } from '@congress/test-utils/render';
 import { parseBillsParams } from '../routeParams';
+import { senateApi } from '../store/senateApi';
 import { useBillsView } from './bills';
 import { useFrontPage, type FrontPage } from './frontPage';
 
@@ -162,6 +164,11 @@ describe('useFrontPage', () => {
     await waitFor(() => expect(r.result.current.lead).toBeDefined());
     r.rerender(sp);
     expect(r.result.current.lead).toBeUndefined();
+    // The store has since let its answers go (they are kept five minutes).
+    act(() => {
+      r.store.dispatch(congressApi.util.resetApiState());
+      r.store.dispatch(senateApi.util.resetApiState());
+    });
     r.rerender({});
     // At once, from what was loaded.
     expect(r.result.current.lead).toBeDefined();
