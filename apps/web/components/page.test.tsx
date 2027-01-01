@@ -141,14 +141,18 @@ describe('header actions', () => {
     });
   });
 
-  test('RefreshButton refreshes, and is disabled while busy', async () => {
+  test('RefreshButton refreshes, ignores presses while busy and keeps the focus', async () => {
     const onRefresh = jest.fn();
     const user = userEvent.setup();
     const { rerender } = render(<RefreshButton onRefresh={onRefresh} />);
     await user.click(screen.getByRole('button', { name: 'Refresh' }));
     expect(onRefresh).toHaveBeenCalledTimes(1);
     rerender(<RefreshButton onRefresh={onRefresh} busy />);
-    expect(screen.getByRole('button', { name: 'Refreshing…' })).toBeDisabled();
+    const busy = screen.getByRole('button', { name: 'Refreshing…' });
+    expect(busy).toHaveAttribute('aria-disabled', 'true');
+    expect(busy).toHaveFocus();
+    await user.click(busy);
+    expect(onRefresh).toHaveBeenCalledTimes(1);
   });
 });
 

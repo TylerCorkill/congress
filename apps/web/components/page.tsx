@@ -155,8 +155,9 @@ export function CopyLink() {
 // Refetch past the proxy's disk cache: pass the query's refetch() (RTK Query sends
 // Cache-Control: no-cache on a forced refetch) or bump a useRefresh() key.
 export function RefreshButton({ onRefresh, busy }: { onRefresh: () => void; busy?: boolean }) {
+  // Pending, not disabled: a disabled button drops the keyboard's focus. It looks the same.
   return (
-    <Button onPress={onRefresh} isDisabled={busy}>
+    <Button onPress={onRefresh} isPending={busy} className="data-pending:cursor-default data-pending:border-dashed data-pending:bg-transparent data-pending:text-muted">
       {busy ? 'Refreshing…' : 'Refresh'}
     </Button>
   );
