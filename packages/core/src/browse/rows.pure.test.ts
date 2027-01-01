@@ -21,6 +21,13 @@ describe('recordOf', () => {
     expect(recordOf({ k: 'a', r, pending })).toMatchObject({ title, loading, href: undefined, meta: undefined, status: undefined, date: undefined });
   });
 
+  test('a status of official text loses its period, which would sit before the date', () => {
+    const status = (s: string) => recordOf({ k: 'a', r: { status: s }, pending: false }).status;
+    expect(status('Referred to the Committee.')).toBe('Referred to the Committee');
+    expect(status('Held...')).toBe('Held...');
+    expect(status('Agreed to, 51 to 50')).toBe('Agreed to, 51 to 50');
+  });
+
   test('a row without a number has an empty one', () => {
     expect(recordOf({ k: 'a', r: {}, pending: false }).number).toBe('');
   });

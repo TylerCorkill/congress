@@ -73,11 +73,11 @@ describe('MemberVoteList', () => {
     await show(small);
     expect(screen.getByRole('radio', { name: 'All 6' })).toBeChecked();
     for (const [choice, expected] of [
-      ['Yes 3', ['Nanette Barragán', 'John Cornyn', 'Ted Cruz']],
-      ['No 1', ['Rand Paul']],
-      ['Not voting 1', ['No Ids']],
-      ['Present 1', ['Bernie Sanders']],
-      ['Crossed party 1', [...crossedSet(small)].map((m) => m.name)],
+      ['Yes, 3', ['Nanette Barragán', 'John Cornyn', 'Ted Cruz']],
+      ['No, 1', ['Rand Paul']],
+      ['Not voting, 1', ['No Ids']],
+      ['Present, 1', ['Bernie Sanders']],
+      ['Crossed party, 1', [...crossedSet(small)].map((m) => m.name)],
     ] as const) {
       await choose(choice);
       expect(names()).toEqual(expected);
@@ -85,12 +85,12 @@ describe('MemberVoteList', () => {
     expect(line('1 member matches')).toBeTruthy();
     await show(small.slice(0, 3));
     expect(screen.queryByRole('radio', { name: /^Present/ })).toBeNull();
-    expect(screen.getByRole('radio', { name: 'No 0' })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: 'No, 0' })).toBeTruthy();
   });
 
   test('with an empty search every choice lists as many as it counts', async () => {
     await show(houseVote355Members());
-    const labels = ['All 431', 'Yes 376', 'No 43', 'Not voting 12', 'Crossed party 43'];
+    const labels = ['All 431', 'Yes, 376', 'No, 43', 'Not voting, 12', 'Crossed party, 43'];
     for (const label of [...labels.slice(1), labels[0]]) {
       await choose(label);
       // under 21 matches there is no button
@@ -134,7 +134,7 @@ describe('MemberVoteList', () => {
     await showAll();
     expect(rows()).toHaveLength(431);
     expect(screen.queryByRole('button', { name: /^Show all/ })).toBeNull();
-    await choose('Yes 376');
+    await choose('Yes, 376');
     expectFirst();
     expect(line('Showing 20 of 376 members who match')).toBeTruthy();
     await showAll();
@@ -164,7 +164,7 @@ describe('MemberVoteList', () => {
     const announce = jest.mocked(AccessibilityInfo.announceForAccessibility);
     expect(region('Showing 6 of 6 members')).toBe('polite');
     expect(announce).not.toHaveBeenCalled();
-    await choose('Yes 3');
+    await choose('Yes, 3');
     expect(announce.mock.calls).toEqual([['3 members match']]);
     await groupBy('State');
     expect(announce).toHaveBeenCalledTimes(1);
@@ -175,7 +175,7 @@ describe('MemberVoteList', () => {
   test('on Android the live region does the announcing', async () => {
     Platform.OS = 'android';
     await show(small);
-    await choose('Yes 3');
+    await choose('Yes, 3');
     expect(region('3 members match')).toBe('polite');
     expect(AccessibilityInfo.announceForAccessibility).not.toHaveBeenCalled();
   });
@@ -232,13 +232,13 @@ describe('MemberVoteList on a tablet and with large text', () => {
   test('a rotation keeps the search text, the choice and the grouping', async () => {
     await resize(820);
     await show(small);
-    await choose('Yes 3');
+    await choose('Yes, 3');
     await groupBy('State');
     await search('tx');
     for (const width of [1180, 390, 820]) {
       await resize(width);
       expect(screen.getByLabelText('Name or state').props.value).toBe('tx');
-      expect(screen.getByRole('radio', { name: 'Yes 3' })).toBeChecked();
+      expect(screen.getByRole('radio', { name: 'Yes, 3' })).toBeChecked();
       expect(headings()).toEqual(['Texas, 2']);
       expect(names()).toEqual(['John Cornyn', 'Ted Cruz']);
     }

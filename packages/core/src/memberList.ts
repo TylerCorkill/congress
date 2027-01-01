@@ -43,19 +43,25 @@ export const partyState = (m: Pick<VoteMember, 'party' | 'state'>) => `(${[party
 /** A vote for candidates (Speaker): names instead of yes and no, so there is no vote choice. */
 export const isCandidateVote = (members: VoteMember[]) => members.some((m) => m.cast) && !members.some((m) => m.vote === 'Yes' || m.vote === 'No');
 
-/** The vote choices with their totals over everyone: "All 431", "Yes 376", ... */
+/** The vote choices with their totals over everyone: "All 431", "Yes, 376", ... */
 export function voteChoices(members: VoteMember[]): [VoteChoice, string][] {
   const count = (v: VoteCast) => members.filter((m) => m.vote === v).length;
   const present = count('Present');
   return [
     ['all', `All ${members.length}`],
-    ['Yes', `Yes ${count('Yes')}`],
-    ['No', `No ${count('No')}`],
-    ['Not Voting', `Not voting ${count('Not Voting')}`],
-    ...(present ? [['Present', `Present ${present}`] as [VoteChoice, string]] : []),
-    ['crossed', `Crossed party ${crossedSet(members).size}`],
+    ['Yes', `Yes, ${count('Yes')}`],
+    ['No', `No, ${count('No')}`],
+    ['Not Voting', `Not voting, ${count('Not Voting')}`],
+    ...(present ? [['Present', `Present, ${present}`] as [VoteChoice, string]] : []),
+    ['crossed', `Crossed party, ${crossedSet(members).size}`],
   ];
 }
+
+/**
+ * The Clerk tells two of a surname apart by state, "Bean (FL)". Each row says the state beside
+ * the name, so the name goes without it.
+ */
+const shortName = (m: VoteMember) => (m.state && m.name.endsWith(` (${m.state})`) ? m.name.slice(0, -(m.state.length + 3)) : m.name);
 
 /** No accents or case, and a straight apostrophe: what name searches compare. */
 export const fold = (s: string) => foldText(s).replace(/\u2019/g, "'").trim();
@@ -111,7 +117,8 @@ export function memberList(members: VoteMember[], { query, vote, group }: Member
   const crossed = vote === 'crossed' ? crossedSet(members) : null;
   const matched = members
     .filter((m) => (crossed ? crossed.has(m) : vote === 'all' || m.vote === vote) && matchesQuery(m, query))
-    .sort(byLastName);
+    .sort(byLastName)
+    .map((m) => ({ ...m, name: shortName(m) }));
   const groups = new Map<string, MemberGroup>();
   for (const m of matched) {
     const heading = headingOf(m, group);

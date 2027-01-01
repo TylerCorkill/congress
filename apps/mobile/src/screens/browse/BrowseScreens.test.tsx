@@ -133,7 +133,9 @@ describe.each(CASES)('CollectionScreen: $key', (c) => {
     await waitFor(() => expect(screen.queryByTestId('collection-row')).toBeNull());
     await fireEvent.changeText(screen.getByLabelText(filterLabel), '');
     if (whole) {
-      expect(screen.queryByText(/^Showing /)).toBeNull();
+      // One with a first screenful says how much of it shows.
+      if (COLLECTIONS[c.key]!.first) expect(screen.getByText('Showing 1 of 1 Congress')).toBeTruthy();
+      else expect(screen.queryByText(/^Showing /)).toBeNull();
       expect(screen.queryByRole('link', { name: 'Next page' })).toBeNull();
     } else {
       await fireEvent.press(screen.getByRole('link', { name: 'Next page' }));
@@ -204,6 +206,20 @@ describe('CollectionScreen states', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Show this page instead' }));
     await waitFor(() => expect(screen.queryByRole('button', { name: 'Show this page instead' })).toBeNull());
     expect(screen.getByText('Showing 1 of 1 nomination')).toBeTruthy();
+  });
+
+  test('nominations and Daily Record head their lists; Congresses open with twenty', async () => {
+    const congresses = Array.from({ length: 21 }, (_, i) => ({ name: `${C - i}th Congress`, url: `/congress/${C - i}` }));
+    stub = stubFetch({ '/api/cg/congress': { body: { congresses, pagination: { count: 21 } } } });
+    await renderWithStore(<CollectionScreen colKey="congresses" params={{}} />);
+    await loaded();
+    expect(screen.getByText('Showing 20 of 21 Congresses')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Show all 21' }));
+    expect(screen.getByText('Showing 21 of 21 Congresses')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Show all/ })).toBeNull();
+    await screen.unmount();
+    await renderWithStore(<CollectionScreen colKey="daily-record" params={{}} />);
+    expect(screen.getByRole('header', { name: 'Issues' })).toBeTruthy();
   });
 
   test('a failure says so, with "Try again"', async () => {

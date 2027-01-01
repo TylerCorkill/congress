@@ -245,6 +245,8 @@ export const WOULD_SOURCE = {
   'official-title': 'From the bill\u2019s official title.',
   'display-title': 'From the bill\u2019s title.',
 };
+/** What the demo key leaves out of "The vote": the counts. */
+export const VOTE_COUNT = 'The vote count';
 export const VOTE_MEMBERS_LINK = 'See how each member voted';
 export const otherVotesLabel = (n: number) => (n === 1 ? 'Show the other vote' : `Show the other ${n.toLocaleString('en-US')} votes`);
 export const HIDE_OTHER_VOTES = 'Hide the other votes';

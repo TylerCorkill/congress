@@ -262,7 +262,7 @@ function OtherPrints({ congress, jacket }: { congress: number; jacket: number })
   if (!prints.length) return null;
   return (
     <RecordSection title="Other prints">
-      <RecordList records={prints.map((p) => ({ key: p.key, href: p.href, number: p.number, title: p.title || 'Committee print', meta: p.meta }))} />
+      <RecordList records={prints.map((p) => ({ key: p.key, href: p.href, number: p.number, title: p.title || 'Committee print', meta: p.meta, status: p.status }))} />
     </RecordSection>
   );
 }

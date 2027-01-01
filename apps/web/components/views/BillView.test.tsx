@@ -239,6 +239,7 @@ describe('BillView', () => {
     expect(screen.getByRole('link', { name: 'See how each member voted' })).toHaveAttribute('href', '/house-vote/119/1/190');
     await user.click(screen.getByRole('button', { name: 'Show the other vote' }));
     expect(screen.getByText('Needs an API key')).toBeInTheDocument();
+    expect(screen.getByText(/^The vote count needs/)).toBeInTheDocument();
     expect(screen.getAllByText(/needs a congress.gov API key/).length).toBeGreaterThan(0);
     expect(screen.queryByText('Yes share by party')).toBeNull();
     expect(stub.calls.filter((c) => c.path.includes('vote'))).toHaveLength(0);

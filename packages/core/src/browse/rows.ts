@@ -93,7 +93,8 @@ export const recordOf = ({ k, r, pending }: ListRow) => {
     title: r.title || r.fallback || (loading && r.num) || 'Untitled',
     href: r.href || undefined,
     meta: r.line || undefined,
-    status: r.status || undefined,
+    // A phrase, not a sentence: a period of the official text would sit before the date's comma.
+    status: r.status?.replace(/(?<!\.)\.$/, '') || undefined,
     date: r.date || undefined,
     testID: 'collection-row',
     loading,

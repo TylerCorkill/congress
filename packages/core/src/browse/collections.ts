@@ -34,6 +34,10 @@ export type Collection<T = unknown, D = unknown> = RowConfig<T, D> & {
   whole?: boolean;
   /** The label of the page's filter, when it isn't "Filter this page". */
   filterLabel?: string;
+  /** A heading over the filter and list, on a page that has another section above them. */
+  heading?: string;
+  /** Rows shown before "Show all", on a `whole` collection. */
+  first?: number;
   note?: string;
   sortPage?: (a: T, b: T) => number;
   list: (dispatch: AppDispatch, a: ListArgs) => Promise<ListResult<T>>;
@@ -352,6 +356,7 @@ export const COLLECTIONS: Record<string, Collection> = {
   nominations: collection<NominationItem, unknown>({
     title: 'Nominations',
     nouns: ['nomination', 'nominations'],
+    heading: 'Latest action',
     site: 'https://www.congress.gov/nominations',
     blurb: 'Judges, ambassadors, officials and officers the President has named, and what the Senate did.',
     minCongress: 100,
@@ -594,6 +599,7 @@ export const COLLECTIONS: Record<string, Collection> = {
   'daily-record': collection<DailyItem, G.GetDailyCongressionalRecordIssueApiResponse>({
     title: 'Daily Record',
     nouns: ['issue', 'issues'],
+    heading: 'Issues',
     site: 'https://www.congress.gov/congressional-record',
     blurb: 'What was said and done on the floor, printed the next morning.',
     list: async (d, { offset, limit, force }) => {
@@ -671,6 +677,7 @@ export const COLLECTIONS: Record<string, Collection> = {
   congresses: collection<CongressItem>({
     title: 'Congresses',
     nouns: ['Congress', 'Congresses'],
+    first: 20,
     blurb: 'Every Congress since 1789. Each one lasts two years.',
     pageSize: 250,
     whole: true,

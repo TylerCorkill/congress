@@ -25,9 +25,13 @@ export function PreviousLink({ to, keep }: { to: { label: string; href: string }
 }
 export function NothingYet({ words, previous, keep }: { words: string; previous: { label: string; href: string }; keep?: Keep }) {
   return (
-    <div className="flex flex-col items-start gap-2">
-      <Empty>{words}</Empty>
-      <PreviousLink to={previous} keep={keep} />
+    // Both against the left edge, like the list they stand in for.
+    <div className="flex flex-col items-start gap-2 py-8">
+      <p className="m-0 text-muted">{words}</p>
+      {/* The quiet button's own padding taken back, so its words line up. */}
+      <div className="-ml-2">
+        <PreviousLink to={previous} keep={keep} />
+      </div>
     </div>
   );
 }

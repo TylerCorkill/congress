@@ -469,6 +469,7 @@ describe('BillScreen', () => {
     await fireEvent.press(await screen.findByTestId('other-votes'));
     expect(screen.getAllByTestId('vote-link').length).toBeGreaterThan(1);
     expect(screen.getByText(/The Yes share by party chart needs/)).toBeTruthy();
+    expect(screen.getByText(/^The vote count needs/)).toBeTruthy();
     expect(screen.queryByTestId('chart:VoteChart')).toBeNull();
   });
 

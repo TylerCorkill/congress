@@ -38,7 +38,7 @@ export function RecordRow({ number, title, href, meta, status, date, testID, loa
         <div
           className={cx(
             'min-w-0 wrap-anywhere',
-            wide && !sentence && 'tablet:flex tablet:flex-col desktop:grid desktop:grid-cols-[170px_100px] desktop:items-start desktop:gap-x-5 desktop:in-data-beside:flex',
+            wide && !sentence && 'tablet:flex tablet:flex-col desktop:grid desktop:grid-cols-[190px_120px] desktop:items-start desktop:gap-x-5 desktop:in-data-beside:flex',
           )}
         >
           {phrase && <span className="min-w-0 [&_a]:underline [&_a]:underline-offset-4">{status}</span>}

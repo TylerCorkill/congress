@@ -48,7 +48,7 @@ describe('LoadingRows', () => {
 
   test.each([
     [820, 128, 130],
-    [1200, 150, 290],
+    [1200, 150, 330],
   ])('at %ipt the rows have three columns', async (width, number, date) => {
     setWindow(width);
     await render(<LoadingRows rows={1} label="Loading" />);

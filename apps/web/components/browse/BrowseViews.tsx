@@ -70,6 +70,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
         </div>
       )}
       <div id="items" className="flex min-w-0 scroll-mt-4 flex-col gap-5">
+        {col.heading && <h2 className="m-0 font-serif text-section">{col.heading}</h2>}
         <div className="flex flex-wrap items-end gap-x-12 gap-y-4">
           <SearchField label={col.filterLabel || 'Filter this page'} className="w-full tablet:w-[300px]" value={v.filter} onChange={v.setFilter} autoComplete="off" />
           {col.sub &&
@@ -117,6 +118,11 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
             )}
             {!stale && !v.records.length && !v.filter.trim() && (v.previous ? <NothingYet words={v.empty} previous={v.previous} keep={keepFocus} /> : <Empty>{v.empty}</Empty>)}
           </div>
+        )}
+        {!q.error && !loading && v.more && (
+          <Button variant="primary" className="self-start" onPress={keepFocus(v.more.show)}>
+            {v.more.label}
+          </Button>
         )}
         {!q.error && v.paged && <Pager offset={v.offset} size={v.size} total={v.listTotal} hrefFor={v.pageHref} />}
         <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-2">

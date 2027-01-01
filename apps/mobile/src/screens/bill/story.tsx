@@ -13,6 +13,7 @@ import {
   MORE_SUMMARY_LINK,
   NO_ACTIONS,
   otherVotesLabel,
+  VOTE_COUNT,
   VOTE_MEMBERS_LINK,
   voteLine,
   voteListItem,
@@ -108,6 +109,8 @@ function ChosenVote({ row }: { row: BillVoteRow }) {
       </Text>
       {row.status === 'loading' && <LoadingRows label={`Loading ${row.number}`} />}
       {row.status === 'error' && <Notice urgent>{row.failedText}</Notice>}
+      {/* 'link' is the demo key: no counts are fetched. */}
+      {row.status === 'link' && <KeyRequired what={VOTE_COUNT} />}
       {row.splitSentence ? (
         <Text token="lede" family="serif">
           {row.splitSentence}

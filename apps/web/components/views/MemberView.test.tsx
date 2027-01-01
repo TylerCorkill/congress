@@ -248,7 +248,7 @@ describe('MemberView', () => {
     stub = stubFetch(routes());
     const { navigator } = renderWithStore(<MemberView {...props()} />);
     await screen.findByRole('heading', { level: 1 });
-    await user.click(screen.getByRole('tab', { name: /Cosponsored/ }));
+    await user.click(await screen.findByRole('tab', { name: /Cosponsored/ }));
     expect(navigator.push).toHaveBeenCalledWith(expect.stringContaining('tab=cosponsored'), expect.anything());
   });
 

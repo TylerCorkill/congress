@@ -19,6 +19,19 @@ const list = (q: Partial<MemberListQuery> = {}, ms = members) => memberList(ms, 
 const names = (q: Partial<MemberListQuery> = {}, ms = members) => list(q, ms).groups.flatMap((g) => g.members.map((m) => m.name));
 const headings = (q: Partial<MemberListQuery>, ms = members) => list(q, ms).groups.map((g) => `${g.heading} ${g.total}`);
 
+describe('a state after the name', () => {
+  // The Clerk writes "Bean (FL)"; the row already says "(R-FL)".
+  const green = (state: string, party: string) => member(`Green (${state})`, party, state, 'Yes', { lastName: 'Green' });
+
+  test('is left off, and two of a surname are still told apart', () => {
+    expect(list({}, [green('TX', 'D'), green('TN', 'R')]).groups[0]!.members.map((m) => `${m.name} ${partyState(m)}`)).toEqual(['Green (R-TN)', 'Green (D-TX)']);
+  });
+
+  test('stays when it is not the member\u2019s own state', () => {
+    expect(names({}, [member('Green (TX)', 'D', 'TN'), member('A. Smith (Jr)', 'D', '')])).toEqual(['Green (TX)', 'A. Smith (Jr)']);
+  });
+});
+
 describe('matchesQuery', () => {
   test('a state code and its name give the same members', () => {
     expect(names({ query: 'TX' })).toEqual(names({ query: 'Texas' }));
@@ -52,7 +65,7 @@ describe('words', () => {
   });
 
   test('the choices count everyone, with Present only when there are any', () => {
-    expect(voteChoices(houseVote355Members()).map(([, l]) => l)).toEqual(['All 431', 'Yes 376', 'No 43', 'Not voting 12', 'Crossed party 43']);
+    expect(voteChoices(houseVote355Members()).map(([, l]) => l)).toEqual(['All 431', 'Yes, 376', 'No, 43', 'Not voting, 12', 'Crossed party, 43']);
     expect(voteChoices(members).map(([id]) => id)).toEqual(['all', 'Yes', 'No', 'Not Voting', 'Present', 'crossed']);
   });
 
