@@ -7,7 +7,7 @@ import { congressFirstYear, currentCongress, DAY_MS, label } from '../format';
 import type { BillsParams } from '../routeParams';
 import { billHref } from '../routes';
 import { senateApi, useAppDispatch, useDemoKey } from '../store';
-import { NB, sentenceDate, splitSentence } from '../voteSentences';
+import { NB, sentenceDate, splitSentence, TIE_BROKEN } from '../voteSentences';
 import { billRef, citedBill, houseParties, houseVoteRow, partyTotalsOf, senateVoteRow, voteOutcome, type BillRef, type PartyTotals, type VoteRow } from '../votes';
 
 // The Bills front page: what Congress did in the last week that the page can lead with.
@@ -143,7 +143,9 @@ function shortName(title: string): string | null {
 // What happened to `x` ("the Farm Act", "H.R. 1520"), in words that claim no more than the record.
 function sentence(m: Moment, x: string, start: string): string {
   if (m.kind === 'law') return `${start} becomes law`;
-  const count = `${m.yes}${NB}to${NB}${m.no}`;
+  // Equal counts that passed the Senate: only the Vice President can have decided it.
+  const tie = m.chamber === 'Senate' && m.yes === m.no ? TIE_BROKEN : '';
+  const count = `${m.yes}${NB}to${NB}${m.no}${tie}`;
   if (m.kind === 'override') return `${m.chamber} votes to override the veto of ${x}, ${count}`;
   if (m.kind === 'agreement') return `${m.chamber} agrees to ${m.chamber === 'House' ? 'Senate' : 'House'} changes to ${x}, ${count}`;
   return `${m.chamber} ${CONCURRENT.includes(m.bill.type) ? 'agrees to' : 'passes'} ${x}, ${count}`;

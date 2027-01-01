@@ -28,6 +28,8 @@ const RESOLUTION = [
   'On Motion to Suspend the Rules and Agree', 'On Motion to Suspend the Rules and Agree, as Amended',
 ];
 const SPEAKER = 'Election of the Speaker';
+/** What follows the counts of a tie that passed the Senate, here and in the front page's headlines. */
+export const TIE_BROKEN = ', with the Vice President breaking the tie';
 
 /** "December 11" in now's year, else "February 5, 2020". The year now is read in Eastern time. */
 export function sentenceDate(date: string, now: Date): string {
@@ -62,7 +64,7 @@ export function statusSentence({ chamber, question, result, totals, date }: Stat
   const count = `${yes}${NB}to${NB}${no}`;
   // A tie the Senate passes needs the Vice President's vote, except a ruling of the chair, which
   // a tie leaves standing ("Decision of Chair Sustained").
-  const tie = chamber === 'Senate' && outcome === 'passed' && yes === no && !/sustain/i.test(result) ? ', with the Vice President breaking the tie' : '';
+  const tie = chamber === 'Senate' && outcome === 'passed' && yes === no && !/sustain/i.test(result) ? TIE_BROKEN : '';
   if (v && outcome === 'failed' && yes > no) return `It failed ${count}${on}, short of the votes it needed.`;
   if (v && outcome !== 'other') return `The ${chamber} ${v[outcome === 'passed' ? 0 : 1]} ${count}${on}${tie}.`;
   return result ? `${official(`, ${count}`)}${tie}.` : '';
