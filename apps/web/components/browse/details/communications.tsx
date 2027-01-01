@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { COMM_WORDS, useCommunication } from '@congress/core/browse/communication';
-import { DetailLayout, RecordHero, RecordList, RecordSection, Frame } from '@congress/ui';
+import { DetailLayout, RecordHero, RecordList, Section, Frame } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
 import { Main } from './shared';
 import { GlanceFrame, HeroActions, PageEnd } from './pageParts';
@@ -37,11 +37,11 @@ export function CommunicationView({ prefix, congress, type, number }: { prefix: 
                 </>
               }
             >
-              <RecordSection title={COMM_WORDS.text}>
+              <Section title={COMM_WORDS.text}>
                 {page.text ? <p className="m-0 max-w-[38em] font-serif text-reading wrap-anywhere">{page.text}</p> : <p className="m-0 text-muted">{page.noText}</p>}
-              </RecordSection>
+              </Section>
               {page.requirements.length > 0 && (
-                <RecordSection title={COMM_WORDS.requirement}>
+                <Section title={COMM_WORDS.requirement}>
                   <ul className="m-0 flex list-none flex-col gap-2 p-0">
                     {page.requirements.map((r) => (
                       <li key={r.href}>
@@ -51,21 +51,21 @@ export function CommunicationView({ prefix, congress, type, number }: { prefix: 
                       </li>
                     ))}
                   </ul>
-                </RecordSection>
+                </Section>
               )}
               {page.documents.length > 0 && (
-                <RecordSection title={COMM_WORDS.documents}>
+                <Section title={COMM_WORDS.documents}>
                   <ul className="m-0 flex list-none flex-col gap-2 p-0 wrap-anywhere">
                     {page.documents.map((d, i) => (
                       <li key={i}>{d}</li>
                     ))}
                   </ul>
-                </RecordSection>
+                </Section>
               )}
               {sameDay.length > 0 && (
-                <RecordSection title={COMM_WORDS.sameDay}>
+                <Section title={COMM_WORDS.sameDay}>
                   <RecordList records={sameDay} />
-                </RecordSection>
+                </Section>
               )}
             </DetailLayout>
             <PageEnd more={page.more} apiPath={m.apiPath} />

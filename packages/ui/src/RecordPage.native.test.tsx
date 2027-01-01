@@ -2,7 +2,7 @@ import { describe, expect, jest, test } from '@jest/globals';
 import { useEffect } from 'react';
 import { StyleSheet, Text as RNText, useWindowDimensions } from 'react-native';
 import { render, screen } from '@congress/test-utils/native';
-import { DetailLayout, FactList, Frame, RecordSection } from './RecordPage.native';
+import { DetailLayout, FactList, Frame, Section } from './RecordPage.native';
 import { colors, type } from './tokens.generated';
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esModule: true, default: jest.fn() }));
@@ -12,12 +12,12 @@ width(390);
 type Node = { props: { style?: unknown }; parent: Node | null };
 const flat = (n: Node) => StyleSheet.flatten(n.props.style as never) as Record<string, unknown>;
 
-describe('RecordSection', () => {
+describe('Section', () => {
   test('a header, the note and the content', async () => {
     await render(
-      <RecordSection title="How the House voted" note="A note.">
+      <Section title="How the House voted" note="A note.">
         Body
-      </RecordSection>,
+      </Section>,
     );
     expect(flat(screen.getByRole('header', { name: 'How the House voted' })).fontSize).toBe(type.phone.section.fontSize);
     expect(flat(screen.getByText('A note.')).color).toBe(colors.light.muted);
@@ -25,12 +25,12 @@ describe('RecordSection', () => {
   });
   test('no note: no empty element; no content: nothing', async () => {
     await render(
-      <RecordSection title="T">
+      <Section title="T">
         <RNText>Body</RNText>
-      </RecordSection>,
+      </Section>,
     );
     expect(screen.getByRole('header').parent!.children).toHaveLength(2);
-    const { toJSON } = await render(<RecordSection title="T">{false}</RecordSection>);
+    const { toJSON } = await render(<Section title="T">{false}</Section>);
     expect(toJSON()).toBeNull();
   });
 });

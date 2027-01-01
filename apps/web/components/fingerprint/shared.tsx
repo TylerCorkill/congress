@@ -17,18 +17,18 @@ export function StandingCharts({ items, congress, now, onCongress }: { items: FP
   return (
     <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-6">
       <div className="flex min-w-0 flex-col gap-2">
-        <h3 className="font-sans text-control font-semibold">Where they stand</h3>
+        <h3 className="font-sans text-small font-bold">Where they stand</h3>
         <BarRows rows={reachRows(items)} max={items.length} />
       </div>
       <div className="flex min-w-0 flex-col gap-2">
         {congress == null ? (
           <>
-            <h3 className="font-sans text-control font-semibold">Introduced per Congress</h3>
+            <h3 className="font-sans text-small font-bold">Introduced per Congress</h3>
             <CongressBars rows={congressBuckets(items)} onPick={onCongress} />
           </>
         ) : (
           <>
-            <h3 className="font-sans text-control font-semibold">Introduced per month</h3>
+            <h3 className="font-sans text-small font-bold">Introduced per month</h3>
             <MonthBars months={monthBuckets(items, congress, now)} />
           </>
         )}

@@ -1,21 +1,21 @@
 import { describe, expect, jest, test } from '@jest/globals';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { generate, oklchToSrgb, parseTokens, render } from './tokensFromCss';
+import { generate, parseTokens, render } from './tokensFromCss';
 
-type Parts = { ramps?: string; light?: string; dark?: string; mediaDark?: string; inline?: string; theme?: string; media?: string; spacing?: string };
+type Parts = { light?: string; dark?: string; mediaDark?: string; inline?: string; theme?: string; media?: string; spacing?: string };
 
-const DARK = '--text: var(--color-white); --shadow: none;';
+const DARK = '--text: #ffffff;';
 const THEME = '--text-body: 1rem; --text-body--line-height: 1.5rem;';
 const TABLET = '@media (width >= 43.75rem) { :root { --text-body: 1.25rem; } }';
 
 /** A tokens.css with just enough in it, each part replaceable. */
 const css = (p: Parts = {}) => `
-@theme static { --color-*: initial; ${p.ramps ?? '--color-white: #fff; --color-blue-500: oklch(66.4% 0.175 260.1);'} }
-:root { ${p.light ?? '--text: var(--color-blue-500); --shadow: 0 1px 2px rgb(17 26 43 / 0.06);'} }
+@theme static { --color-*: initial; }
+:root { ${p.light ?? '--text: #1b55b3;'} }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { ${p.mediaDark ?? p.dark ?? DARK} } }
 :root[data-theme='dark'] { ${p.dark ?? DARK} }
-@theme inline { ${p.inline ?? '--color-ink: var(--text); --color-text: var(--text); --shadow-pop: 0 6px 20px rgb(17 26 42 / 0.18);'} }
+@theme inline { ${p.inline ?? '--color-ink: var(--text); --color-text: var(--text); --shadow-*: initial;'} }
 @theme static { --font-*: initial; ${p.theme ?? THEME} }
 ${p.media ?? TABLET}
 @theme { --spacing: 0.25rem; ${p.spacing ?? '--breakpoint-md: 48rem; --spacing-card-lg: 24px;'} }
@@ -58,23 +58,23 @@ describe('type values', () => {
     expect(t.type.tablet.body.lineHeight).toBe(31);
   });
 
-  test('tracking takes a bare 0 or em', () => {
-    const t = parseTokens(css({ theme: `${THEME} --text-body--letter-spacing: 0; --tracking-none: 0; --tracking-caps: 0.08em;` }));
+  test('letter spacing takes a bare 0 or em', () => {
+    const t = parseTokens(css({ theme: `${THEME} --text-body--letter-spacing: 0; --text-lede: 1.25rem; --text-lede--line-height: 1; --text-lede--letter-spacing: 0.1em;` }));
     expect(t.type.phone.body.letterSpacing).toBe(0);
-    expect(t.tracking).toEqual({ none: 0, caps: 0.08 });
+    expect(t.type.phone.lede.letterSpacing).toBe(2);
   });
 
   test('an alias resolves at each step, for size, line height, weight and tracking', () => {
     const theme = `
       --text-panel: 1.5rem; --text-panel--line-height: 1.25; --text-panel--font-weight: 700; --text-panel--letter-spacing: -0.02em;
-      --text-title: var(--text-panel); --text-title--line-height: var(--text-panel--line-height);
-      --text-title--font-weight: var(--text-panel--font-weight); --text-title--letter-spacing: var(--text-panel--letter-spacing);
-      --text-page-title: var(--text-title); --text-page-title--line-height: var(--text-title--line-height);`;
+      --text-alias: var(--text-panel); --text-alias--line-height: var(--text-panel--line-height);
+      --text-alias--font-weight: var(--text-panel--font-weight); --text-alias--letter-spacing: var(--text-panel--letter-spacing);
+      --text-page-title: var(--text-alias); --text-page-title--line-height: var(--text-alias--line-height);`;
     const media = `@media (width >= 43.75rem) { :root {
       --text-panel: 2rem; --text-panel--line-height: 1.5; --text-panel--font-weight: 600; --text-panel--letter-spacing: -0.01em; } }`;
     const t = parseTokens(css({ theme, media }));
-    expect(t.type.phone.title).toEqual({ fontSize: 24, lineHeight: 30, fontWeight: 700, letterSpacing: -0.48 });
-    expect(t.type.tablet.title).toEqual({ fontSize: 32, lineHeight: 48, fontWeight: 600, letterSpacing: -0.32 });
+    expect(t.type.phone.alias).toEqual({ fontSize: 24, lineHeight: 30, fontWeight: 700, letterSpacing: -0.48 });
+    expect(t.type.tablet.alias).toEqual({ fontSize: 32, lineHeight: 48, fontWeight: 600, letterSpacing: -0.32 });
     expect(t.type.tablet.pageTitle).toEqual({ fontSize: 32, lineHeight: 48 });
   });
 
@@ -84,7 +84,7 @@ describe('type values', () => {
     ['an alias cycle', '--text-body: var(--text-body);', 'var() cycle --text-body -> --text-body'],
     ['a style with no line height', '--text-body: 1rem;', 'expected rem or px, got '],
     ['a size in em', '--text-body: 1em;', 'expected rem or px, got 1em'],
-    ['tracking in px', `${THEME} --tracking-caps: 1px;`, 'expected em, got 1px'],
+    ['letter spacing in px', `${THEME} --text-body--letter-spacing: 1px;`, 'expected em, got 1px'],
   ])('rejects %s', (_, theme, message) => {
     expect(() => parseTokens(css({ theme, media: '@media (width >= 43.75rem) {}' }))).toThrow(message);
   });
@@ -99,18 +99,14 @@ describe('the other tokens', () => {
     expect(fonts.serif).toEqual(['Libre Caslon Text', 'Georgia', 'serif']);
   });
 
-  test('colours, aliases, shadows, radii, weights, fonts and spacing', () => {
-    const theme = `${THEME} --font-weight-bold: 700; --radius-card: 6px; --font-sans: var(--font-x, 'Public Sans'), Roboto,; --leading-none: 1;`;
-    const t = parseTokens(css({ theme, ramps: '--color-white: #FFF; --color-black: #0A0A0A; --color-blue-500: oklch(0.664 0.175 260.1); --other: 1;' }));
-    expect(t.ramps).toMatchObject({ white: '#ffffff', black: '#0a0a0a' });
-    expect(t.colors.light.text).toBe((t.ramps.blue as Record<string, string>)['500']);
-    expect(t.colors.dark.text).toBe('#ffffff');
+  test('colours, utility aliases, weights, fonts and spacing', () => {
+    const theme = `${THEME} --font-weight-bold: 700; --font-sans: var(--font-x, 'Libre Caslon Text'), Roboto,; --leading-none: 1;`;
+    const t = parseTokens(css({ theme, light: '--text: #1b55b3; --on-button: var(--text); color-scheme: light;' }));
+    expect(t.colors.light).toEqual({ text: '#1b55b3', onButton: '#1b55b3' });
+    expect(t.colors.dark).toEqual({ text: '#ffffff', onButton: '#ffffff' });
     expect(t.utilityAliases).toEqual({ ink: 'text' });
-    expect(t.shadows.card.dark).toBeNull();
-    expect(t.shadows.card.light).toMatchObject({ offsetY: 1, blur: 2, color: '#111a2b', opacity: 0.06 });
     expect(t.fontWeights).toEqual({ bold: 700 });
-    expect(t.radii).toEqual({ card: 6 });
-    expect(t.fonts.sans).toEqual(['Public Sans', 'Roboto']);
+    expect(t.fonts.sans).toEqual(['Libre Caslon Text', 'Roboto']);
     expect(t.spacing).toEqual({ unit: 4, cardLg: 24 });
   });
 
@@ -121,10 +117,8 @@ describe('the other tokens', () => {
   });
 
   test.each([
-    ['a ramp colour it cannot read', { ramps: '--color-red-500: red;' }, "can't convert --color-red-500: red"],
     ['a token that is not a colour', { light: '--text: 12px;' }, '--text resolves to 12px, not a colour'],
     ['an unknown colour variable', { light: '--text: var(--nope);' }, 'unknown variable --nope'],
-    ['a shadow it cannot read', { inline: '' }, "can't parse shadow undefined"],
     ['a missing layout breakpoint', { spacing: '' }, 'expected rem or px, got undefined'],
   ])('rejects %s', (_, parts, message) => {
     expect(() => parseTokens(css(parts))).toThrow(message);
@@ -132,18 +126,7 @@ describe('the other tokens', () => {
 
   test('a missing or unterminated block', () => {
     expect(() => parseTokens('')).toThrow('no block matching');
-    expect(() => parseTokens('@theme static { --color-*: initial;')).toThrow('unterminated block');
-  });
-});
-
-describe('oklchToSrgb', () => {
-  test('black, white and gamut mapping', () => {
-    expect(oklchToSrgb([0, 0.1, 0])).toEqual([0, 0, 0]);
-    expect(oklchToSrgb([1, 0.1, 0])).toEqual([1, 1, 1]);
-    // Just outside sRGB (clipping is close enough), and far outside (chroma is lowered).
-    for (const lch of [[0.6, 0.25, 29], [0.9, 0.4, 150], [0.5, 0.4, 260], [0.97, 0.3, 90], [0.81, 0.2, 200]] as const) {
-      for (const c of oklchToSrgb([...lch])) expect(c >= 0 && c <= 1).toBe(true);
-    }
+    expect(() => parseTokens(':root { --text: #000000;')).toThrow('unterminated block');
   });
 });
 
@@ -197,9 +180,7 @@ describe('the type scale of tokens.css', () => {
     small: [16, 16, 16, 1.5, 0, 400],
     caption: [15, 15, 15, 1.5, 0, 400],
     chart: [13, 13, 13, 1.2, 0, 400],
-    label: [13, 13, 13, 1.35, 0.08, 700],
   } as const;
-  const ALIASES = { displayXl: 'displayMd', title: 'panel', heading: 'bodyStrong', bodyLg: 'body', control: 'small' } as const;
   const { type } = parseTokens(REAL);
   const round2 = (n: number) => Math.round(n * 100) / 100;
   const STEPS = [
@@ -219,8 +200,7 @@ describe('the type scale of tokens.css', () => {
     }
   });
 
-  test.each(['desktop', 'tablet', 'phone'] as const)('%s: an old name is its new style, and there are no other styles', (step) => {
-    for (const [old, name] of Object.entries(ALIASES)) expect(type[step][old]).toEqual(type[step][name]);
-    expect(Object.keys(type[step]).sort()).toEqual([...Object.keys(TABLE), ...Object.keys(ALIASES)].sort());
+  test.each(['desktop', 'tablet', 'phone'] as const)('%s: there are no other styles', (step) => {
+    expect(Object.keys(type[step]).sort()).toEqual(Object.keys(TABLE).sort());
   });
 });

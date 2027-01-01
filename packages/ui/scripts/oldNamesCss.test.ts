@@ -1,5 +1,5 @@
-// Until the old names are gone from the stylesheets (slice 4.4), this only proves that the
-// scanner `npm run old-names` reads .storybook/preview.css with finds them.
+// The CSS half of the old-names rule: the scanner, and no old name in this package's stylesheets
+// (apps/web/app/globals.test.ts checks the web app's).
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@jest/globals';
@@ -17,6 +17,6 @@ test('finds old names in a stylesheet, with their lines, and not in its comments
   expect(scanCss(sample).map((f) => `${f.line} ${f.name}`)).toEqual(['3 --on-navy', '4 rounded-card', '5 --text-title', '5 --text-title--line-height', '5 --shadow']);
 });
 
-test('the real stylesheet is where it is looked for', () => {
-  expect(() => scanCss(readFileSync(path.join(__dirname, '../.storybook/preview.css'), 'utf8'))).not.toThrow();
+test.each(['.storybook/preview.css', 'src/tokens.css'])('%s has no old name', (file) => {
+  expect(scanCss(readFileSync(path.join(__dirname, '..', file), 'utf8'))).toEqual([]);
 });

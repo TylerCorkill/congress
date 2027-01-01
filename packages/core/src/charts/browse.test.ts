@@ -53,8 +53,8 @@ describe('rollCallTip / voteMarginBars / partyLinePoints', () => {
     expect(pt.tip[3]).toEqual({ hint: 'Click to open' });
     expect(pt.tip[4]).toEqual({
       table: [
-        ['var(--c-R)', 'Republicans', '2–48', '4% yea'],
-        ['var(--c-D)', 'Democrats', '48–2', '96% yea'],
+        ['var(--rep)', 'Republicans', '2–48', '4% yea'],
+        ['var(--dem)', 'Democrats', '48–2', '96% yea'],
       ],
     });
   });
@@ -264,7 +264,7 @@ test('no dot or bar on /votes takes a party or yes/no colour; chambers differ by
   const pts = partyLinePoints([vote('House'), vote('Senate')].map((row) => ({ row, d: 1, r: 1, passed: true, href: '/x', D: [1, 0] as [number, number], R: [1, 0] as [number, number] })));
   expect(pts.map((p) => p.shape)).toEqual(['dot', 'ring']);
   const bars = voteMarginBars([vote('House'), vote('Senate')]);
-  expect(bars.map((b) => [b.chamber, b.color])).toEqual([['House', 'var(--c-house)'], ['Senate', 'var(--c-pass)']]);
+  expect(bars.map((b) => [b.chamber, b.color])).toEqual([['House', 'var(--mark)'], ['Senate', 'var(--text)']]);
   expect(CHAMBER_MAP_LEGEND.map((l) => [l.text, l.color, l.shape])).toEqual([['House', 'var(--text)', undefined], ['Senate', 'var(--text)', 'ring']]);
   expect(votesMapLabel(1200)).toContain('1,200 roll calls');
 });

@@ -34,7 +34,7 @@ import {
   YES_SHARE_NOTE,
   YES_SHARE_TITLE,
 } from '@congress/core/views/billWords';
-import { ActionList, Button, Loading, LoadingRows, Notice, PartyVoteTable, RecordSection, VoteListRow } from '@congress/ui';
+import { ActionList, Button, Loading, LoadingRows, Notice, PartyVoteTable, Section, VoteListRow } from '@congress/ui';
 import { MIN_TOUCH, Text, useTheme } from '@congress/ui/native';
 import { VoteChart } from '~/charts';
 import { openExternal } from '~/components/common';
@@ -75,7 +75,7 @@ function Failed({ title, error, onRetry }: { title: string; error?: unknown; onR
 // The screen leaves a section out when it has nothing to say.
 export function WouldSection({ would, onSummaries, onRetry }: { would: WhatItWouldDo; onSummaries: () => void; onRetry: () => void }) {
   return (
-    <RecordSection title={BILL_SECTIONS.would}>
+    <Section title={BILL_SECTIONS.would}>
       <Part
         state={{ loading: would.status === 'loading', error: would.status === 'error' ? would.error : would.refreshError, data: would.status === 'ready' ? would.text : undefined }}
         title={SUMMARY_FAILED}
@@ -94,7 +94,7 @@ export function WouldSection({ would, onSummaries, onRetry }: { would: WhatItWou
         </View>
         )}
       </Part>
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -154,7 +154,7 @@ export function VoteSection({
     return ref;
   };
   return (
-    <RecordSection title={BILL_SECTIONS.vote}>
+    <Section title={BILL_SECTIONS.vote}>
       {status === 'loading' ? (
         <LoadingRows label={sectionLoading(BILL_SECTIONS.vote)} />
       ) : status === 'error' ? (
@@ -206,7 +206,7 @@ export function VoteSection({
           )}
         </View>
       )}
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -252,7 +252,7 @@ export function StorySection({
     setAll(!all);
   };
   return (
-    <RecordSection title={BILL_SECTIONS.story}>
+    <Section title={BILL_SECTIONS.story}>
       <Part state={{ loading: status === 'loading', error, data: status === 'ready' || undefined }} title={ACTIONS_FAILED} label={sectionLoading(BILL_SECTIONS.story)} onRetry={onRetry}>
         {() => (
         <View style={{ gap: 24 }}>
@@ -283,6 +283,6 @@ export function StorySection({
         </View>
         )}
       </Part>
-    </RecordSection>
+    </Section>
   );
 }

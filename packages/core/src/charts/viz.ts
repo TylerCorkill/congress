@@ -43,7 +43,7 @@ export function partyMapScene({ points, label = PARTY_MAP_LABEL }: { points: Par
   const x = (f: number) => r1(L + f * Math.max(0, w - L - R));
   const y = (f: number) => r1(T + (1 - f) * (bottom - T));
   const marks: Mark[] = [
-    text(0, 16, 'Democrats voting yes', 'lbl', undefined, { fill: 'var(--c-D)' }),
+    text(0, 16, 'Democrats voting yes', 'lbl', undefined, { fill: 'var(--dem)' }),
     ...[0, 0.25, 0.5, 0.75, 1].map((f) =>
       g([
         line(x(0), x(1), y(f), y(f), 'grid'),
@@ -52,7 +52,7 @@ export function partyMapScene({ points, label = PARTY_MAP_LABEL }: { points: Par
         text(x(f), bottom + 21, pct(f), 'tick', f === 1 ? 'end' : 'middle'),
       ]),
     ),
-    text(x(0.5), H - 6, 'Republicans voting yes', 'lbl', 'middle', { fill: 'var(--c-R)' }),
+    text(x(0.5), H - 6, 'Republicans voting yes', 'lbl', 'middle', { fill: 'var(--rep)' }),
   ];
   const targets: Target[] = [];
   for (const i of order) {
@@ -306,7 +306,7 @@ export function monthBarsScene({ months }: { months: MonthCount[] }, w: number):
     const h = (m.n / max) * PH;
     const tip: Tip = [{ head: [{ b: fmtUTC(m.t, { month: 'long', year: 'numeric' }) }] }, { text: `${m.n} bill${m.n === 1 ? '' : 's'} introduced` }];
     return g([
-      rect(r1(band * i + 1), r1(T + PH - h), r1(Math.max(1, band - 2)), r1(h), { rx: 1.5, style: { fill: 'var(--mark)' } }),
+      rect(r1(band * i + 1), r1(T + PH - h), r1(Math.max(1, band - 2)), r1(h), { style: { fill: 'var(--mark)' } }),
       rect(r1(band * i), T, r1(band), PH, { cls: 'hit', target: targets.push({ tip }) - 1 }),
     ]);
   });
@@ -342,7 +342,7 @@ export function congressBarsScene({ rows, pickable = false }: { rows: CongressCo
     const tip: Tip = [{ head: [{ b: `${ordinal(r.congress)} Congress` }] }, { text: `${r.n} bill${r.n === 1 ? '' : 's'} introduced` }];
     if (pickable && r.n > 0) tip.push({ hint: 'Click to show this Congress' });
     const inner = [
-      rect(r1(band * i + 1), r1(T + PH - h), r1(Math.max(1, band - 2)), r1(h), { rx: 1.5, style: { fill: 'var(--mark)' } }),
+      rect(r1(band * i + 1), r1(T + PH - h), r1(Math.max(1, band - 2)), r1(h), { style: { fill: 'var(--mark)' } }),
       rect(r1(band * i), T, r1(band), PH, { cls: 'hit', target: targets.push(pickable && r.n > 0 ? { tip, pick: r.congress } : { tip }) - 1 }),
     ];
     if (every) inner.push(text(r1(band * i + band / 2), H - 3, ordinal(r.congress), 'tick', 'middle'));

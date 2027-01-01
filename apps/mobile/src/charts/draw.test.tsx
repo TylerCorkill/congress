@@ -20,12 +20,12 @@ const scene: Scene<string> = {
     { kind: 'text', x: 50, y: 110, text: 'faint', cls: 'tick faint' },
     { kind: 'text', x: 100, y: 110, text: 'label', cls: 'lbl', anchor: 'middle', transform: 'rotate(0)' },
     { kind: 'text', x: 150, y: 110, text: 'off', cls: 'lbl off' },
-    { kind: 'text', x: 200, y: 110, text: 'plain', style: { fill: 'var(--c-D)' } },
-    { kind: 'rect', x: 10, y: 10, width: 40, height: 30, cls: 'bar', style: { fill: 'var(--c-D)' }, target: 0 },
+    { kind: 'text', x: 200, y: 110, text: 'plain', style: { fill: 'var(--dem)' } },
+    { kind: 'rect', x: 10, y: 10, width: 40, height: 30, cls: 'bar', style: { fill: 'var(--dem)' }, target: 0 },
     { kind: 'rect', x: 0, y: 0, width: -5, height: -5, style: { fill: 'none' } },
-    { kind: 'circle', cx: 100, cy: 30, r: 6, cls: 'dot', style: { fill: 'var(--c-R)' }, target: 1 },
+    { kind: 'circle', cx: 100, cy: 30, r: 6, cls: 'dot', style: { fill: 'var(--rep)' }, target: 1 },
     { kind: 'path', d: 'M0 0L10 10', cls: 'line', style: { stroke: 'var(--accent)' } },
-    { kind: 'path', d: 'M0 0L10 20', style: { stroke: 'var(--color-blue-300)' } },
+    { kind: 'path', d: 'M0 0L10 20', style: { stroke: 'var(--mark)' } },
     {
       kind: 'g',
       marks: [
@@ -44,7 +44,7 @@ const scene: Scene<string> = {
   ],
   targets: [
     { tip: [{ head: [{ b: 'Rect' }, ' head'] }, { text: 'a line' }, { hint: 'Click to open the thing' }], pick: 'rect' },
-    { tip: [{ head: ['Dot'] }, { text: ['mixed ', { b: 'bold' }], muted: true }, { list: ['one', ['two ', { b: 'x' }]] }, { table: [['var(--c-D)', 'Dem', 10, 20], [null, 'Other', 1]] }], pick: 'dot' },
+    { tip: [{ head: ['Dot'] }, { text: ['mixed ', { b: 'bold' }], muted: true }, { list: ['one', ['two ', { b: 'x' }]] }, { table: [['var(--dem)', 'Dem', 10, 20], [null, 'Other', 1]] }], pick: 'dot' },
     { tip: [{ text: 'Group' }], pick: 'group' },
     { tip: [{ text: 'No-hint pick' }], pick: 'p3' },
     { tip: [{ text: 'tip only' }] },
@@ -323,8 +323,8 @@ describe('frame', () => {
     await render(
       <Legend
         items={[
-          { color: 'var(--c-D)', text: 'Dem' },
-          { color: 'var(--c-R)', text: 'Rep', shape: 'ring' },
+          { color: 'var(--dem)', text: 'Dem' },
+          { color: 'var(--rep)', text: 'Rep', shape: 'ring' },
         ]}
       />,
     );

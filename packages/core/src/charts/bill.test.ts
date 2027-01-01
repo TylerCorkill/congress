@@ -35,7 +35,7 @@ const texts = (marks: Mark[]) => flat(marks).flatMap((m) => (m.kind === 'text' ?
 test('constants', () => {
   expect(OUTCOMES.map(([n]) => n)).toEqual(['Adopted', 'Rejected', 'Other']);
   expect(AMENDMENT_LEGEND.map((l) => l.text)).toEqual(['Adopted', 'Rejected', 'Other / pending']);
-  expect(partyColor('D')).toBe('var(--c-D)');
+  expect(partyColor('D')).toBe('var(--dem)');
   // Results take passed/failed colors; yes and no stay for votes.
   expect(OUTCOMES.map(([, c]) => c)).toEqual(['var(--text)', 'var(--text)', 'var(--mark)']);
 });
@@ -309,7 +309,7 @@ describe('support scene', () => {
     expect(sc.scrub!.points).toHaveLength(3);
     const day2 = sc.scrub!.points[1].tip;
     expect(day2[0]).toEqual({ head: [{ b: 'Jan 2, 2025' }] });
-    expect(day2[1]).toMatchObject({ table: [['var(--c-D)', 'Democrats', 4], ['var(--c-R)', 'Republicans', 2], ['var(--c-I)', 'Independents', 0], [null, 'Total', 6]] });
+    expect(day2[1]).toMatchObject({ table: [['var(--dem)', 'Democrats', 4], ['var(--rep)', 'Republicans', 2], ['var(--ind)', 'Independents', 0], [null, 'Total', 6]] });
     expect(day2[2]).toEqual({ text: '+5 joined: B; C; D; E and 1 more', muted: true });
     expect(sc.scrub!.points[2].tip[2]).toEqual({ text: '+1 joined: G', muted: true });
     expect(sc.scrub!.points[2].tip[3]).toEqual({ text: '−1 withdrew: A', muted: true });
@@ -405,7 +405,7 @@ describe('vote chart', () => {
     const tip0 = sc.targets[0].tip;
     expect(tip0[0]).toEqual({ head: [{ b: 'House #1 · Jan 1, 2025' }] });
     expect(tip0[2]).toEqual({ text: 'Passed', muted: true });
-    expect(tip0[3]).toEqual({ table: [['var(--c-D)', 'Democrats', '10–0', '100% yes'], ['var(--c-R)', 'Republicans', '5–5', '50% yes']] });
+    expect(tip0[3]).toEqual({ table: [['var(--dem)', 'Democrats', '10–0', '100% yes'], ['var(--rep)', 'Republicans', '5–5', '50% yes']] });
     expect(tip0[4]).toEqual({ hint: 'Click to jump to this vote' });
     // Roll 2 has no result line, and a party with 0–0 shows an empty share.
     expect(sc.targets[1].tip).toHaveLength(4);

@@ -259,7 +259,7 @@ function BillFilters({ v }: { v: BillsView }) {
               Apply dates
             </Button>
             {!valid && (
-              <Text token="small" tone="danger">
+              <Text token="small">
                 Use YYYY-MM-DD.
               </Text>
             )}

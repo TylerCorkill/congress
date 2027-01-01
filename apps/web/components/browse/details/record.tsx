@@ -7,7 +7,7 @@ import { BOUND_DAY_WORDS, CRS_WORDS, DAILY_WORDS, REQUIREMENT_WORDS, useBoundRec
 import { linkCitations } from '@/lib/citations';
 import { SafeHtml } from '../../ui';
 import { CopyLink, SourceCard } from '../../page';
-import { DetailLayout as Layout, Button, Frame, LinkButton, Notice, RecordHero, RecordList, RecordSection, RadioGroup, SearchField, StatTiles, cx } from '@congress/ui';
+import { DetailLayout as Layout, Button, Frame, LinkButton, Notice, RecordHero, RecordList, Section, RadioGroup, SearchField, StatTiles, cx } from '@congress/ui';
 import { VoteBody } from '../../views/votes/parts';
 import { Part } from '../../refreshFailed';
 import { Main, SubList } from './shared';
@@ -26,7 +26,7 @@ export function RequirementView({ number, offset }: { number: number; offset: nu
           <RecordHero number={m.band.number} title={m.title} status={m.band.status} actions={<HeroActions />} />
           <VoteBody>
             <Layout aside={<GlanceFrame facts={m.glance} />}>
-              <RecordSection title={REQUIREMENT_WORDS.list}>
+              <Section title={REQUIREMENT_WORDS.list}>
                 {/* the API lists them oldest first, so the list is paged back from the end: newest first */}
                 <SubList {...comms} offset={offset} past={REQUIREMENT_WORDS.past} />
                 <p className="m-0">
@@ -34,7 +34,7 @@ export function RequirementView({ number, offset }: { number: number; offset: nu
                     {REQUIREMENT_WORDS.all}
                   </Link>
                 </p>
-              </RecordSection>
+              </Section>
             </Layout>
             <SourceCard apiPath={m.apiPath} />
           </VoteBody>
@@ -55,7 +55,7 @@ export function CrsView({ id }: { id: string }) {
           <RecordHero number={m.band.number} title={m.title} status={m.band.status} actions={<HeroActions />} />
           <VoteBody>
             <Layout aside={<GlanceFrame facts={m.glance} />}>
-              <RecordSection title={CRS_WORDS.read}>
+              <Section title={CRS_WORDS.read}>
                 {m.read.length > 0 && (
                   <div className="flex flex-wrap gap-3">
                     {m.read.map((f, i) => (
@@ -65,10 +65,10 @@ export function CrsView({ id }: { id: string }) {
                     ))}
                   </div>
                 )}
-              </RecordSection>
+              </Section>
               {m.nothing && <p className="m-0 text-muted">{CRS_WORDS.none}</p>}
               {m.summary && (
-                <RecordSection title={CRS_WORDS.summary}>
+                <Section title={CRS_WORDS.summary}>
                   <div className="min-w-0 wrap-anywhere">
                     {m.summaryHtml ? (
                       <SafeHtml html={m.summary} />
@@ -78,21 +78,21 @@ export function CrsView({ id }: { id: string }) {
                       </div>
                     )}
                   </div>
-                </RecordSection>
+                </Section>
               )}
               {m.topics.length > 0 && (
-                <RecordSection title={CRS_WORDS.topics}>
+                <Section title={CRS_WORDS.topics}>
                   <ul className="m-0 flex list-none flex-col gap-2 p-0 wrap-anywhere">
                     {m.topics.map((x, i) => (
                       <li key={i}>{x}</li>
                     ))}
                   </ul>
-                </RecordSection>
+                </Section>
               )}
               {m.linked.map(
                 (g) =>
                   g.items.length > 0 && (
-                    <RecordSection key={g.section} title={g.section}>
+                    <Section key={g.section} title={g.section}>
                       <ul className="m-0 flex list-none flex-col border-b border-line p-0 wrap-anywhere">
                         {g.items.map((x, i) => (
                           <li key={i} className="border-t border-line py-3">
@@ -107,13 +107,13 @@ export function CrsView({ id }: { id: string }) {
                           </li>
                         ))}
                       </ul>
-                    </RecordSection>
+                    </Section>
                   ),
               )}
               {others.length > 0 && (
-                <RecordSection title={CRS_WORDS.others}>
+                <Section title={CRS_WORDS.others}>
                   <RecordList records={others.map((r) => ({ key: r.href, number: r.number, title: r.title, href: r.href, meta: r.type, status: r.status, date: r.date }))} />
-                </RecordSection>
+                </Section>
               )}
             </Layout>
             <PageEnd more={{ label: CRS_WORDS.all, href: allHref }} apiPath={m.apiPath} />
@@ -192,7 +192,7 @@ export function RecordView({ volume, issue }: { volume: number; issue: number })
                 </LinkButton>
               </p>
             )}
-            <RecordSection title={DAILY_WORDS.articles}>
+            <Section title={DAILY_WORDS.articles}>
               <Part state={articles} label="Loading articles…" onRetry={v.retry}>
                 {() =>
                   !v.hasArticles ? (
@@ -224,9 +224,9 @@ export function RecordView({ volume, issue }: { volume: number; issue: number })
                 </div>)
                 }
               </Part>
-            </RecordSection>
+            </Section>
             {m.files.length > 0 && (
-              <RecordSection title={DAILY_WORDS.files}>
+              <Section title={DAILY_WORDS.files}>
                 <ul className="m-0 list-none border-b border-line p-0">
                   {m.files.map((f) => (
                     <li key={f.name} className="grid grid-cols-1 gap-x-5 gap-y-3 border-t border-line py-4 tablet:grid-cols-[18rem_minmax(0,1fr)]">
@@ -235,7 +235,7 @@ export function RecordView({ volume, issue }: { volume: number; issue: number })
                     </li>
                   ))}
                 </ul>
-              </RecordSection>
+              </Section>
             )}
             <div className="max-w-[380px]">
               <SourceCard apiPath={m.apiPath} />
@@ -308,7 +308,7 @@ export function BoundRecordView({ year, month, day: dd }: { year: number; month:
                 </>
               }
             >
-              <RecordSection title={BOUND_DAY_WORDS.holds}>
+              <Section title={BOUND_DAY_WORDS.holds}>
                 {m.parts.length ? (
                   <ul className="m-0 list-none border-b border-line p-0">
                     {m.parts.map((p) => (
@@ -318,7 +318,7 @@ export function BoundRecordView({ year, month, day: dd }: { year: number; month:
                 ) : (
                   <p className="m-0 text-muted">{m.empty}</p>
                 )}
-              </RecordSection>
+              </Section>
             </Layout>
             <SourceCard apiPath={m.apiPath} />
           </VoteBody>

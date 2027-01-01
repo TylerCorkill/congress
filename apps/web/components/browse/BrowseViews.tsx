@@ -1,5 +1,6 @@
 'use client';
 
+import { COLLECTION_NAMES, pageTitle } from '@congress/core/pageTitles';
 import { useState } from 'react';
 import { lc, ordinal } from '@congress/core/format';
 import { HUB, HUB_PAGE, useCollectionView, useHubCounts } from '@congress/core/browse/collection';
@@ -9,6 +10,7 @@ import { useKeptFocus } from '../keepFocus';
 import { CongressPicker, ListPage } from '../page';
 import { COLLECTION_VIZ } from './collections';
 import { CommitteeColumns, CongressGrid, MeetingDays, SummaryGrid } from './layouts';
+import { useDocumentTitle } from '../useDocumentTitle';
 
 // The Browse pages. The hub's frames and each collection's list, filters and subset come
 // from @congress/core/browse/collection; this draws them, with the web's charts.
@@ -42,6 +44,7 @@ const link =
 // line, a page of records and the pager.
 export function CollectionView({ colKey, params }: { colKey: string; params: Record<string, string> }) {
   const v = useCollectionView(colKey, params);
+  useDocumentTitle(pageTitle(COLLECTION_NAMES[colKey]));
   const { col, congress, sub, q, subset, stale } = v;
   const Viz = COLLECTION_VIZ[colKey];
   const [chartsOpen, setChartsOpen] = useState(false);
@@ -49,6 +52,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
   // away when pressed: focus moves to the line.
   const { ref: line, keep: keepFocus } = useKeptFocus<HTMLParagraphElement>(v.offset);
   const loading = (q.loading && !(stale && v.records.length)) || v.awaitingDetails;
+  const waiting = loading && !q.error ? `Loading ${lc(col.title)}` : '';
 
   return (
     <ListPage>
@@ -89,7 +93,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
         </div>
         <div className={v.countLine || subset ? 'flex flex-wrap items-center gap-x-6 gap-y-1' : 'sr-only'}>
           <p ref={line} tabIndex={-1} role="status" className="num m-0 text-muted empty:sr-only">
-            {v.countLine}
+            {v.countLine || waiting}
           </p>
           {subset && (
             <Button variant="quiet" onPress={keepFocus(v.clearSubset)}>
@@ -102,7 +106,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
             {q.error.message}
           </Notice>
         ) : loading ? (
-          <LoadingRows rows={6} label={`Loading ${lc(col.title)}`} />
+          <LoadingRows rows={6} label={`Loading ${lc(col.title)}`} silent={!v.countLine} />
         ) : (
           <div aria-busy={stale || undefined} className={[v.columns || v.days || colKey === 'summaries' || colKey === 'congresses' ? 'pt-6' : '', stale ? 'opacity-60' : ''].join(' ').trim() || undefined}>
             {v.columns ? (

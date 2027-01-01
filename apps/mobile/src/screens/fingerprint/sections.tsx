@@ -7,7 +7,7 @@ import { memberBillsLine } from '@congress/core/fingerprintWords';
 import { partyState } from '@congress/core/memberList';
 import { memberHref } from '@congress/core/routes';
 import type { useFingerprintView } from '@congress/core/views/fingerprint';
-import { DivergingBars, LinkButton, PartySplit, RadioGroup, RecordSection, ShareBars, sharePct, StateTileMap } from '@congress/ui';
+import { DivergingBars, LinkButton, PartySplit, RadioGroup, Section, ShareBars, sharePct, StateTileMap } from '@congress/ui';
 import { keepTags, Text, useTheme } from '@congress/ui/native';
 import { RowLink } from '../kit';
 
@@ -47,10 +47,10 @@ function StateSection({ view, scope, href }: FingerprintSectionsProps) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const tiles = useMemo(() => stateTiles(fp, members, bills, scope.party, measure, (state) => href({ state, area: '', offset: 0 })), [fp, members, bills, scope.party, measure]);
   return (
-    <RecordSection title={words.map.title} note={words.map.blurb[measure]}>
+    <Section title={words.map.title} note={words.map.blurb[measure]}>
       <RadioGroup label={words.map.measureLabel} options={words.map.measures} value={measure} onChange={setMeasure} />
       <StateTileMap tiles={tiles} aria-label="States" unit={words.map.units[measure]} numbers={!phone} />
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -58,7 +58,7 @@ function PartySection({ view, split }: FingerprintSectionsProps & { split: boole
   const { fp, bills, words, partyCounts, partyLinks, independents } = view;
   const rows = useMemo(() => byPartyRows(fp, bills).rows, [fp, bills]);
   return (
-    <RecordSection title={words.bothParties.title}>
+    <Section title={words.bothParties.title}>
       {split ? <PartySplit counts={partyCounts} /> : null}
       <Text token="small" tone="muted">
         {words.bothParties.blurb}
@@ -89,7 +89,7 @@ function PartySection({ view, split }: FingerprintSectionsProps & { split: boole
           </LinkButton>
         ) : null}
       </View>
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -97,10 +97,10 @@ function ShareSection({ view, scope }: FingerprintSectionsProps) {
   const { fp, bills, congressBills, words } = view;
   const rows = useMemo(() => shareOfAreasRows(fp, bills, congressBills), [fp, bills, congressBills]);
   return (
-    <RecordSection title={words.share.title} note={words.share.blurb}>
+    <Section title={words.share.title} note={words.share.blurb}>
       {/* a share of each area is only shown for a party */}
       <ShareBars rows={rows} color={PARTY_COLOR[scope.party as keyof typeof PARTY_COLOR]} lineNote={HALF_LINE_NOTE} />
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -120,9 +120,9 @@ function CompareSection({ view }: FingerprintSectionsProps) {
     ),
   }));
   return (
-    <RecordSection title={title} note={compareBlurb(who, against)}>
+    <Section title={title} note={compareBlurb(who, against)}>
       <ShareBars rows={rows} color="var(--mark)" barLabel={who} lineNote={compareLineNote(against)} scale={c.scale} />
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -133,7 +133,7 @@ export function FingerprintMembers({ view }: Pick<FingerprintSectionsProps, 'vie
   const { delegation, words } = view;
   if (!delegation) return null;
   return (
-    <RecordSection title={words.members.title} note={words.members.blurb}>
+    <Section title={words.members.title} note={words.members.blurb}>
       <View>
         {delegation.map(({ m, n, line }) => {
           const name = displayName(m.name);
@@ -161,6 +161,6 @@ export function FingerprintMembers({ view }: Pick<FingerprintSectionsProps, 'vie
         })}
       </View>
       {!delegation.length ? <Text tone="muted">{words.members.empty}</Text> : null}
-    </RecordSection>
+    </Section>
   );
 }

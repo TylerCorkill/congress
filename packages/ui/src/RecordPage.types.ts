@@ -1,9 +1,9 @@
 import { Children, type ReactNode } from 'react';
 
-// The pieces of a record page below its band: RecordSection, Frame, FactList and
+// The pieces of a record page below its band: Section, Frame, FactList and
 // DetailLayout, on every platform (RecordPage.tsx / RecordPage.native.tsx).
 
-export type RecordSectionProps = { title: string; note?: string; children?: ReactNode };
+export type SectionProps = { title: string; note?: string; children?: ReactNode };
 
 export type FrameProps = { title: string; children?: ReactNode };
 

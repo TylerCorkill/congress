@@ -61,7 +61,7 @@ describe('nominations by stage', () => {
     expect(screen.getByText(/Pipeline down/)).toBeTruthy();
   });
 
-  test('up to three groupings are a segmented control; more are a select', async () => {
+  test('up to three groupings are radio buttons; more are a select', async () => {
     hook('useNominationMargins').mockReturnValue(margins());
     const setSplit = jest.fn();
     hook('useNominationPipeline').mockReturnValue(pipeline({ setSplit }));

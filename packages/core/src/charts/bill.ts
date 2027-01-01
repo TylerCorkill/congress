@@ -13,7 +13,8 @@ import { countTicks, g, line, r1, rect, text, timeTicks, type DataTable, type Le
 
 const PARTIES: PartyKey[] = ['D', 'R', 'I'];
 const PARTY_SHORT: Record<PartyKey, string> = { D: 'Dem', R: 'Rep', I: 'Ind' };
-export const partyColor = (p: PartyKey) => `var(--c-${p})`;
+const PARTY_TOKEN: Record<PartyKey, string> = { D: 'dem', R: 'rep', I: 'ind' };
+export const partyColor = (p: PartyKey) => `var(--${PARTY_TOKEN[p]})`;
 
 // About how wide a character of chart text is (13px Karla), to keep labels inside the chart:
 // the dates and counts, and the bold labels at the ends of the support lines.
@@ -195,7 +196,7 @@ export function progressScene(props: ProgressProps, w: number, textScale = 1): S
     out.push(line(L, w - R, y, y, 'track'));
     if (r.t == null) return;
     const color = r.kind === 'law' || r.kind === 'bad' ? 'var(--text)' : 'var(--mark)';
-    if (r.until != null && r.until > r.t) out.push(rect(x(r.t), y - 3, r1(x(r.until) - x(r.t)), 6, { rx: 3, cls: 'bar', style: { fill: color } }));
+    if (r.until != null && r.until > r.t) out.push(rect(x(r.t), y - 3, r1(x(r.until) - x(r.t)), 6, { cls: 'bar', style: { fill: color } }));
     out.push({ kind: 'circle', cx: x(r.t), cy: y, r: 5.5, cls: 'dot', style: { fill: color } });
     const hw = Math.max(18, (r.until != null ? x(r.until) - x(r.t) : 0) + 18);
     out.push(rect(x(r.t) - 9, y - ROW / 2, hw, ROW, { cls: 'hit', target: target(r.tip || [{ head: [{ b: r.label }] }]) }));

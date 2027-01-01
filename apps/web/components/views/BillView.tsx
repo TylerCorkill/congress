@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef } from 'react';
 import type { BillAction, BillDetail } from '@congress/api/types';
-import { Button, LinkButton, LoadingRows, Notice, RecordHero, RecordSection, DetailLayout, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
+import { Button, LinkButton, LoadingRows, Notice, RecordHero, Section, DetailLayout, Tab, TabList, TabPanel, Tabs } from '@congress/ui';
 import { currentCongress, ordinal, safeUrl } from '@congress/core/format';
 import { toError, useNow } from '@congress/core/fetching';
 import {
@@ -18,8 +18,10 @@ import {
 } from '@congress/core/views/bill';
 import { MORE_ABOUT } from '@congress/core/views/billWords';
 import { Held } from '../keepFocus';
+import { billName, pageTitle } from '@congress/core/pageTitles';
 import { CopyLink, RefreshButton, SourceCard } from '../page';
 import { useLandFocus } from '../keepFocus';
+import { useDocumentTitle } from '../useDocumentTitle';
 import { KeptRecord } from '../refreshFailed';
 import { CosponsorSupport, ProgressCard } from './bill/charts';
 import { BillFrames } from './bill/frames';
@@ -123,6 +125,9 @@ function BillPage({
     }
   }, [section, settled]);
 
+  // the tab's name now that the bill's title is known
+  useDocumentTitle(pageTitle(billName({ congress, type, number: Number(bill.number) }, bill.title)));
+
   const site = safeUrl(v.siteHref);
   return (
     <>
@@ -162,7 +167,7 @@ function BillPage({
         </DetailLayout>
 
         <div id="bill-tabs" className="scroll-mt-4">
-          <RecordSection title={MORE_ABOUT}>
+          <Section title={MORE_ABOUT}>
             <Tabs selectedKey={v.tab} onSelectionChange={(k) => v.setTab(k as BillTab)}>
               <TabList aria-label={`${name} sections`} className="px-0!">
                 {v.tabs.map(([k, text, count]) => (
@@ -190,7 +195,7 @@ function BillPage({
                 <RelatedTab count={relatedCount} query={relatedQ} congress={congress} />
               </TabPanel>
             </Tabs>
-          </RecordSection>
+          </Section>
         </div>
 
         <SourceCard apiPath={v.apiPath} />

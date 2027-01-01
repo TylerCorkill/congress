@@ -6,7 +6,7 @@ import { DAY_MS } from '../format';
 // charts/draw.tsx) and the app with react-native-svg (apps/mobile/src/charts/draw.tsx), so
 // both compute the same thing; only the drawing and the pointer handling differ.
 //
-// Colours are CSS custom properties, `var(--c-D)`, `var(--accent)`, `var(--color-blue-300)`:
+// Colours are CSS custom properties, `var(--dem)`, `var(--accent)`:
 // the web uses them as they are, the app resolves them against @congress/ui/tokens for the
 // colour scheme (resolveColor in apps/mobile/src/charts/colors.ts). Mark classes (`grid`,
 // `tick`, `lbl`, `dot`, ...) are the web's `.chart` classes in app/globals.css; the app

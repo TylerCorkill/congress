@@ -40,11 +40,15 @@ describe('BillsView', () => {
     stub = stubFetch(listRoutes());
     const release = stub.hold();
     renderWithStore(<BillsView {...params()} />);
-    expect(screen.getByText('Loading bills…')).toBeInTheDocument();
+    // on the count line, which is announced, and under the rows, which aren't
+    const [line, rows] = screen.getAllByText('Loading bills…');
+    expect(line).toHaveAttribute('role', 'status');
+    expect(rows).not.toHaveAttribute('role');
     release();
     expect(await screen.findAllByText('One Big Beautiful Bill Act')).not.toHaveLength(0);
     expect(screen.getByText('A bill with little data')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: 'Bills' })).toBeInTheDocument();
+    expect(document.title).toBe('Bills | Congress');
     expect(screen.getByRole('heading', { level: 2, name: 'Latest on bills' })).toBeInTheDocument();
     // the sponsor and supporters (1 sponsor + 4 cosponsors) from the detail lookup, in words
     expect(await screen.findByText('Jodey C. Arrington (R-TX), 5 supporters', { exact: false })).toBeInTheDocument();
@@ -120,7 +124,7 @@ describe('BillsView', () => {
     const again = async () => {
       const release = stub.hold();
       await user.click(screen.getByRole('button', { name: 'Try again' }));
-      await screen.findByText('Loading bills…');
+      await screen.findAllByText('Loading bills…');
       release();
     };
     await screen.findByRole('button', { name: 'Try again' });
@@ -347,8 +351,7 @@ describe('BillsView: the count line, loading and paging', () => {
     renderWithStore(<BillsView {...params(over)} />, demo);
     // the status element is there before its words, so the change is read out
     const region = screen.getAllByRole('status')[0];
-    expect(region).toBeEmptyDOMElement();
-    expect(status()).toContain('Loading bills…');
+    expect(region).toHaveTextContent('Loading bills…');
     release();
     await waitFor(() => expect(status()).not.toContain('Loading bills…'));
     await waitFor(() => expect(region).toHaveTextContent(line));
@@ -398,7 +401,8 @@ describe('BillsView: the count line, loading and paging', () => {
     stub = stubFetch(listRoutes());
     const release = stub.hold('/api/cg/bill/119/s/2');
     renderWithStore(<BillsView {...params({ sort: 'supporters' })} />);
-    expect(await screen.findByText('Counting supporters… 1 of 2')).toHaveAttribute('role', 'status');
+    expect((await screen.findAllByText('Counting supporters… 1 of 2'))[0]).toHaveAttribute('role', 'status');
+    expect(screen.getAllByRole('status').filter((e) => e.textContent?.startsWith('Counting'))).toHaveLength(1);
     expect(screen.queryByRole('listitem')).toBeNull();
     release();
     await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(2));

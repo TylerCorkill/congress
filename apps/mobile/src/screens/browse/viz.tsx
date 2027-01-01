@@ -5,7 +5,7 @@ import { NOMINATION_PIPELINE, useMeetingsViz, useNominationMargins, useNominatio
 import { useNavigator } from '@congress/core/nav';
 import { useDemoKey } from '@congress/core/store';
 import { toError } from '@congress/core/fetching';
-import { BarList, Button, ErrorBox as ErrorMessage, Loading, MeetingCalendar, RecordSection, RadioGroup, Select, type ListRecord } from '@congress/ui';
+import { BarList, Button, ErrorBox as ErrorMessage, Loading, MeetingCalendar, Section, RadioGroup, Select, type ListRecord } from '@congress/ui';
 import { Text } from '@congress/ui/native';
 import { MarginsChart, RecordChart, TableToggle } from '~/charts';
 import { KeyRequired, NeedsKey } from '../kit';
@@ -25,7 +25,7 @@ const QUIET_INSET = 9;
 function ChartSection({ title, blurb, status, hideable = false, children }: { title: string; blurb: string; status?: string | false; hideable?: boolean; children: ReactNode }) {
   const [hidden, setHidden] = useState(false);
   return (
-    <RecordSection title={title} note={blurb}>
+    <Section title={title} note={blurb}>
       {status || hideable ? (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16, rowGap: 4 }}>
           {!hidden && status ? (
@@ -41,7 +41,7 @@ function ChartSection({ title, blurb, status, hideable = false, children }: { ti
         </View>
       ) : null}
       {hidden ? null : <View style={{ gap: 12 }}>{children}</View>}
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -111,11 +111,11 @@ function NominationMargins({ congress }: { congress: number }) {
           {v.missing ? <ErrorMessage action={again}>{v.missing}</ErrorMessage> : null}
           {votes.length ? (
             <>
-              {v.summary ? <Text token="control">{v.summary}</Text> : null}
+              {v.summary ? <Text token="small">{v.summary}</Text> : null}
               <MarginsChart votes={votes} start={v.start} end={v.end} onSelect={(i) => nav.push(votes[i].href)} />
             </>
           ) : v.missing ? null : (
-            <Text token="control" tone="muted" style={{ textAlign: 'center', paddingVertical: 24 }}>
+            <Text token="small" tone="muted" style={{ textAlign: 'center', paddingVertical: 24 }}>
               {v.empty}
             </Text>
           )}

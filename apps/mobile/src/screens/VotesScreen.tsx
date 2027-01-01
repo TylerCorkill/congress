@@ -5,7 +5,7 @@ import { currentCongress } from '@congress/core/format';
 import { withParams } from '@congress/core/routes';
 import { useVotesView, VOTES_TEXT, type VotesParams } from '@congress/core/views/votes';
 import type { VoteListRow, VoteRow } from '@congress/core/votes';
-import { Button, DetailLayout, Empty, FactList, Frame, Loading, Notice, Pager, RadioGroup, RecordSection, SearchField, Select, shownFacts, VoteList } from '@congress/ui';
+import { Button, DetailLayout, Empty, FactList, Frame, Loading, Notice, Pager, RadioGroup, Section, SearchField, Select, shownFacts, VoteList } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { MarginBars, PartyMap } from '~/charts';
 import { ChartFigure, CongressPicker, FilterGroup, FilterPanel, FiltersButton, KeyRequired, LegendItems, NothingYet, PageHeader, ScreenScroll, Sheet, useKeepPlace, useScrollTo } from './kit';
@@ -137,9 +137,9 @@ function ListSection({ title, offset, children }: { title: string; offset: numbe
   }, [offset, scrollTo]);
   return (
     <View ref={ref} collapsable={false}>
-      <RecordSection title={title}>
+      <Section title={title}>
         <View style={{ gap: t.spacing.unit * 3 }}>{children}</View>
-      </RecordSection>
+      </Section>
     </View>
   );
 }
@@ -187,7 +187,7 @@ function PartyLine({ v }: { v: View_ }) {
   const t = useTheme();
   const points = useMemo(() => partyLinePoints(v.points), [v.points]);
   return (
-    <RecordSection title="Where the parties split">
+    <Section title="Where the parties split">
       {v.demoKey ? (
         <KeyRequired what="The party-line map" />
       ) : (
@@ -217,7 +217,7 @@ function PartyLine({ v }: { v: View_ }) {
           {v.mapAll && points.length > 0 && <PartyMap points={points} legend={CHAMBER_MAP_LEGEND} label={votesMapLabel(points.length)} onSelect={(i) => v.openHref(points[i].href)} />}
         </View>
       )}
-    </RecordSection>
+    </Section>
   );
 }
 

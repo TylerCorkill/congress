@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { MEMBERS_NAME, pageTitle } from '@congress/core/pageTitles';
 import { useRef } from 'react';
 import { Button, ComboBox, cx, ErrorBox, Frame, LoadingRows, Pager, PartySplit, RadioGroup, SearchField, StateTileMap, TextField } from '@congress/ui';
 import { toError } from '@congress/core/fetching';
@@ -13,6 +14,7 @@ import { keepOnClick, useKeptFocus, useLandFocus, type Keep } from '../keepFocus
 import { NameColumns } from '../NameColumns';
 import { CongressPicker, FilterChips, ListHeader, ListPage, MoreFilters } from '../page';
 import { PreviousLink } from '../ui';
+import { useDocumentTitle } from '../useDocumentTitle';
 
 // /members: the state map beside the party counts, then every member by name in columns.
 // The data, filters and words come from useMembersView (@congress/core/views/members) and
@@ -24,6 +26,7 @@ const focus = 'focus-visible:outline-3 focus-visible:outline-offset-3 focus-visi
 
 export function MembersView(props: MembersParams) {
   const v = useMembersView(props);
+  useDocumentTitle(pageTitle(MEMBERS_NAME));
   const { loading, error, list, page } = v;
   const listHeading = useRef<HTMLHeadingElement>(null);
   const ready = !loading && !error;
@@ -49,7 +52,7 @@ export function MembersView(props: MembersParams) {
       ) : (
         // From 1100px "By party" is beside the map; below, under it. The map keeps its width
         // while the frame is hidden.
-        <div aria-live="off" className="grid grid-cols-1 items-start gap-10 desktop:grid-cols-[minmax(0,1fr)_350px] desktop:gap-16">
+        <div className="grid grid-cols-1 items-start gap-10 desktop:grid-cols-[minmax(0,1fr)_350px] desktop:gap-16">
           <section aria-labelledby="by-state" className="flex min-w-0 flex-col gap-5">
             <div className="flex flex-wrap items-baseline gap-x-6">
               <h2 id="by-state" className="m-0 text-section">
@@ -82,17 +85,17 @@ export function MembersView(props: MembersParams) {
           Every member
         </h2>
         <MemberFilters v={v} status={props.status} keep={keep} />
-        <p ref={line} tabIndex={-1} role="status" className={cx('num m-0 text-small text-muted empty:sr-only', focus)}>
-          {ready ? (list.length ? v.countText : (v.notYet?.words ?? NO_MATCH)) : ''}
+        <p ref={line} tabIndex={-1} role="status" className={cx('num m-0 text-small text-muted', !ready && 'sr-only', focus)}>
+          {ready ? (list.length ? v.countText : (v.notYet?.words ?? NO_MATCH)) : loading ? 'Loading members…' : ''}
         </p>
         {ready && v.notYet && (
           <div>
             <PreviousLink to={v.notYet.previous} keep={keep} />
           </div>
         )}
-        <div aria-live="off" className="flex flex-col gap-5 empty:hidden">
+        <div className="flex flex-col gap-5 empty:hidden">
           {loading ? (
-            <LoadingRows rows={6} label="Loading members…" />
+            <LoadingRows rows={6} label="Loading members…" silent />
           ) : error ? null : (
             <>
               {page.length > 0 && (

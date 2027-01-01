@@ -285,7 +285,7 @@ describe('filters', () => {
         <FilterGroup legend="State">
           <RNText>states</RNText>
         </FilterGroup>
-        <LegendItems items={[{ label: 'Senate', color: 'var(--c-D)', shape: 'square' }, { label: 'House', color: 'var(--c-R)', shape: 'diamond' }]} />
+        <LegendItems items={[{ label: 'Senate', color: 'var(--dem)', shape: 'square' }, { label: 'House', color: 'var(--rep)', shape: 'diamond' }]} />
       </>,
     );
     expect(screen.getByText('State').props.maxFontSizeMultiplier).toBe(1.6);
@@ -446,10 +446,10 @@ describe('charts and figures', () => {
     await renderWithStore(
       <LegendItems
         items={[
-          { label: 'dot', color: 'var(--c-D)' },
-          { label: 'sq', color: 'var(--c-R)', shape: 'square' },
-          { label: 'dia', color: 'var(--c-I)', shape: 'diamond' },
-          { label: 'ring', color: 'var(--c-D)', shape: 'ring' },
+          { label: 'dot', color: 'var(--dem)' },
+          { label: 'sq', color: 'var(--rep)', shape: 'square' },
+          { label: 'dia', color: 'var(--ind)', shape: 'diamond' },
+          { label: 'ring', color: 'var(--dem)', shape: 'ring' },
         ]}
       />,
     );

@@ -103,7 +103,7 @@ describe('ShareBars', () => {
     expect(container.querySelectorAll('li')).toHaveLength(3);
     expect(container.firstChild).toHaveClass('x', '@container');
     // no track behind a bar, and none for 0
-    expect(container.querySelectorAll('li .bg-surface-2')).toHaveLength(0);
+    expect(container.querySelectorAll('li .bg-bg')).toHaveLength(0);
     const fills = container.querySelectorAll<HTMLElement>('li [style*="background"]');
     expect(fills).toHaveLength(2);
     expect(fills[1]).toHaveClass('min-w-0.5');

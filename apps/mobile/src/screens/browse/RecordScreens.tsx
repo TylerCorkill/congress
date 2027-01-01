@@ -2,7 +2,7 @@ import { memo, useEffect, useState } from 'react';
 import { Pressable, View, type ViewStyle } from 'react-native';
 import { COMM_WORDS, useCommunication } from '@congress/core/browse/communication';
 import { BOUND_DAY_WORDS, CRS_WORDS, DAILY_WORDS, REQUIREMENT_WORDS, useBoundRecord, useCrsReport, useDailyRecord, useRequirement, type BoundPart, type DailyArticle } from '@congress/core/browse/records';
-import { Button, DetailLayout as Layout, Frame, LinkButton, Notice, RadioGroup, RecordHero, RecordList, RecordSection, SearchField, StatTiles } from '@congress/ui';
+import { Button, DetailLayout as Layout, Frame, LinkButton, Notice, RadioGroup, RecordHero, RecordList, Section, SearchField, StatTiles } from '@congress/ui';
 import { MIN_TOUCH, Text, useLargeText, useTheme } from '@congress/ui/native';
 import { openExternal } from '~/components/common';
 import { SafeHtml } from '~/components/SafeHtml';
@@ -61,7 +61,7 @@ export function CommunicationScreen({ prefix, congress, type, number }: { prefix
                 </>
               }
             >
-              <RecordSection title={COMM_WORDS.text}>
+              <Section title={COMM_WORDS.text}>
                 {page.text ? (
                   <Text token="reading" family="serif" selectable>
                     {page.text}
@@ -69,21 +69,21 @@ export function CommunicationScreen({ prefix, congress, type, number }: { prefix
                 ) : (
                   <Text tone="muted">{page.noText}</Text>
                 )}
-              </RecordSection>
+              </Section>
               {page.requirements.length > 0 && (
-                <RecordSection title={COMM_WORDS.requirement}>
+                <Section title={COMM_WORDS.requirement}>
                   <Lines items={page.requirements} />
-                </RecordSection>
+                </Section>
               )}
               {page.documents.length > 0 && (
-                <RecordSection title={COMM_WORDS.documents}>
+                <Section title={COMM_WORDS.documents}>
                   <Lines items={page.documents.map((label) => ({ label }))} />
-                </RecordSection>
+                </Section>
               )}
               {v.sameDay.length > 0 && (
-                <RecordSection title={COMM_WORDS.sameDay}>
+                <Section title={COMM_WORDS.sameDay}>
                   <RecordList records={v.sameDay} />
-                </RecordSection>
+                </Section>
               )}
             </Layout>
             <PageEnd more={page.more} apiPath={m.apiPath} />
@@ -105,7 +105,7 @@ export function RequirementScreen({ number, offset }: { number: number; offset: 
         <ScreenScroll title={title} refreshing={v.refreshing} onRefresh={v.refresh} band={<RecordHero number={m.band.number} title={m.title} status={m.band.status} />}>
           <VoteBody>
             <Layout aside={<GlanceFrame facts={m.glance} />}>
-              <RecordSection title={REQUIREMENT_WORDS.list}>
+              <Section title={REQUIREMENT_WORDS.list}>
                 {/* the API lists them oldest first, so the list is paged back from the end: newest first */}
                 <SubList
                   oldestFirst={c.oldestFirst}
@@ -119,7 +119,7 @@ export function RequirementScreen({ number, offset }: { number: number; offset: 
                   fetchPage={c.fetchPage}
                 />
                 <LineLink text={REQUIREMENT_WORDS.all} href={v.allHref} />
-              </RecordSection>
+              </Section>
             </Layout>
             <SourceCard apiPath={m.apiPath} />
           </VoteBody>
@@ -138,7 +138,7 @@ export function CrsScreen({ id }: { id: string }) {
         <ScreenScroll title={id} refreshing={v.refreshing} onRefresh={v.refresh} band={<RecordHero number={m.band.number} title={m.title} status={m.band.status} />}>
           <VoteBody>
             <Layout aside={<GlanceFrame facts={m.glance} />}>
-              <RecordSection title={CRS_WORDS.read}>
+              <Section title={CRS_WORDS.read}>
                 {m.read.length > 0 && (
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
                     {m.read.map((f, i) => (
@@ -148,32 +148,32 @@ export function CrsScreen({ id }: { id: string }) {
                     ))}
                   </View>
                 )}
-              </RecordSection>
+              </Section>
               {m.nothing && <Text tone="muted">{CRS_WORDS.none}</Text>}
               {m.summary && (
-                <RecordSection title={CRS_WORDS.summary}>{m.summaryHtml ? <SafeHtml html={m.summary} /> : <Text selectable>{m.summary}</Text>}</RecordSection>
+                <Section title={CRS_WORDS.summary}>{m.summaryHtml ? <SafeHtml html={m.summary} /> : <Text selectable>{m.summary}</Text>}</Section>
               )}
               {m.topics.length > 0 && (
-                <RecordSection title={CRS_WORDS.topics}>
+                <Section title={CRS_WORDS.topics}>
                   <View style={{ gap: 8 }}>
                     {m.topics.map((topic, i) => (
                       <Text key={i}>{topic}</Text>
                     ))}
                   </View>
-                </RecordSection>
+                </Section>
               )}
               {m.linked.map(
                 (g) =>
                   g.items.length > 0 && (
-                    <RecordSection key={g.section} title={g.section}>
+                    <Section key={g.section} title={g.section}>
                       <Lines items={g.items} />
-                    </RecordSection>
+                    </Section>
                   ),
               )}
               {v.others.length > 0 && (
-                <RecordSection title={CRS_WORDS.others}>
+                <Section title={CRS_WORDS.others}>
                   <RecordList records={v.others.map((r) => ({ key: r.href, number: r.number, title: r.title, href: r.href, meta: r.type, status: r.status, date: r.date }))} />
-                </RecordSection>
+                </Section>
               )}
             </Layout>
             <PageEnd more={{ label: CRS_WORDS.all, href: v.allHref }} apiPath={m.apiPath} />
@@ -314,7 +314,7 @@ export function DailyRecordScreen({ volume, issue }: { volume: number; issue: nu
                 </Button>
               </View>
             ) : null}
-            <RecordSection title={DAILY_WORDS.articles}>
+            <Section title={DAILY_WORDS.articles}>
               <Part state={articles} label="Loading articles…" onRetry={v.retry}>
                 {() =>
                   !v.hasArticles ? (
@@ -344,11 +344,11 @@ export function DailyRecordScreen({ volume, issue }: { volume: number; issue: nu
               )
                 }
               </Part>
-            </RecordSection>
+            </Section>
             {m.files.length > 0 && (
-              <RecordSection title={DAILY_WORDS.files}>
+              <Section title={DAILY_WORDS.files}>
                 <FileRows files={m.files} />
-              </RecordSection>
+              </Section>
             )}
             <SourceCard apiPath={m.apiPath} />
           </VoteBody>
@@ -428,7 +428,7 @@ export function BoundRecordScreen({ year, month, day }: { year: number; month: n
                 </>
               }
             >
-              <RecordSection title={BOUND_DAY_WORDS.holds}>
+              <Section title={BOUND_DAY_WORDS.holds}>
                 {m.parts.length ? (
                   <View style={{ borderBottomWidth: 1, borderBottomColor: t.colors.border }}>
                     {m.parts.map((p) => (
@@ -438,7 +438,7 @@ export function BoundRecordScreen({ year, month, day }: { year: number; month: n
                 ) : (
                   <Text tone="muted">{m.empty}</Text>
                 )}
-              </RecordSection>
+              </Section>
             </Layout>
             <SourceCard apiPath={m.apiPath} />
           </VoteBody>

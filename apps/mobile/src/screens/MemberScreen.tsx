@@ -6,7 +6,7 @@ import { toError } from '@congress/core/fetching';
 import { NO_AREA } from '@congress/core/fingerprint';
 import type { PartyKey } from '@congress/core/format';
 import { FILTER_PAGE, SUBJECTS_SHOWN, termFacts, useMember, useMemberFingerprint, type MemberFact, type MemberParams, type MemberTab } from '@congress/core/views/member';
-import { BarList, Button, DetailLayout, Empty, FactList, Frame, LinkButton, Loading, LoadingRows, Notice, Pager, partyOf, RecordHero, RecordList, RecordSection, Select, Tab, TabList, TabPanel, Tabs, type ListRecord } from '@congress/ui';
+import { BarList, Button, DetailLayout, Empty, FactList, Frame, LinkButton, Loading, LoadingRows, Notice, Pager, partyOf, RecordHero, RecordList, Section, Select, Tab, TabList, TabPanel, Tabs, type ListRecord } from '@congress/ui';
 import { Text, useTheme } from '@congress/ui/native';
 import { ErrorBox } from '~/components/common';
 import { StandingCharts } from './fingerprint/shared';
@@ -116,7 +116,7 @@ function MemberBody({ v }: { v: V }) {
     <VoteBody>
       <DetailLayout aside={frames}>
         <View ref={listRef} collapsable={false}>
-          <RecordSection title="Legislation">
+          <Section title="Legislation">
             <Tabs selectedKey={filtered ? 'sponsored' : tab} onSelectionChange={(k) => v.setTab(k as MemberTab)}>
               <TabList aria-label="Legislation">
                 {TABS.map(([key, label]) => (
@@ -171,14 +171,14 @@ function MemberBody({ v }: { v: V }) {
                 </TabPanel>
               ))}
             </Tabs>
-          </RecordSection>
+          </Section>
         </View>
         {sponsoredCount > 0 && (
           <View ref={subjectsRef} collapsable={false}>
             {demoKey ? (
-              <RecordSection title={SUBJECTS_TITLE}>
+              <Section title={SUBJECTS_TITLE}>
                 <KeyRequired what={SUBJECTS_TITLE} />
-              </RecordSection>
+              </Section>
             ) : (
               <Subjects
                 id={id}
@@ -266,9 +266,9 @@ function Subjects({
 
   if (q.loading || q.error || !usable.length)
     return q.loading || q.error ? (
-      <RecordSection title={SUBJECTS_TITLE}>
+      <Section title={SUBJECTS_TITLE}>
         {q.loading ? <Loading msg={total > 500 ? `Loading ${total.toLocaleString()} sponsored items…` : 'Loading sponsored bills…'} /> : <ErrorBox error={q.error} />}
-      </RecordSection>
+      </Section>
     ) : null;
 
   const choose = (area: string | null) => {
@@ -278,7 +278,7 @@ function Subjects({
   };
 
   return (
-    <RecordSection title={SUBJECTS_TITLE}>
+    <Section title={SUBJECTS_TITLE}>
       <View style={{ gap: 4, alignItems: 'flex-start' }}>
         <Text token="small" tone="muted">
           {open ? f.noteAll : f.note}
@@ -317,6 +317,6 @@ function Subjects({
         </Text>
       )}
       <StandingCharts items={f.items} congress={congress} now={f.now} onCongress={usable.length > 1 ? onCongress : undefined} />
-    </RecordSection>
+    </Section>
   );
 }

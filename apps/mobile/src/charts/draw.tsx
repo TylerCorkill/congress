@@ -17,15 +17,15 @@ import { hideChartTip, showChartTip, useChartId, useChartTip } from './tip';
 /** How much chart text follows the system font size: up to 1.35×, so labels stay in their margins. */
 export const useChartFontScale = () => Math.min(1.35, Math.max(1, useWindowDimensions().fontScale));
 
-type ClassStyle = MarkStyle & { strokeDasharray?: number[]; strokeLinecap?: 'round'; strokeLinejoin?: 'round'; font?: 'chart'; weight?: 400 | 500 | 700; none?: boolean };
+type ClassStyle = MarkStyle & { strokeDasharray?: number[]; strokeLinecap?: 'round'; strokeLinejoin?: 'round'; font?: 'chart'; weight?: 400 | 700; none?: boolean };
 
 // app/globals.css's `.chart .<class>` rules.
 const CLASS_STYLES: Record<string, ClassStyle> = {
   grid: { stroke: 'var(--border)', strokeWidth: 1 },
   'grid base': { stroke: 'var(--muted)', strokeOpacity: 0.5, strokeWidth: 1 },
   'grid mid': { stroke: 'var(--muted)', strokeOpacity: 0.6, strokeWidth: 1, strokeDasharray: [3, 3] },
-  tick: { fill: 'var(--muted)', font: 'chart', weight: 500 },
-  'tick faint': { fill: 'var(--muted)', font: 'chart', weight: 500, opacity: 0.75 },
+  tick: { fill: 'var(--muted)', font: 'chart', weight: 400 },
+  'tick faint': { fill: 'var(--muted)', font: 'chart', weight: 400, opacity: 0.75 },
   lbl: { fill: 'var(--text)', font: 'chart', weight: 700 },
   'lbl off': { fill: 'var(--muted)', font: 'chart', weight: 400 },
   track: { stroke: 'var(--border)', strokeWidth: 1, strokeDasharray: [2, 4] },

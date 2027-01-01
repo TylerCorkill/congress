@@ -18,7 +18,7 @@ import { keepOnClick, type Keep } from './keepFocus';
 
 // ---------- headers ----------
 
-// A redesigned list page (Bills, Members, Votes), around all it shows: 46 / 52 / 60px between
+// A list page (Bills, Members, Votes), around all it shows: 46 / 52 / 60px between
 // sections at the three widths, and what the frame's own padding lacks of 36 / 48 / 58px above
 // and 60 / 72 / 84px below.
 export function ListPage({ children }: { children: ReactNode }) {
@@ -29,7 +29,7 @@ export function ListPage({ children }: { children: ReactNode }) {
 export function ListHeader({ title, blurb, children }: { title: string; blurb?: ReactNode; children?: ReactNode }) {
   return (
     <div className="flex flex-col items-start gap-3.5 tablet:gap-4 desktop:gap-4.5">
-      <h1 className="m-0 text-display">{title}</h1>
+      <h1 className="m-0 text-display text-balance wrap-break-word">{title}</h1>
       {blurb && <p className="m-0 max-w-[38em] font-serif text-lede text-pretty">{blurb}</p>}
       {children}
     </div>
@@ -46,13 +46,19 @@ export function CopyLink() {
     return () => clearTimeout(t);
   }, [copied]);
   return (
-    <Button
-      onPress={() => {
-        navigator.clipboard?.writeText(location.href).then(() => setCopied(true), () => {});
-      }}
-    >
-      <span aria-live="polite">{copied ? 'Copied' : 'Copy link'}</span>
-    </Button>
+    <>
+      <Button
+        onPress={() => {
+          navigator.clipboard?.writeText(location.href).then(() => setCopied(true), () => {});
+        }}
+      >
+        {copied ? 'Copied' : 'Copy link'}
+      </Button>
+      {/* Beside the button, and always there: a button's own words aren't announced as they change. */}
+      <span role="status" className="sr-only">
+        {copied ? 'Copied' : ''}
+      </span>
+    </>
   );
 }
 
@@ -78,8 +84,8 @@ export function SourceCard({ apiPath, senate = false }: { apiPath: string; senat
   const f = useFetchedAt(apiPath);
   const now = useClock();
   return (
-    <div className="flex flex-col gap-1.5 rounded-card border border-line bg-surface px-5 py-5 text-control shadow-card md:px-6">
-      <span className="text-label tracking-caps text-muted uppercase">Source</span>
+    <div className="flex flex-col gap-1.5 border border-line bg-surface px-5 py-5 text-small md:px-6">
+      <span className="text-small font-bold text-muted">Source</span>
       <code className="text-small break-all text-muted">{senate ? `senate.gov roll-call XML · /api/${apiPath}` : `api.congress.gov/v3/${apiPath}`}</code>
       {f && now != null && (
         <span className="text-muted">
@@ -122,14 +128,26 @@ export function CongressPicker({ congress, first = FIRST_CONGRESS, className }: 
 }
 
 // A list's filters above it: the ones always showing, what is on (chips), then "More
-// filters", which opens the rest in place. It starts closed and only its button toggles it;
+// filters", which opens the rest in place. It starts closed; its button toggles it and Escape closes it;
 // the panel stays mounted, so what is typed in it is kept. `count` is how many of the
 // settings inside aren't their default.
 export function MoreFilters({ shown, summary, count = 0, children }: { shown: ReactNode; summary?: ReactNode; count?: number; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
-    <div className="flex min-w-0 flex-col items-start gap-4">
+    <div
+      className="flex min-w-0 flex-col items-start gap-4"
+      // Escape from the button or the panel closes it. A list that is open over the panel is
+      // drawn elsewhere in the page, so its Escape closes only the list.
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape' || !open || e.defaultPrevented) return;
+        const toggle = e.currentTarget.querySelector<HTMLElement>(`[aria-controls="${id}"]`)!;
+        const panel = document.getElementById(id)!;
+        if (e.target !== toggle && !panel.contains(e.target as Node)) return;
+        setOpen(false);
+        toggle.focus();
+      }}
+    >
       <div className="flex w-full min-w-0 flex-wrap items-end gap-x-12 gap-y-4">{shown}</div>
       {summary}
       <Button aria-expanded={open} aria-controls={id} onPress={() => setOpen(!open)}>
@@ -152,7 +170,7 @@ export function MoreFilters({ shown, summary, count = 0, children }: { shown: Re
 export function FilterChips({ chips, clear, className, keep }: { chips: { label: string; href: string }[]; clear?: ReactNode; className?: string; keep?: Keep }) {
   if (!chips.length && !clear) return null;
   return (
-    <div className={cx('flex flex-wrap items-center gap-2 text-control', className)}>
+    <div className={cx('flex flex-wrap items-center gap-2 text-small', className)}>
       {chips.length > 0 && <span className="text-muted">Filtered by</span>}
       {chips.map((c) => (
         <Link
@@ -161,7 +179,7 @@ export function FilterChips({ chips, clear, className, keep }: { chips: { label:
           aria-label={`Remove filter ${c.label}`}
           scroll={false}
           onClick={keepOnClick(keep)}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-strong bg-surface pr-2.5 pl-3.5 text-small text-ink hover:bg-surface-2 hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent"
+          className="inline-flex min-h-11 items-center gap-1.5 border border-line-strong bg-surface pr-2.5 pl-3.5 text-small text-ink hover:bg-bg hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-solid focus-visible:outline-accent"
         >
           {c.label}
           <svg viewBox="0 0 14 14" aria-hidden="true" className="size-3.5 fill-none stroke-muted stroke-[1.5] [stroke-linecap:round]">
@@ -211,7 +229,7 @@ export function ChartFigure({
   );
 }
 
-// Legend swatches: dot, square or diamond, colored by a CSS variable (var(--c-D)).
+// Legend swatches: dot, square or diamond, colored by a CSS variable (var(--dem)).
 export function LegendItems({ items }: { items: { label: ReactNode; color: string; shape?: 'dot' | 'square' | 'diamond' | 'ring' }[] }) {
   return (
     <span className="flex flex-wrap gap-4 text-small text-muted">
@@ -221,8 +239,7 @@ export function LegendItems({ items }: { items: { label: ReactNode; color: strin
             aria-hidden="true"
             className={cx(
               'inline-block size-2.5',
-              it.shape === 'square' && 'rounded-[2px]',
-              it.shape === 'diamond' && 'size-2 rotate-45 rounded-[1px]',
+              it.shape === 'diamond' && 'size-2 rotate-45',
               it.shape === 'ring' && 'rounded-full border-2 bg-transparent',
               (!it.shape || it.shape === 'dot') && 'rounded-full',
             )}
@@ -238,7 +255,7 @@ export function LegendItems({ items }: { items: { label: ReactNode; color: strin
 // In demo mode, in place of a chart or count that needs per-item lookups.
 export function KeyRequired({ what = 'This chart' }: { what?: string }) {
   return (
-    <div className="rounded-control border border-dashed border-line-strong bg-bg px-4 py-6 text-center text-control text-muted">
+    <div className="border border-dashed border-line-strong bg-bg px-4 py-6 text-center text-small text-muted">
       {what} needs a congress.gov API key: the demo key allows about 10 requests an hour.{' '}
       <a href="https://api.congress.gov/sign-up/" target="_blank" rel="noopener" className="underline underline-offset-4">
         Get a free key

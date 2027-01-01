@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
-import { ActionList, Button, LoadingRows, Notice, PartyVoteTable, ProgressSteps, RecordSection, VoteList, type ProgressStep } from '@congress/ui';
+import { ActionList, Button, LoadingRows, Notice, PartyVoteTable, ProgressSteps, Section, VoteList, type ProgressStep } from '@congress/ui';
 import { toError } from '@congress/core/fetching';
 import { safeUrl } from '@congress/core/format';
 import { useDemoKey } from '@congress/core/store';
@@ -79,7 +79,7 @@ export function WouldSection({
   const open = useOpenTab(tab, setTab);
   if (would.status === 'none') return null;
   return (
-    <RecordSection title={BILL_SECTIONS.would}>
+    <Section title={BILL_SECTIONS.would}>
       <Part
         state={{ loading: would.status === 'loading', error: would.status === 'error' ? would.error : would.refreshError, data: would.status === 'ready' ? would.text : undefined }}
         title={SUMMARY_FAILED}
@@ -99,7 +99,7 @@ export function WouldSection({
         </div>
         )}
       </Part>
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -157,7 +157,7 @@ export function VoteSection({
     document.querySelector(`#${id}, [data-testid="${id}"]`)!.scrollIntoView({ block: 'start' });
   };
   return (
-    <RecordSection title={BILL_SECTIONS.vote}>
+    <Section title={BILL_SECTIONS.vote}>
       {status === 'loading' ? (
         <LoadingRows label={sectionLoading(BILL_SECTIONS.vote)} />
       ) : status === 'error' ? (
@@ -190,7 +190,7 @@ export function VoteSection({
           )}
         </div>
       )}
-    </RecordSection>
+    </Section>
   );
 }
 
@@ -234,7 +234,7 @@ export function StorySection({
 }) {
   const [all, setAll] = useState(false);
   return (
-    <RecordSection title={BILL_SECTIONS.story}>
+    <Section title={BILL_SECTIONS.story}>
       <Part state={{ loading: status === 'loading', error, data: status === 'ready' || undefined }} title={ACTIONS_FAILED} label={sectionLoading(BILL_SECTIONS.story)} onRetry={onRetry} keep={keep}>
         {() => (
         <div className="flex min-w-0 flex-col gap-6">
@@ -261,6 +261,6 @@ export function StorySection({
         </div>
         )}
       </Part>
-    </RecordSection>
+    </Section>
   );
 }

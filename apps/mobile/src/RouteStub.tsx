@@ -13,7 +13,7 @@ export function NotFound() {
     <Screen style={sides}>
       <Stack.Screen options={{ title: 'Not found' }} />
       <View style={{ padding: t.spacing.card, gap: t.spacing.stack }}>
-        <Text token="title" family="serif" accessibilityRole="header">
+        <Text token="panel" family="serif" accessibilityRole="header">
           Not found
         </Text>
         <Text tone="muted">Nothing lives at {path}.</Text>

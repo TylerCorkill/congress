@@ -241,15 +241,19 @@ describe('CollectionView', () => {
   test('loading, the page before kept while the next loads, and a failure that can be tried again', async () => {
     const user = userEvent.setup();
     const { rerender } = show(view({ q: { loading: true }, records: [], countLine: '', items: [] }));
-    expect(screen.getByText('Loading house votes')).toBeInTheDocument();
-    expect(countLine()).toBeEmptyDOMElement();
+    // on the count line, which is announced, and under the rows, which aren't
+    expect(screen.getByRole('status')).toHaveTextContent('Loading house votes');
+    expect(screen.getAllByText('Loading house votes')).toHaveLength(2);
+    expect(screen.getByRole('status')).toBe(countLine());
+    expect(document.title).toBe('House roll-call votes | Congress');
     useView.mockReturnValue(view({ q: { loading: true }, stale: true }) as never);
     rerender(<CollectionView colKey="house-votes" params={{}} />);
     expect(screen.queryByText('Loading house votes')).toBeNull();
     expect(screen.getByRole('link', { name: 'One' }).closest('[aria-busy="true"]')).not.toBeNull();
     useView.mockReturnValue(view({ q: { loading: true }, stale: true, records: [] }) as never);
     rerender(<CollectionView colKey="house-votes" params={{}} />);
-    expect(screen.getByText('Loading house votes')).toBeInTheDocument();
+    // the count line has its own words here, so the rows' label says it
+    expect(screen.getByText('Loading house votes')).toHaveAttribute('role', 'status');
     const v = view({ q: { loading: false, error: new Error('list failed') }, records: [], countLine: '', items: [] });
     useView.mockReturnValue(v as never);
     rerender(<CollectionView colKey="house-votes" params={{}} />);

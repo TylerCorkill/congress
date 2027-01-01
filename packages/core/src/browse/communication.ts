@@ -127,7 +127,7 @@ export function useCommunication({ prefix, congress, type, number }: { prefix: '
   const now = useNow();
   const c = (isHouse ? hq.data?.houseCommunication : sq.data?.senateCommunication) as CommDetailShape | undefined;
   const m = useMemo(() => (c ? { apiPath: `${prefix}/${congress}/${type}/${number}` } : undefined), [c, prefix, congress, type, number]);
-  // ---------- the redesigned page ----------
+  // ---------- the page ----------
   const page = useMemo(() => {
     if (!c) return undefined;
     const house = isHouse ? 'House' : 'Senate';

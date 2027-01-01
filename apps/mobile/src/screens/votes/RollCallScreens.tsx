@@ -6,7 +6,7 @@ import { useSenateVote } from '@congress/core/views/senateVote';
 import { clerkVoteHref, hasHouseVotes } from '@congress/core/routes';
 import { OFFICIAL_ROLL_CALL } from '@congress/core/views/billWords';
 import type { PartyTotals, VoteFact } from '@congress/core/votes';
-import { Button, DetailLayout, FactList, Frame, LoadingRows, Notice, PartyVoteTable, RecordHero, RecordSection, shownFacts, VoteTotals } from '@congress/ui';
+import { Button, DetailLayout, FactList, Frame, LoadingRows, Notice, PartyVoteTable, RecordHero, Section, shownFacts, VoteTotals } from '@congress/ui';
 import { Text, useLargeText, useTheme } from '@congress/ui/native';
 import { SeatChart } from '~/charts';
 import { openExternal } from '~/components/common';
@@ -45,10 +45,10 @@ export function SenateVoteScreen(props: { congress: number; session: number; rol
               <VoteOverview chamber="Senate" split={v.splitSentence} parties={v.parties} facts={v.facts}>
                 <SeatChart members={data.members} />
               </VoteOverview>
-              <RecordSection title="How each member voted">
+              <Section title="How each member voted">
                 {/* Keyed: another roll call starts with a fresh search, choice and grouping. */}
                 <MemberVoteList key={`${props.congress}/${props.session}/${roll}`} members={data.members} note={demoKey ? 'Senators link to their member pages with an API key (matching them needs the member list).' : undefined} />
-              </RecordSection>
+              </Section>
               <VoteEnd roll={roll} last={v.last} href={v.rollHref} source={data.source} sourceLabel="Open on senate.gov" />
               <SourceCard apiPath={v.apiPath} senate />
             </>
@@ -82,7 +82,7 @@ export function HouseVoteScreen(props: { congress: number; session: 1 | 2; roll:
                 {/* The member list below reports loading and errors. */}
                 {members.data ? <SeatChart members={members.data.members} /> : null}
               </VoteOverview>
-              <RecordSection title="How each member voted">
+              <Section title="How each member voted">
                 {members.isLoading ? (
                   <LoadingRows label="Loading how members voted" />
                 ) : members.data ? (
@@ -93,7 +93,7 @@ export function HouseVoteScreen(props: { congress: number; session: 1 | 2; roll:
                     {toError(members.error || 'Member votes unavailable.').message}
                   </Notice>
                 )}
-              </RecordSection>
+              </Section>
               <VoteEnd roll={roll} last={h.last} href={h.rollHref} source={v.sourceDataURL} sourceLabel="Clerk XML" />
               <SourceCard apiPath={h.apiPath} />
             </>
@@ -168,7 +168,7 @@ function VoteOverview({ chamber, split, parties, facts, children }: { chamber: '
     );
   return (
     <DetailLayout aside={frames}>
-      <RecordSection title={`How the ${chamber} voted`}>
+      <Section title={`How the ${chamber} voted`}>
         {split ? (
           <Text token="standfirst" family="serif">
             {split}
@@ -176,7 +176,7 @@ function VoteOverview({ chamber, split, parties, facts, children }: { chamber: '
         ) : null}
         <VoteTotals yes={yes} no={no} />
         {children}
-      </RecordSection>
+      </Section>
     </DetailLayout>
   );
 }

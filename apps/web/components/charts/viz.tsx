@@ -91,7 +91,7 @@ export function BarRows({ rows, selected = null, onPick, max }: { rows: BarRow[]
           <span className="bar-track">
             <span className="bar-fill" style={{ width: `${r.fill * 100}%`, background: r.color }} />
           </span>
-          <span className="text-right text-body font-semibold tabular-nums">{r.n.toLocaleString()}</span>
+          <span className="text-right text-body font-bold tabular-nums">{r.n.toLocaleString()}</span>
           <span className="bar-note text-small text-muted">{r.note || ''}</span>
         </div>
       ))}

@@ -23,7 +23,7 @@ describe('pressed states', () => {
   });
 
   test('a pickable bar row that is not selected shades while pressed', async () => {
-    await render(<BarRows rows={[{ key: 'a', label: 'Alpha', n: 5, color: 'var(--c-D)' }]} onPick={jest.fn()} />);
+    await render(<BarRows rows={[{ key: 'a', label: 'Alpha', n: 5, color: 'var(--dem)' }]} onPick={jest.fn()} />);
     const row = screen.getByRole('button', { name: 'Alpha: 5' });
     expect(flat(row).backgroundColor).toBe('transparent');
     await holdPress(fireEvent, row);
