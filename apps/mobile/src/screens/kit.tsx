@@ -10,7 +10,7 @@ import { congressesSince, congressFirstYear, currentCongress, ordinal } from '@c
 import { withParams } from '@congress/core/routes';
 import { useDemoKey, useFetchedAt, useLastFetched, useRateLimit } from '@congress/core/store';
 import type { Chip } from '@congress/core/ui';
-import { Button, LinkButton, Notice, Select } from '@congress/ui';
+import { Button, LinkButton, Notice, PageTitle, Select } from '@congress/ui';
 import { MIN_TOUCH, Screen, Text, useTheme, type TextProps, useFocusRing, maxScale } from '@congress/ui/native';
 import type { ColorToken, TypeToken } from '@congress/ui/tokens';
 import { ChartToggle, hideChartTip } from '~/charts';
@@ -146,14 +146,11 @@ const Eyebrow = ({ children }: { children: ReactNode }) => (
   </Text>
 );
 
-export function PageHeader({ eyebrow, title, blurb, actions }: { eyebrow?: ReactNode; title: string; blurb?: ReactNode; actions?: ReactNode }) {
+export function PageHeader({ eyebrow, title, blurb, actions }: { eyebrow?: ReactNode; title: string; blurb?: string; actions?: ReactNode }) {
   return (
     <View style={{ gap: 6 }}>
       {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-      <Text token="displaySm" family="serif" accessibilityRole="header">
-        {title}
-      </Text>
-      {blurb ? <Text tone="muted">{blurb}</Text> : null}
+      <PageTitle title={title} intro={blurb} />
       {actions ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12, marginTop: 6 }}>{actions}</View> : null}
     </View>
   );

@@ -34,7 +34,7 @@ import {
 } from './kit';
 import { renderHookWithStore } from '@congress/test-utils/native';
 import { currentCongress, ordinal } from '@congress/core/format';
-import { RecordHero } from '@congress/ui';
+import { PageTitle, RecordHero } from '@congress/ui';
 import { colors } from '@congress/ui/tokens';
 import { pressInAll } from '@congress/test-utils/fixtures/mobile-helpers';
 
@@ -154,12 +154,14 @@ describe('headers', () => {
       <>
         <PageHeader eyebrow="119th Congress" title="Bills" blurb="All of them" actions={<RNText>act</RNText>} />
         <PageHeader title="Plain" />
+        <PageTitle title="Other" />
       </>,
     );
     expect(screen.getByText('119th Congress')).toBeTruthy();
     expect(screen.getByText('All of them')).toBeTruthy();
     expect(screen.getByText('act')).toBeTruthy();
-    expect(screen.getByText('Plain')).toBeTruthy();
+    // drawn as the title of every other list page
+    expect(StyleSheet.flatten(screen.getByText('Plain').props.style)).toEqual(StyleSheet.flatten(screen.getByText('Other').props.style));
   });
 
   test('OpenOn only for http(s) urls', async () => {

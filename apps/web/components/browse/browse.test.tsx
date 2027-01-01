@@ -376,9 +376,9 @@ describe('CollectionView: the pages with their own layouts', () => {
     const record = (title: string, date?: string) => ({ body: { committeeMeeting: { title, date, type: 'Hearing', committees: [{ name: 'House Ethics Committee' }] } } });
     stub = stubFetch({
       [`/api/cg/committee-meeting/${C}`]: { body: { committeeMeetings: list, pagination: { count: 40 } } },
-      [`/api/cg/committee-meeting/${C}/house/1`]: record('Late', '2026-12-24T01:00:00Z'),
+      [`/api/cg/committee-meeting/${C}/house/1`]: record('Late', '2025-12-24T01:00:00Z'),
       [`/api/cg/committee-meeting/${C}/house/2`]: record('Undated'),
-      [`/api/cg/committee-meeting/${C}/house/3`]: record('Early', '2026-12-23T14:00:00Z'),
+      [`/api/cg/committee-meeting/${C}/house/3`]: record('Early', '2025-12-23T14:00:00Z'),
     });
     const release = stub.hold(`/api/cg/committee-meeting/${C}/house/1`);
     renderWithStore(<CollectionView colKey="meetings" params={{}} />);
@@ -386,7 +386,7 @@ describe('CollectionView: the pages with their own layouts', () => {
     expect(screen.getByText('Loading committee meetings')).toBeInTheDocument();
     release();
     expect(await screen.findByRole('link', { name: 'Late' })).toHaveAttribute('href', `/committee-meeting/${C}/house/1`);
-    expect(headings()).toEqual([['H1', 'Committee meetings'], ['H2', 'Wednesday, Dec 23'], ['H2', 'Date not set']]);
+    expect(headings()).toEqual([['H1', 'Committee meetings'], ['H2', 'Tuesday, Dec 23, 2025'], ['H2', 'Date not set']]);
     const rows = screen.getAllByTestId('collection-row').map((r) => r.textContent);
     expect(rows).toEqual(['9:00\u00a0a.m.EarlyHouse EthicsHearing', '8:00\u00a0p.m.LateHouse EthicsHearing', 'UndatedHouse EthicsHearing']);
     await user.type(screen.getByRole('searchbox'), 'undated');
