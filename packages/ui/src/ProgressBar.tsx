@@ -27,7 +27,7 @@ export function ProgressBar({ label, value, max = 100, valueLabel, className }: 
             <Label>{label}</Label>
             <span className="num">{valueText}</span>
           </span>
-          <span className="block h-2 overflow-hidden bg-line">
+          <span className="block h-2 overflow-hidden bg-line forced-color-adjust-none">
             {/* v8 ignore next -- percentage is only undefined for an indeterminate bar, which this one never is */}
             <span className="block h-full bg-mark" style={{ width: `${percentage ?? 0}%` }} />
           </span>

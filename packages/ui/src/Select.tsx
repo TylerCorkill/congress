@@ -26,7 +26,7 @@ const dec = (k: Key) => (k === EMPTY ? '' : String(k));
 function OptionList<K extends string>({ options, empty }: { options: Option<K>[]; empty?: () => ReactNode }) {
   return (
     <Popover className={popover}>
-      <ListBox items={options.map((o) => ({ ...o, id: enc(o.id)! }))} className="outline-hidden" renderEmptyState={empty}>
+      <ListBox items={options.map((o) => ({ ...o, id: enc(o.id)! }))} className="outline-none" renderEmptyState={empty}>
         {(o) => (
           <ListBoxItem id={o.id} textValue={o.label} data-testid={o.testID} className={listItem}>
             {o.label}

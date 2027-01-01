@@ -95,6 +95,13 @@
 /* ---------- reused primitives ---------- */
 @layer components {
 
+  /* Bars and swatches are backgrounds, which forced colors would paint over: keep them. */
+  .legend i,
+  .bar-track,
+  table i {
+    forced-color-adjust: none;
+  }
+
   .legend {
     display: flex;
     gap: 16px;

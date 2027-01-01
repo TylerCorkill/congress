@@ -170,6 +170,8 @@ describe('DemoBanner', () => {
     renderWithStore(<DemoBanner />, { config: { demoKey: true } });
     expect(screen.getByRole('status')).toHaveTextContent('Demo key.');
     expect(screen.getByRole('link', { name: 'Get a free key' })).toHaveAttribute('href', 'https://api.congress.gov/sign-up/');
+    // alone under the words, so a full target below 700
+    expect(screen.getByRole('link', { name: 'Get a free key' })).toHaveClass('max-tablet:min-h-11');
   });
 
   test('announces a rate limit with the retry time, only once the clock has started', () => {

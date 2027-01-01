@@ -53,6 +53,8 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
   const { ref: line, keep: keepFocus } = useKeptFocus<HTMLParagraphElement>(v.offset);
   const loading = (q.loading && !(stale && v.records.length)) || v.awaitingDetails;
   const waiting = loading && !q.error ? `Loading ${lc(col.title)}` : '';
+  // An empty list is said too: the words under it are outside the status line.
+  const nothing = !loading && !q.error && !stale && !v.records.length && !v.filter.trim() ? v.empty : '';
 
   return (
     <ListPage>
@@ -93,7 +95,7 @@ export function CollectionView({ colKey, params }: { colKey: string; params: Rec
         </div>
         <div className={v.countLine || subset ? 'flex flex-wrap items-center gap-x-6 gap-y-1' : 'sr-only'}>
           <p ref={line} tabIndex={-1} role="status" className="num m-0 text-muted empty:sr-only">
-            {v.countLine || waiting}
+            {v.countLine || waiting || nothing}
           </p>
           {subset && (
             <Button variant="quiet" onPress={keepFocus(v.clearSubset)}>

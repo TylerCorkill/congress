@@ -22,7 +22,7 @@ export function Tooltip({
   return (
     <TooltipTrigger delay={delay}>
       {children}
-      <RACTooltip placement={placement} offset={8} className="max-w-xs border border-line-strong bg-masthead px-3 py-2 text-small text-on-masthead outline-hidden">
+      <RACTooltip placement={placement} offset={8} className="max-w-xs border border-line-strong bg-masthead px-3 py-2 text-small text-on-masthead outline-none">
         {content}
       </RACTooltip>
     </TooltipTrigger>

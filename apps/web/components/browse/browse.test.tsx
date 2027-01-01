@@ -265,10 +265,13 @@ describe('CollectionView', () => {
 
   test('an empty list, and one of a Congress just begun', () => {
     const { rerender } = show(view({ records: [], countLine: '', items: [], paged: false }));
-    expect(screen.getByText('None.')).toBeInTheDocument();
-    useView.mockReturnValue(view({ records: [], empty: 'None yet.', previous: { label: 'See the 119th Congress', href: '/browse/nominations?congress=119' } }) as never);
+    expect(screen.getByText('None.', { selector: ':not([role=status])' })).toBeInTheDocument();
+    // said as well as shown
+    expect(countLine()).toHaveTextContent('None.');
+    useView.mockReturnValue(view({ records: [], countLine: '', empty: 'None yet.', previous: { label: 'See the 119th Congress', href: '/browse/nominations?congress=119' } }) as never);
     rerender(<CollectionView colKey="house-votes" params={{}} />);
-    expect(screen.getByText('None yet.')).toBeInTheDocument();
+    expect(screen.getByText('None yet.', { selector: ':not([role=status])' })).toBeInTheDocument();
+    expect(countLine()).toHaveTextContent('None yet.');
     expect(screen.getByRole('link', { name: 'See the 119th Congress' })).toHaveAttribute('href', '/browse/nominations?congress=119');
   });
 

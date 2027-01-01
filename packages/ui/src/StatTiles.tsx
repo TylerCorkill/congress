@@ -15,7 +15,7 @@ export type { StatTile, StatTilesProps };
 // button stretches over it, and reads the count as its description.
 
 // the label's target covers the tile; the ring goes round the tile
-const target = 'text-accent underline underline-offset-4 outline-hidden after:absolute after:inset-0 after:cursor-pointer data-hovered:decoration-2 data-pressed:decoration-2';
+const target = 'text-accent underline underline-offset-4 outline-none after:absolute after:inset-0 after:cursor-pointer data-hovered:decoration-2 data-pressed:decoration-2';
 const box =
   'relative flex min-h-11 min-w-0 flex-col-reverse justify-end border-t border-line-strong pt-3 has-data-focus-visible:outline-3 has-data-focus-visible:outline-offset-3 has-data-focus-visible:outline-solid has-data-focus-visible:outline-(color:--focus-ring,var(--accent))';
 

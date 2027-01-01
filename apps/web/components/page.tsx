@@ -238,7 +238,7 @@ export function LegendItems({ items }: { items: { label: ReactNode; color: strin
           <span
             aria-hidden="true"
             className={cx(
-              'inline-block size-2.5',
+              'inline-block size-2.5 forced-color-adjust-none',
               it.shape === 'diamond' && 'size-2 rotate-45',
               it.shape === 'ring' && 'rounded-full border-2 bg-transparent',
               (!it.shape || it.shape === 'dot') && 'rounded-full',

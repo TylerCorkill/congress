@@ -70,8 +70,8 @@ export function SectionTabs() {
               key={t.href}
               href={href}
               aria-current={on ? 'page' : undefined}
-              className={`flex min-h-11 items-center border-b-3 py-3 text-small whitespace-nowrap text-on-masthead underline-offset-4 outline-hidden hover:underline focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-on-masthead ${
-                on ? 'border-gold-rule font-bold' : 'border-transparent'
+              className={`flex min-h-11 items-center border-b-3 py-3 text-small whitespace-nowrap text-on-masthead underline-offset-4 outline-none hover:underline focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-on-masthead ${
+                on ? 'border-gold-rule font-bold' : 'border-transparent forced-colors:border-[Canvas]'
               }`}
             >
               {t.label}
@@ -101,7 +101,7 @@ export function DemoBanner() {
           title={limited ? 'Rate limit reached.' : 'Demo key.'}
           action={
             demoKey && (
-              <a href="https://api.congress.gov/sign-up/" target="_blank" rel="noopener" className="underline underline-offset-4">
+              <a href="https://api.congress.gov/sign-up/" target="_blank" rel="noopener" className="underline underline-offset-4 max-tablet:inline-flex max-tablet:min-h-11 max-tablet:min-w-6 max-tablet:items-center">
                 Get a free key
               </a>
             )
@@ -118,7 +118,7 @@ export function DemoBanner() {
 
 // The footer's links: the inset ring in the masthead's text colour.
 const footerLink =
-  'max-tablet:inline-flex max-tablet:min-h-11 max-tablet:min-w-6 max-tablet:items-center text-on-masthead underline underline-offset-4 outline-hidden focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-on-masthead';
+  'max-tablet:inline-flex max-tablet:min-h-11 max-tablet:min-w-6 max-tablet:items-center text-on-masthead underline underline-offset-4 outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-on-masthead';
 
 export function Footer() {
   const last = useLastFetched();
