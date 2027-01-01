@@ -1,5 +1,5 @@
 import { describe, expect, jest, test } from '@jest/globals';
-import { StyleSheet, useColorScheme, useWindowDimensions } from 'react-native';
+import { Platform, StyleSheet, useColorScheme, useWindowDimensions } from 'react-native';
 import { fireEvent, render, screen } from '@congress/test-utils/native';
 import { Button } from './Button.native';
 import { RecordHero } from './RecordHero.native';
@@ -20,6 +20,18 @@ describe('RecordHero', () => {
     expect(flat(header)).toMatchObject({ color: colors.light.onMasthead, textAlign: 'center', fontSize: type.phone.display.fontSize });
     expect(flat(screen.getByText('House vote 355')).color).toBe(colors.light.onMasthead);
     expect(flat(screen.getByText('The House passed it.')).fontFamily).toBe('LibreCaslonText_400Regular_Italic');
+  });
+
+  // Android cuts descenders off under a tighter line height than the font's own.
+  test.each([
+    ['android', false],
+    ['ios', true],
+  ] as const)('on %s the title keeps its line height: %s', async (os, keeps) => {
+    jest.replaceProperty(Platform, 'OS', os);
+    await render(<RecordHero title="Judiciary" />);
+    expect(flat(screen.getByRole('header')).lineHeight !== undefined).toBe(keeps);
+    jest.restoreAllMocks();
+    width(390);
   });
 
   test.each([
@@ -64,6 +76,18 @@ describe('RecordHero with a portrait', () => {
   const band = (extra = {}) => <RecordHero number="Senator, Ohio" title="Jane Doe" status="Independent" actions={<Button>Open</Button>} {...extra} />;
   const image = () => screen.getByLabelText('Portrait of Jane Doe');
   const box = () => screen.getByRole('header').parent!.parent!.parent!;
+
+  // Android cuts descenders off under a tighter line height than the font's own.
+  test.each([
+    ['android', false],
+    ['ios', true],
+  ] as const)('on %s the title keeps its line height: %s', async (os, keeps) => {
+    jest.replaceProperty(Platform, 'OS', os);
+    await render(<RecordHero title="Judiciary" />);
+    expect(flat(screen.getByRole('header')).lineHeight !== undefined).toBe(keeps);
+    jest.restoreAllMocks();
+    width(390);
+  });
 
   test.each([
     [390, 130, undefined, 'center'],

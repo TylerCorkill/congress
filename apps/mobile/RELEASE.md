@@ -118,7 +118,7 @@ stop it and run again with `--no-reinstall-driver`.
 The flows rely on these testIDs: list rows `bill-row`, `member-row`, `vote-row`,
 `collection-row`; Browse hub tiles `collection-<key>` (`packages/core/src/browse/keys.ts`);
 the search box's button `search-go` and its rows `search-row`; the bill page's `sponsor-link`
-and `vote-link`; the screens `house-vote-screen` and `member-screen`; detail tabs `tab-<name>`;
+and `vote-link`; the screens `house-vote-screen`, `senate-vote-screen` and `member-screen`; detail tabs `tab-<name>`;
 the share button `share-button`. On iOS the custom-scheme prompt ("Open in Congress?") is accepted by the
 `open-link` subflow.
 
