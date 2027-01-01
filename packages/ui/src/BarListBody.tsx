@@ -9,7 +9,7 @@ export function BarBody({ label, value, pct, note, labelClass }: { label: string
         <span className="sr-only">, </span>
         <span className="num">{barValue(value)}</span>
       </span>
-      {pct > 0 && <span aria-hidden="true" className="mt-1 block h-2.5 min-w-0.5 bg-mark" style={{ width: `${pct}%` }} />}
+      {pct > 0 && <span aria-hidden="true" className="mt-1 block h-2.5 min-w-0.5 bg-mark forced-color-adjust-none" style={{ width: `${pct}%` }} />}
       {note ? (
         <>
           <span className="sr-only">, </span>

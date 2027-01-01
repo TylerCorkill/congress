@@ -23,7 +23,7 @@ export function VoteTotals({ yes, no, compact, className }: VoteTotalsProps) {
         {side(yes, 'Yes', 'text-yes')}
         {side(no, 'No', 'text-no')}
       </div>
-      <div aria-hidden="true" className={cx('flex gap-0.75', compact ? 'h-2.5' : 'h-5')}>
+      <div aria-hidden="true" className={cx('flex gap-0.75 forced-color-adjust-none', compact ? 'h-2.5' : 'h-5')}>
         {y > 0 && <span className="min-w-0.5 basis-0 bg-yes" style={{ flexGrow: y }} />}
         {n > 0 && <span className="min-w-0.5 basis-0 bg-no" style={{ flexGrow: n }} />}
         {y + n === 0 && <span className="flex-1 bg-scale-2" />}

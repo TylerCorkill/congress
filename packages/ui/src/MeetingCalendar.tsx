@@ -42,12 +42,12 @@ export function MeetingCalendar<M extends CalendarMeeting>({ selected, onSelect,
         <ul aria-label="Legend" className="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-2 p-0">
           {CALENDAR_RANGES.map((range, step) => (
             <li key={range} className="num flex items-center gap-2">
-              <span aria-hidden="true" className={cx('size-4 flex-none border border-mark', STEPS[step])} />
+              <span aria-hidden="true" className={cx('size-4 flex-none border border-mark forced-color-adjust-none', STEPS[step])} />
               {range}
             </li>
           ))}
           <li className="flex items-center gap-2">
-            <span aria-hidden="true" className="size-4 flex-none border-3 border-ink bg-scale-1" />
+            <span aria-hidden="true" className="size-4 flex-none border-3 border-ink bg-scale-1 forced-color-adjust-none" />
             Today
           </li>
         </ul>
@@ -123,7 +123,7 @@ function Block<M>({ block, months, weeks, today, chosen, onChoose }: BlockProps<
               ))}
               {block.days.map((d) => {
                 const place = { gridColumn: d.week + 1, gridRow: d.row + 2 };
-                const look = cx(square, STEPS[d.step], outline(d.today));
+                const look = cx(square, 'forced-color-adjust-none', STEPS[d.step], outline(d.today));
                 if (!d.list.length) {
                   // an empty day is only drawn, except today, which is also read
                   return d.today ? (

@@ -36,7 +36,7 @@ describe('an offset past the end', () => {
     stub = stubFetch({ 're:^/api/cg/': { body: { amendments: [], pagination: { count: 120 } } } });
     open('amendments', { offset });
     await screen.findByRole('link', { name: 'Open this list on congress.gov' });
-    await screen.findByText(sent === '0' ? /No amendments found/ : 'There is nothing on this page.');
+    await screen.findAllByText(sent === '0' ? /No amendments found/ : 'There is nothing on this page.');
     expect(stub.callsTo(`/api/cg/amendment/${C}`).map((c) => c.query.get('offset'))).toEqual([sent]);
   });
 });

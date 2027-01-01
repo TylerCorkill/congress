@@ -29,7 +29,7 @@ export function ShareBars({
           return (
             <li key={r.key} className={cx('grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-1 py-2.5 text-small [&+li]:border-t [&+li]:border-line', labelWidth)}>
               <span className="min-w-0 wrap-anywhere">{r.label}</span>
-              <span aria-hidden="true" className="relative col-span-2 row-start-2 h-3.5 @xl:col-span-1 @xl:row-start-auto">
+              <span aria-hidden="true" className="relative col-span-2 row-start-2 h-3.5 forced-color-adjust-none @xl:col-span-1 @xl:row-start-auto">
                 {width > 0 && <span className="absolute inset-y-0 left-0 min-w-0.5" style={{ width: `${width}%`, background: color }} />}
                 {r.mark != null && <span className="absolute -inset-y-1 w-0.5 -translate-x-1/2 bg-ink" style={{ left: `${shareAt(r.mark, scale)}%` }} />}
               </span>
@@ -42,12 +42,12 @@ export function ShareBars({
         <p className="m-0 flex flex-wrap items-center gap-x-5 gap-y-1 pt-2 text-caption text-muted">
           {barLabel && (
             <span className="flex items-center gap-2">
-              <span aria-hidden="true" className="size-3.5 flex-none" style={{ background: color }} />
+              <span aria-hidden="true" className="size-3.5 flex-none forced-color-adjust-none" style={{ background: color }} />
               {barLabel}
             </span>
           )}
           <span className="flex items-center gap-2">
-            <span aria-hidden="true" className="h-5.5 w-0.5 flex-none bg-ink" />
+            <span aria-hidden="true" className="h-5.5 w-0.5 flex-none bg-ink forced-color-adjust-none" />
             {lineNote}
           </span>
         </p>

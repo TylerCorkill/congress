@@ -55,6 +55,15 @@ describe('BarList', () => {
     expect(onSelect.mock.calls).toEqual([['a'], [null]]);
   });
 
+  test('a list to choose from hangs the chosen bar in the margin, so its rows start at the heading', async () => {
+    await renderWithStore(<BarList label="Areas" items={items} />);
+    expect(flat(screen.getByLabelText('Areas')).marginLeft).toBeUndefined();
+    await screen.rerender(<BarList label="Areas" items={items} onSelect={() => {}} />);
+    // the 3px edge and 6px fill the 9px that hang
+    expect(flat(screen.getByLabelText('Areas')).marginLeft).toBe(-9);
+    expect(flat(screen.getByRole('togglebutton', { name: 'Taxation, 20,654' }))).toMatchObject({ borderLeftWidth: 3, paddingLeft: 6 });
+  });
+
   test('a note is read with its row; a disabled row is plain, lined up with the choices', async () => {
     await renderWithStore(
       <BarList

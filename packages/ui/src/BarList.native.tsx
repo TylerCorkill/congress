@@ -19,7 +19,7 @@ function Row({ item, pct, chosen, onSelect }: RowProps) {
   const name = [item.label, barValue(item.value), item.note].filter(Boolean).join(', ');
   const choose = item.disabled ? undefined : onSelect;
   // every row of a list to choose from keeps a 3px edge, so all bars start at one line
-  const edge = onSelect && { borderLeftWidth: 3, borderLeftColor: chosen ? t.colors.accent : 'transparent', paddingLeft: 12 };
+  const edge = onSelect && { borderLeftWidth: 3, borderLeftColor: chosen ? t.colors.accent : 'transparent', paddingLeft: 6 };
   const weight = chosen ? 700 : 400;
   const body = (pressed: boolean) => (
     <>
@@ -65,10 +65,13 @@ function Row({ item, pct, chosen, onSelect }: RowProps) {
   );
 }
 
+// a list to choose from hangs the edge and its gap in the margin, so labels start at the heading
+const HANG = { marginLeft: -9 };
+
 export function BarList({ label, items, selected, onSelect, style }: BarListProps & { style?: StyleProp<ViewStyle> }) {
   if (!items.length) return null;
   return (
-    <View role="list" accessibilityLabel={label} style={[{ gap: 16 }, style]}>
+    <View role="list" accessibilityLabel={label} style={[{ gap: 16 }, onSelect && HANG, style]}>
       {items.map((item) => (
         <Row key={item.id} item={item} pct={barPct(item.value, items)} chosen={selected === item.id} onSelect={onSelect} />
       ))}

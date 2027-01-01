@@ -8,7 +8,7 @@ export type { RadioGroupProps };
 
 // The focus ring goes around the circle, not the whole option (the input is visually hidden).
 const circle =
-  'flex size-4.5 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface group-data-selected:border-2 group-data-selected:border-accent group-data-focus-visible:outline-3 group-data-focus-visible:outline-offset-3 group-data-focus-visible:outline-solid group-data-focus-visible:outline-(color:--focus-ring,var(--accent))';
+  'flex size-4.5 shrink-0 items-center justify-center rounded-full forced-color-adjust-none border border-line-strong bg-surface group-data-selected:border-2 group-data-selected:border-accent group-data-focus-visible:outline-3 group-data-focus-visible:outline-offset-3 group-data-focus-visible:outline-solid group-data-focus-visible:outline-(color:--focus-ring,var(--accent))';
 
 // A labelled row of radio buttons that narrows a list (the vote filter). Choosing one
 // applies at once. React Aria RadioGroup: Tab enters at the selected option, the arrow

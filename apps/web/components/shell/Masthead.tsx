@@ -13,7 +13,7 @@ import { pageBox } from './frame';
 // plain list of links under the rule, pushing the page down. Search is one link that the grid moves, so nothing is ever marked current twice.
 
 // Keyboard focus ring: inset, in on-masthead (accent doesn't show on the masthead).
-const focus = 'outline-hidden focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-on-masthead';
+const focus = 'outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-on-masthead';
 
 const grid = `${pageBox} grid grid-cols-[1fr_auto_1fr] items-center pt-3 tablet:grid-cols-[1fr_auto_auto_1fr] tablet:pt-6`;
 const wordmark = 'col-start-2 row-start-1 flex min-h-11 items-center justify-self-center font-serif text-wordmark text-on-masthead tablet:col-span-full tablet:col-start-1';

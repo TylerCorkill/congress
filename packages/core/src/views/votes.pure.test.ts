@@ -31,7 +31,7 @@ describe('arrangeVotes', () => {
   });
 });
 
-test('marginRows keeps known tallies, oldest first', () => {
+test('marginRows keeps dated votes with known tallies, oldest first', () => {
   const rows = [
     row({ roll: 9, date: '2025-02-01', yes: 1, no: 2 }),
     row({ roll: 8, date: '2025-01-01', yes: 1 }),
@@ -39,6 +39,8 @@ test('marginRows keeps known tallies, oldest first', () => {
     row({ chamber: 'Senate', roll: 3, date: '2025-01-01', yes: 1, no: 1 }),
     row({ roll: 2, date: '2025-01-01', yes: 1, no: 1 }),
     row({ roll: 1, date: '2025-01-01', no: 1 }),
+    // no date, no place on the chart
+    row({ roll: 4, date: '', yes: 1, no: 1 }),
   ];
   expect(marginRows(rows).map((r) => [r.chamber[0], r.roll])).toEqual([['H', 2], ['H', 7], ['S', 3], ['H', 9]]);
 });
