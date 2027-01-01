@@ -15,6 +15,16 @@ const rows = () => screen.getAllByRole('listitem');
 const bar = (row: HTMLElement) => row.querySelector<HTMLElement>('[aria-hidden]');
 
 describe('BarList', () => {
+  test('a list to choose from hangs the chosen bar in the margin, so its rows start at the heading', () => {
+    const { rerender } = render(<BarList label="Areas" items={items} />);
+    expect(screen.getByRole('list')).not.toHaveClass('-ml-2.25');
+    rerender(<BarList label="Areas" items={[items[0], { ...items[1], disabled: true }]} onSelect={() => {}} />);
+    expect(screen.getByRole('list')).toHaveClass('-ml-2.25');
+    // the 3px edge and 6px fill the 9px that hang, on a choice and on a row that cannot be chosen
+    expect(screen.getByRole('button')).toHaveClass('border-l-3', 'pl-1.5');
+    expect(rows()[1].firstElementChild).toHaveClass('border-l-3', 'pl-1.5');
+  });
+
   test('plain rows: a named list, label and grouped count, bars from the longest, none for zero', () => {
     render(<BarList label="Areas" items={items} className="bl" />);
     expect(screen.getByRole('list', { name: 'Areas' })).toHaveClass('bl');
@@ -99,7 +109,7 @@ describe('BarList', () => {
     expect(screen.getByRole('button', { name: /median 3 days to confirm/ })).toBeInTheDocument();
     expect(screen.getByText('median 3 days to confirm')).toHaveClass('text-muted', 'font-normal');
     expect(screen.getAllByRole('button')).toHaveLength(1);
-    expect(rows()[1].firstElementChild).toHaveClass('border-l-3', 'pl-3');
+    expect(rows()[1].firstElementChild).toHaveClass('border-l-3', 'pl-1.5');
   });
 
   test('barPct of zeroes', () => {

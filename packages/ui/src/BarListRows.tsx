@@ -25,7 +25,7 @@ export function BarChoice({ chosen, onChange, ...body }: Row & { chosen: boolean
     <ToggleButton
       isSelected={chosen}
       onChange={onChange}
-      className={cx('group', row, 'rounded-none border-0 border-l-3 border-solid border-transparent bg-transparent py-0 pr-0 pl-3 font-sans data-selected:border-accent data-selected:font-bold')}
+      className={cx('group', row, 'rounded-none border-0 border-l-3 border-solid border-transparent bg-transparent py-0 pr-0 pl-1.5 font-sans data-selected:border-accent data-selected:font-bold')}
     >
       <BarBody {...body} labelClass={hoverLabel} />
     </ToggleButton>
